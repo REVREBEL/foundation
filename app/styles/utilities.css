@@ -32,6 +32,7 @@
   --color-button-primary: var(--ap-button-primary);
   --color-button-primary-foreground: var(--ap-button-primary-foreground);
   --color-button-primary-hover: var(--ap-button-primary-hover);
+  
   --color-button-secondary: var(--ap-button-secondary);
   --color-button-secondary-foreground: var(--ap-button-secondary-foreground);
   --color-button-secondary-hover: var(--ap-button-secondary-hover);
