@@ -1,5 +1,5 @@
 /* src/styles/keyframes.css
- * Keyframe definitions and Tailwind v4 @theme animation tokens.
+ * Keyframe definitions, Tailwind v4 @theme animation tokens, and reduced-motion guardrails.
  */
 
 :root {
@@ -10,8 +10,8 @@
   --animate-spin: spin 1s linear infinite;
   --animate-fade-in: fade-in 1s var(--animation-delay, 0s) ease forwards;
   --animate-fade-up: fade-up 1s var(--animation-delay, 0s) ease forwards;
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-marquee: marquee var(--duration, 20s) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 20s) linear infinite;
   --animate-shimmer: shimmer 8s infinite;
 }
 
@@ -65,12 +65,12 @@
   0%,
   90%,
   to {
-    background-position: calc(-100% - var(--shimmer-width)) 0;
+    background-position: calc(-100% - var(--shimmer-width, 100px)) 0;
   }
 
   30%,
   60% {
-    background-position: calc(100% + var(--shimmer-width)) 0;
+    background-position: calc(100% + var(--shimmer-width, 100px)) 0;
   }
 }
 
@@ -80,7 +80,7 @@
   }
 
   to {
-    transform: translateX(calc(-100% - var(--gap)));
+    transform: translateX(calc(-100% - var(--gap, 1rem)));
   }
 }
 
@@ -90,6 +90,17 @@
   }
 
   to {
-    transform: translateY(calc(-100% - var(--gap)));
+    transform: translateY(calc(-100% - var(--gap, 1rem)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
