@@ -444,54 +444,217 @@
       --muted-foreground: oklch(0.4638 0.0396 156.4351);
       --ap-shadow-2xs: 0 1px 2px rgb(0 0 0 / 0.05);
 
-      --paper: oklch(98.2% 0.00 11.251);
-      --paper-muted: oklch(99.7% 0 271.152);
-      --paper-fade: oklch(98.8% 0 11.205);
+  /* Mist (Single-stop neutral) */
+  --mist-500: var(--mist-base, oklch(96.115% 0.00011 271.152));
+  --mist: var(--mist-500);
 
-      --alpine-linen: oklch(93.112% 0.01107 89.719);
-      --alpine-linen-200: oklch(94.073% 0.00854 84.498);
-      --alpine-linen-muted: oklch(95.529% 0.00689 88.611);
-      --alpine-linen-fade: oklch(94.073% 0.00854 84.498);
+  /* Ash (Single-stop neutral) */
+  --ash-500: var(--ash-base, oklch(83.035% 0.01728 88.003));
+  --ash: var(--ash-500);
 
-      --cowboy-umber: oklch(35.13% 0.0409 33.02);
-      --cowboy-umber-muted: oklch(69.42% 0.0172 32.03);
-      --cowboy-umber-fade: oklch(56.19% 0.0248 31.86);
+  /* Paper */
+  --paper-500: var(--paper-base, oklch(98.2% 0 11.251));
+  --paper: var(--paper-500);
+  --paper-muted: var(--paper-50);
+  --paper-fade: var(--paper-200);
 
-      --smoke: oklch(33.51% 0.0102 139.44);
-      --smoke-muted: oklch(69.02% 0.0049 134.86);
-      --smoke-fade: oklch(55.51% 0.0071 137.78);
+  --paper-50:  oklch(from var(--paper-500) calc(l + (1 - l) * 0.95) calc(c * 0.47) h);
+  --paper-100: oklch(from var(--paper-500) calc(l + (1 - l) * 0.80) calc(c * 0.57) h);
+  --paper-200: oklch(from var(--paper-500) calc(l + (1 - l) * 0.65) calc(c * 0.68) h);
+  --paper-300: oklch(from var(--paper-500) calc(l + (1 - l) * 0.35) calc(c * 0.79) h);
+  --paper-400: oklch(from var(--paper-500) calc(l + (1 - l) * 0.18) calc(c * 0.90) h);
+  --paper-600: oklch(from var(--paper-500) calc(l * 0.963) calc(c * 0.92) h);
+  --paper-700: oklch(from var(--paper-500) calc(l * 0.924) calc(c * 0.83) h);
+  --paper-800: oklch(from var(--paper-500) calc(l * 0.886) calc(c * 0.75) h);
+  --paper-900: oklch(from var(--paper-500) calc(l * 0.845) calc(c * 0.66) h);
+  --paper-950: oklch(from var(--paper-500) calc(l * 0.806) calc(c * 0.57) h);
 
-      --lake-forest: oklch(27.726% 0.05667 152.427);
-      --lake-forest-muted: oklch(66.287% 0.02518 157.442);
-      --lake-forest-fade: oklch(51.426% 0.03691 157.484);
+  /* Alpine Linen */
+  --alpine-linen-500: var(--alpine-linen-base, oklch(93.112% 0.01107 89.719));
+  --alpine-linen: var(--alpine-linen-500);
+  --alpine-linen-muted: var(--alpine-linen-50);
+  --alpine-linen-fade: var(--alpine-linen-200);
 
-      --copper: oklch(52.61% 0.1011 45.09);
-      --copper-muted: oklch(76.71% 0.0458 46.64);
-      --copper-fade: oklch(66.98% 0.0666 47.2);
+  --alpine-linen-50:  oklch(from var(--alpine-linen-500) calc(l + (1 - l) * 0.48) calc(c * 0.47) h);
+  --alpine-linen-100: oklch(from var(--alpine-linen-500) calc(l + (1 - l) * 0.37) calc(c * 0.57) h);
+  --alpine-linen-200: oklch(from var(--alpine-linen-500) calc(l + (1 - l) * 0.27) calc(c * 0.68) h);
+  --alpine-linen-300: oklch(from var(--alpine-linen-500) calc(l + (1 - l) * 0.17) calc(c * 0.79) h);
+  --alpine-linen-400: oklch(from var(--alpine-linen-500) calc(l + (1 - l) * 0.08) calc(c * 0.90) h);
+  --alpine-linen-600: oklch(from var(--alpine-linen-500) calc(l * 0.93) calc(c * 0.92) h);
+  --alpine-linen-700: oklch(from var(--alpine-linen-500) calc(l * 0.88) calc(c * 0.83) h);
+  --alpine-linen-800: oklch(from var(--alpine-linen-500) calc(l * 0.84) calc(c * 0.75) h);
+  --alpine-linen-900: oklch(from var(--alpine-linen-500) calc(l * 0.80) calc(c * 0.66) h);
+  --alpine-linen-950: oklch(from var(--alpine-linen-500) calc(l * 0.76) calc(c * 0.57) h);
 
-      --oxblood: oklch(37.2% 0.0993 4.1);
-      --oxblood-muted: oklch(69.448% 0.0434 356.823);
-      --oxblood-fade: oklch(56.52% 0.0649 359.03);
+  /* Nude Ember */
+  --nude-ember-500: var(--nude-ember-base, oklch(80.63% 0.0853 20));
+  --nude-ember: var(--nude-ember-500);
+  --nude-ember-muted: var(--nude-ember-50);
+  --nude-ember-fade: var(--nude-ember-200);
 
-      --oxidized-teal: oklch(49.17% 0.0748 217.82);
-      --oxidized-teal-muted: oklch(74.96% 0.041 214.65);
-      --oxidized-teal-fade: oklch(64.58% 0.0568 215.86);
+  --nude-ember-50:  oklch(from var(--nude-ember-500) calc(l + (1 - l) * 0.48) calc(c * 0.47) h);
+  --nude-ember-100: oklch(from var(--nude-ember-500) calc(l + (1 - l) * 0.37) calc(c * 0.57) h);
+  --nude-ember-200: oklch(from var(--nude-ember-500) calc(l + (1 - l) * 0.27) calc(c * 0.68) h);
+  --nude-ember-300: oklch(from var(--nude-ember-500) calc(l + (1 - l) * 0.17) calc(c * 0.79) h);
+  --nude-ember-400: oklch(from var(--nude-ember-500) calc(l + (1 - l) * 0.08) calc(c * 0.90) h);
+  --nude-ember-600: oklch(from var(--nude-ember-500) calc(l * 0.93) calc(c * 0.92) h);
+  --nude-ember-700: oklch(from var(--nude-ember-500) calc(l * 0.85) calc(c * 0.83) h);
+  --nude-ember-800: oklch(from var(--nude-ember-500) calc(l * 0.77) calc(c * 0.75) h);
+  --nude-ember-900: oklch(from var(--nude-ember-500) calc(l * 0.69) calc(c * 0.66) h);
+  --nude-ember-950: oklch(from var(--nude-ember-500) calc(l * 0.61) calc(c * 0.57) h);
 
-      --bandana-red: oklch(61.112% 0.16959 30.026);
-      --bandana-red-muted: oklch(79.486% 0.07949 27.636);
-      --bandana-red-fade: oklch(71.509% 0.11518 28.159);
+  /* Bandana Red */
+  --bandana-red-500: var(--bandana-red-base, oklch(61.112% 0.16959 30.026));
+  --bandana-red: var(--bandana-red-500);
+  --bandana-red-muted: var(--bandana-red-50);
+  --bandana-red-fade: var(--bandana-red-200);
 
-      --whiskey-sour: oklch(83.522% 0.0518 75.687);
-      --whiskey-sour-muted: oklch(91.803% 0.025 75.206);
-      --whiskey-sour-fade: oklch(88.385% 0.03603 75.486);
+  --bandana-red-50:  oklch(from var(--bandana-red-500) calc(l + (1 - l) * 0.48) calc(c * 0.47) h);
+  --bandana-red-100: oklch(from var(--bandana-red-500) calc(l + (1 - l) * 0.37) calc(c * 0.57) h);
+  --bandana-red-200: oklch(from var(--bandana-red-500) calc(l + (1 - l) * 0.27) calc(c * 0.68) h);
+  --bandana-red-300: oklch(from var(--bandana-red-500) calc(l + (1 - l) * 0.17) calc(c * 0.79) h);
+  --bandana-red-400: oklch(from var(--bandana-red-500) calc(l + (1 - l) * 0.08) calc(c * 0.90) h);
+  --bandana-red-600: oklch(from var(--bandana-red-500) calc(l * 0.93) calc(c * 0.92) h);
+  --bandana-red-700: oklch(from var(--bandana-red-500) calc(l * 0.85) calc(c * 0.83) h);
+  --bandana-red-800: oklch(from var(--bandana-red-500) calc(l * 0.77) calc(c * 0.75) h);
+  --bandana-red-900: oklch(from var(--bandana-red-500) calc(l * 0.69) calc(c * 0.66) h);
+  --bandana-red-950: oklch(from var(--bandana-red-500) calc(l * 0.61) calc(c * 0.57) h);
 
-      --lodge-yellow: oklch(89.78% 0.1586 95.79);
-      --lodge-yellow-muted: oklch(94.57% 0.091 96.98);
-      --lodge-yellow-fade: oklch(92.62% 0.1232 96.73);
+  /* Oxblood */
+  --oxblood-500: var(--oxblood-base, oklch(37.2% 0.0993 4.1));
+  --oxblood: var(--oxblood-500);
+  --oxblood-muted: var(--oxblood-50);
+  --oxblood-fade: var(--oxblood-200);
 
-      --nude-ember: oklch(80.63% 0.0853 20);
-      --nude-ember-muted: oklch(90.3% 0.0404 19.82);
-      --nude-ember-fade: oklch(86.4% 0.0574 19.66);
+  --oxblood-50:  oklch(from var(--oxblood-500) calc(l + (1 - l) * 0.51) calc(c * 0.44) h);
+  --oxblood-100: oklch(from var(--oxblood-500) calc(l + (1 - l) * 0.41) calc(c * 0.54) h);
+  --oxblood-200: oklch(from var(--oxblood-500) calc(l + (1 - l) * 0.31) calc(c * 0.65) h);
+  --oxblood-300: oklch(from var(--oxblood-500) calc(l + (1 - l) * 0.21) calc(c * 0.76) h);
+  --oxblood-400: oklch(from var(--oxblood-500) calc(l + (1 - l) * 0.10) calc(c * 0.88) h);
+  --oxblood-600: oklch(from var(--oxblood-500) calc(l * 0.93) calc(c * 0.92) h);
+  --oxblood-700: oklch(from var(--oxblood-500) calc(l * 0.86) calc(c * 0.83) h);
+  --oxblood-800: oklch(from var(--oxblood-500) calc(l * 0.79) calc(c * 0.75) h);
+  --oxblood-900: oklch(from var(--oxblood-500) calc(l * 0.72) calc(c * 0.66) h);
+  --oxblood-950: oklch(from var(--oxblood-500) calc(l * 0.65) calc(c * 0.56) h);
+
+  /* Oxidized Teal */
+  --oxidized-teal-500: var(--oxidized-teal-base, oklch(49.17% 0.0748 217.82));
+  --oxidized-teal: var(--oxidized-teal-500);
+  --oxidized-teal-muted: var(--oxidized-teal-50);
+  --oxidized-teal-fade: var(--oxidized-teal-200);
+
+  --oxidized-teal-50:  oklch(from var(--oxidized-teal-500) calc(l + (1 - l) * 0.50) calc(c * 0.55) h);
+  --oxidized-teal-100: oklch(from var(--oxidized-teal-500) calc(l + (1 - l) * 0.40) calc(c * 0.65) h);
+  --oxidized-teal-200: oklch(from var(--oxidized-teal-500) calc(l + (1 - l) * 0.30) calc(c * 0.76) h);
+  --oxidized-teal-300: oklch(from var(--oxidized-teal-500) calc(l + (1 - l) * 0.20) calc(c * 0.86) h);
+  --oxidized-teal-400: oklch(from var(--oxidized-teal-500) calc(l + (1 - l) * 0.10) calc(c * 0.94) h);
+  --oxidized-teal-600: oklch(from var(--oxidized-teal-500) calc(l * 0.93) calc(c * 0.92) h);
+  --oxidized-teal-700: oklch(from var(--oxidized-teal-500) calc(l * 0.86) calc(c * 0.84) h);
+  --oxidized-teal-800: oklch(from var(--oxidized-teal-500) calc(l * 0.78) calc(c * 0.76) h);
+  --oxidized-teal-900: oklch(from var(--oxidized-teal-500) calc(l * 0.71) calc(c * 0.67) h);
+  --oxidized-teal-950: oklch(from var(--oxidized-teal-500) calc(l * 0.63) calc(c * 0.58) h);
+
+  /* Lake Forest */
+  --lake-forest-500: var(--lake-forest-base, oklch(27.726% 0.05667 152.427));
+  --lake-forest: var(--lake-forest-500);
+  --lake-forest-muted: var(--lake-forest-50);
+  --lake-forest-fade: var(--lake-forest-200);
+
+  --lake-forest-50:  oklch(from var(--lake-forest-500) calc(l + (1 - l) * 0.53) calc(c * 0.45) h);
+  --lake-forest-100: oklch(from var(--lake-forest-500) calc(l + (1 - l) * 0.43) calc(c * 0.55) h);
+  --lake-forest-200: oklch(from var(--lake-forest-500) calc(l + (1 - l) * 0.33) calc(c * 0.65) h);
+  --lake-forest-300: oklch(from var(--lake-forest-500) calc(l + (1 - l) * 0.22) calc(c * 0.76) h);
+  --lake-forest-400: oklch(from var(--lake-forest-500) calc(l + (1 - l) * 0.11) calc(c * 0.90) h);
+  --lake-forest-600: oklch(from var(--lake-forest-500) calc(l * 0.94) calc(c * 0.92) h);
+  --lake-forest-700: oklch(from var(--lake-forest-500) calc(l * 0.87) calc(c * 0.82) h);
+  --lake-forest-800: oklch(from var(--lake-forest-500) calc(l * 0.82) calc(c * 0.76) h);
+  --lake-forest-900: oklch(from var(--lake-forest-500) calc(l * 0.75) calc(c * 0.66) h);
+  --lake-forest-950: oklch(from var(--lake-forest-500) calc(l * 0.68) calc(c * 0.57) h);
+
+  /* Lodge Yellow */
+  --lodge-yellow-500: var(--lodge-yellow-base, oklch(89.78% 0.1586 95.79));
+  --lodge-yellow: var(--lodge-yellow-500);
+  --lodge-yellow-muted: var(--lodge-yellow-50);
+  --lodge-yellow-fade: var(--lodge-yellow-200);
+
+  --lodge-yellow-50:  oklch(from var(--lodge-yellow-500) calc(l + (1 - l) * 0.47) calc(c * 0.57) h);
+  --lodge-yellow-100: oklch(from var(--lodge-yellow-500) calc(l + (1 - l) * 0.36) calc(c * 0.68) h);
+  --lodge-yellow-200: oklch(from var(--lodge-yellow-500) calc(l + (1 - l) * 0.28) calc(c * 0.78) h);
+  --lodge-yellow-300: oklch(from var(--lodge-yellow-500) calc(l + (1 - l) * 0.17) calc(c * 0.86) h);
+  --lodge-yellow-400: oklch(from var(--lodge-yellow-500) calc(l + (1 - l) * 0.09) calc(c * 0.94) h);
+  --lodge-yellow-600: oklch(from var(--lodge-yellow-500) calc(l * 0.92) calc(c * 0.92) h);
+  --lodge-yellow-700: oklch(from var(--lodge-yellow-500) calc(l * 0.85) calc(c * 0.84) h);
+  --lodge-yellow-800: oklch(from var(--lodge-yellow-500) calc(l * 0.77) calc(c * 0.75) h);
+  --lodge-yellow-900: oklch(from var(--lodge-yellow-500) calc(l * 0.69) calc(c * 0.67) h);
+  --lodge-yellow-950: oklch(from var(--lodge-yellow-500) calc(l * 0.60) calc(c * 0.58) h);
+
+  /* Whiskey Sour */
+  --whiskey-sour-500: var(--whiskey-sour-base, oklch(83.522% 0.0518 75.687));
+  --whiskey-sour: var(--whiskey-sour-500);
+  --whiskey-sour-muted: var(--whiskey-sour-50);
+  --whiskey-sour-fade: var(--whiskey-sour-200);
+
+  --whiskey-sour-50:  oklch(from var(--whiskey-sour-500) calc(l + (1 - l) * 0.50) calc(c * 0.48) h);
+  --whiskey-sour-100: oklch(from var(--whiskey-sour-500) calc(l + (1 - l) * 0.40) calc(c * 0.60) h);
+  --whiskey-sour-200: oklch(from var(--whiskey-sour-500) calc(l + (1 - l) * 0.30) calc(c * 0.70) h);
+  --whiskey-sour-300: oklch(from var(--whiskey-sour-500) calc(l + (1 - l) * 0.21) calc(c * 0.81) h);
+  --whiskey-sour-400: oklch(from var(--whiskey-sour-500) calc(l + (1 - l) * 0.10) calc(c * 0.90) h);
+  --whiskey-sour-600: oklch(from var(--whiskey-sour-500) calc(l * 0.92) calc(c * 0.91) h);
+  --whiskey-sour-700: oklch(from var(--whiskey-sour-500) calc(l * 0.85) calc(c * 0.84) h);
+  --whiskey-sour-800: oklch(from var(--whiskey-sour-500) calc(l * 0.77) calc(c * 0.75) h);
+  --whiskey-sour-900: oklch(from var(--whiskey-sour-500) calc(l * 0.69) calc(c * 0.67) h);
+  --whiskey-sour-950: oklch(from var(--whiskey-sour-500) calc(l * 0.61) calc(c * 0.58) h);
+
+  /* Copper */
+  --copper-500: var(--copper-base, oklch(52.61% 0.1011 45.09));
+  --copper: var(--copper-500);
+  --copper-muted: var(--copper-50);
+  --copper-fade: var(--copper-200);
+
+  --copper-50:  oklch(from var(--copper-500) calc(l + (1 - l) * 0.51) calc(c * 0.45) h);
+  --copper-100: oklch(from var(--copper-500) calc(l + (1 - l) * 0.40) calc(c * 0.55) h);
+  --copper-200: oklch(from var(--copper-500) calc(l + (1 - l) * 0.30) calc(c * 0.66) h);
+  --copper-300: oklch(from var(--copper-500) calc(l + (1 - l) * 0.20) calc(c * 0.77) h);
+  --copper-400: oklch(from var(--copper-500) calc(l + (1 - l) * 0.10) calc(c * 0.88) h);
+  --copper-600: oklch(from var(--copper-500) calc(l * 0.93) calc(c * 0.92) h);
+  --copper-700: oklch(from var(--copper-500) calc(l * 0.85) calc(c * 0.83) h);
+  --copper-800: oklch(from var(--copper-500) calc(l * 0.78) calc(c * 0.75) h);
+  --copper-900: oklch(from var(--copper-500) calc(l * 0.70) calc(c * 0.65) h);
+  --copper-950: oklch(from var(--copper-500) calc(l * 0.62) calc(c * 0.56) h);
+
+  /* Cowboy Umber */
+  --cowboy-umber-500: var(--cowboy-umber-base, oklch(35.13% 0.0409 33.02));
+  --cowboy-umber: var(--cowboy-umber-500);
+  --cowboy-umber-muted: var(--cowboy-umber-50);
+  --cowboy-umber-fade: var(--cowboy-umber-200);
+
+  --cowboy-umber-50:  oklch(from var(--cowboy-umber-500) calc(l + (1 - l) * 0.53) calc(c * 0.42) h);
+  --cowboy-umber-100: oklch(from var(--cowboy-umber-500) calc(l + (1 - l) * 0.43) calc(c * 0.50) h);
+  --cowboy-umber-200: oklch(from var(--cowboy-umber-500) calc(l + (1 - l) * 0.32) calc(c * 0.61) h);
+  --cowboy-umber-300: oklch(from var(--cowboy-umber-500) calc(l + (1 - l) * 0.22) calc(c * 0.70) h);
+  --cowboy-umber-400: oklch(from var(--cowboy-umber-500) calc(l + (1 - l) * 0.11) calc(c * 0.87) h);
+  --cowboy-umber-600: oklch(from var(--cowboy-umber-500) calc(l * 0.93) calc(c * 0.90) h);
+  --cowboy-umber-700: oklch(from var(--cowboy-umber-500) calc(l * 0.87) calc(c * 0.81) h);
+  --cowboy-umber-800: oklch(from var(--cowboy-umber-500) calc(l * 0.80) calc(c * 0.75) h);
+  --cowboy-umber-900: oklch(from var(--cowboy-umber-500) calc(l * 0.73) calc(c * 0.64) h);
+  --cowboy-umber-950: oklch(from var(--cowboy-umber-500) calc(l * 0.66) calc(c * 0.53) h);
+
+  /* Smoke */
+  --smoke-500: var(--smoke-base, oklch(33.51% 0.0102 139.44));
+  --smoke: var(--smoke-500);
+  --smoke-muted: var(--smoke-50);
+  --smoke-fade: var(--smoke-200);
+
+  --smoke-50:  oklch(from var(--smoke-500) calc(l + (1 - l) * 0.53) calc(c * 0.48) h);
+  --smoke-100: oklch(from var(--smoke-500) calc(l + (1 - l) * 0.43) calc(c * 0.56) h);
+  --smoke-200: oklch(from var(--smoke-500) calc(l + (1 - l) * 0.33) calc(c * 0.70) h);
+  --smoke-300: oklch(from var(--smoke-500) calc(l + (1 - l) * 0.23) calc(c * 0.72) h);
+  --smoke-400: oklch(from var(--smoke-500) calc(l + (1 - l) * 0.11) calc(c * 0.95) h);
+  --smoke-600: oklch(from var(--smoke-500) calc(l * 0.93) calc(c * 0.80) h);
+  --smoke-700: oklch(from var(--smoke-500) calc(l * 0.87) calc(c * 0.81) h);
+  --smoke-800: oklch(from var(--smoke-500) calc(l * 0.80) calc(c * 0.69) h);
+  --smoke-900: oklch(from var(--smoke-500) calc(l * 0.74) calc(c * 0.70) h);
+  --smoke-950: oklch(from var(--smoke-500) calc(l * 0.67) calc(c * 0.48) h);
     }
   </script>
 
@@ -759,10 +922,10 @@
       document.getElementById('count-btn-combos').textContent = `${filtered.length} schemes`;
 
       const variants = [
-        { key: 'filled', label: 'Filled', ringFilled: 'var(--filled-800)', ringOutline: 'var(--filled-300)', ringTranslucent: 'var(--filled-100)' },
-        { key: 'outline', label: 'Outline', ringFilled: 'var(--outline-800)', ringOutline: 'var(--outline-300)', ringTranslucent: 'var(--outline-100)' },
-        { key: 'translucent', label: 'Translucent', ringFilled: 'var(--translucent-800)', ringOutline: 'var(--translucent-300)', ringTranslucent: 'var(--translucent-100)' },
-        { key: 'transparent', label: 'Ghost', ringFilled: 'var(--transparent-800)', ringOutline: 'var(--transparent-300)', ringTranslucent: 'var(--transparent-100)' },
+        { key: 'filled', label: 'Filled' },
+        { key: 'outline', label: 'Outline' },
+        { key: 'translucent', label: 'Translucent' },
+        { key: 'transparent', label: 'Ghost' },
       ];
 
       for (const s of filtered) {
@@ -883,10 +1046,10 @@
       const scheme = COLOR_SCHEMES.find((s) => s.key === state.stateScheme) || COLOR_SCHEMES[0];
       const surfaceAttr = state.stateSurface === 'dark' ? 'dark' : 'light';
       const variants = [
-        { key: 'filled', label: 'control-filled', hoverCls: 'sim-hover', activeCls: 'sim-active', ringFilled: 'var(--filled-800)', ringOutline: 'var(--filled-300)', ringTranslucent: 'var(--filled-100)' },
-        { key: 'outline', label: 'control-outline', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline', ringFilled: 'var(--outline-800)', ringOutline: 'var(--outline-300)', ringTranslucent: 'var(--outline-100)' },
-        { key: 'translucent', label: 'control-translucent', hoverCls: 'sim-hover-translucent', activeCls: 'sim-active-outline', ringFilled: 'var(--translucent-800)', ringOutline: 'var(--translucent-300)', ringTranslucent: 'var(--translucent-100)' },
-        { key: 'transparent', label: 'control-transparent', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline', ringFilled: 'var(--transparent-800)', ringOutline: 'var(--transparent-300)', ringTranslucent: 'var(--transparent-100)' },
+        { key: 'filled', label: 'control-filled', hoverCls: 'sim-hover', activeCls: 'sim-active' },
+        { key: 'outline', label: 'control-outline', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline' },
+        { key: 'translucent', label: 'control-translucent', hoverCls: 'sim-hover-translucent', activeCls: 'sim-active-outline' },
+        { key: 'transparent', label: 'control-transparent', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline' },
       ];
 
       container.innerHTML = `
