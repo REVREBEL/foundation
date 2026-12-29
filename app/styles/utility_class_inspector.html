@@ -522,7 +522,7 @@
      * controls, and renders interactive matrices for radii, buttons, pills,
      * states, and controls.
      */
-    const COLOR_SCHEMES = [
+    const DEFAULT_COLOR_SCHEMES = [
       { key: 'dark', label: 'Dark', bg: 'var(--lake-forest)', fg: 'var(--paper)', border: 'var(--lake-forest-fade)', muted: 'var(--lake-forest-muted)' },
       { key: 'light', label: 'Light', bg: 'var(--paper)', fg: 'var(--lake-forest)', border: 'var(--paper-fade)', muted: 'var(--paper-muted)' },
       { key: 'alpine-linen', label: 'Alpine Linen', bg: 'var(--alpine-linen)', fg: 'var(--lake-forest)', border: 'var(--alpine-linen-fade)', muted: 'var(--alpine-linen-muted)' },
@@ -536,8 +536,9 @@
       { key: 'whiskey-sour', label: 'Whiskey Sour', bg: 'var(--whiskey-sour)', fg: 'var(--cowboy-umber)', border: 'var(--whiskey-sour-fade)', muted: 'var(--whiskey-sour-muted)' },
       { key: 'lodge-yellow', label: 'Lodge Yellow', bg: 'var(--lodge-yellow)', fg: 'var(--lake-forest)', border: 'var(--lodge-yellow-fade)', muted: 'var(--lodge-yellow-muted)' },
       { key: 'nude-ember', label: 'Nude Ember', bg: 'var(--nude-ember)', fg: 'var(--lake-forest)', border: 'var(--nude-ember-fade)', muted: 'var(--nude-ember-muted)' },
-      { key: 'paper', label: 'Paper', bg: 'var(--paper)', fg: 'var(--smoke)', border: 'var(--smoke-fade)', muted: 'var(--paper-muted)' },
+      { key: 'paper', label: 'Paper', bg: 'var(--paper)', fg: 'var(--smoke)', border: 'var(--paper-fade)', muted: 'var(--paper-muted)' },
     ];
+    let COLOR_SCHEMES = DEFAULT_COLOR_SCHEMES.map((s) => ({ ...s }));
 
     const RADII_TOKENS = [
       { token: '--radius-btn-xs', cls: 'btn-xs', ratio: '0.714×' },
@@ -548,16 +549,17 @@
       { token: '--radius-btn-xl', cls: 'btn-xl', ratio: '1.428×' },
     ];
 
-    const BTN_SIZES = [
-      { cls: 'btn-xs', radiusVar: '--radius-btn-xs', fontVar: '--_btn-font-xs', pt: 3.0, pb: 2.0, px: 3.0, borderVar: '--border-btn' },
-      { cls: 'btn-sm', radiusVar: '--radius-btn-sm', fontVar: '--_btn-font-sm', pt: 3.4, pb: 2.6, px: 3.4, borderVar: '--border-btn' },
-      { cls: 'btn', radiusVar: '--radius-btn', fontVar: '--_btn-font-default', pt: 3.2, pb: 2.0, px: 3.4, borderVar: '--border-btn' },
-      { cls: 'btn-md', radiusVar: '--radius-btn-md', fontVar: '--_btn-font-md', pt: 3.6, pb: 2.8, px: 3.6, borderVar: '--border-btn' },
-      { cls: 'btn-lg', radiusVar: '--radius-btn-lg', fontVar: '--_btn-font-lg', pt: 3.9, pb: 3.0, px: 3.9, borderVar: '--border-btn-lg' },
-      { cls: 'btn-xl', radiusVar: '--radius-btn-xl', fontVar: '--_btn-font-xl', pt: 4.2, pb: 3.2, px: 4.2, borderVar: '--border-btn-lg' },
-      { cls: 'btn-card', radiusVar: '--radius-btn-xs', fontVar: '--_btn-font-xs', pt: 3.0, pb: 2.0, px: 3.0, borderVar: '--border-btn', minH: 11 },
-      { cls: 'btn-card-fitted', radiusVar: '--radius-btn-xs', fontVar: '--_btn-font-xs', pt: 3.0, pb: 2.0, px: 3.0, borderVar: '--border-btn', minH: 10 },
+    const DEFAULT_BTN_SIZES = [
+      { cls: 'btn-xs', radiusVar: '--radius-btn-xs', fontVar: '--_btn-font-xs', pt: 2.25, pb: 2.25, px: 3.0, borderVar: '--border-btn' },
+      { cls: 'btn-sm', radiusVar: '--radius-btn-sm', fontVar: '--_btn-font-sm', pt: 2.5, pb: 2.5, px: 3.4, borderVar: '--border-btn' },
+      { cls: 'btn', radiusVar: '--radius-btn', fontVar: '--_btn-font-default', pt: 2.75, pb: 2.75, px: 3.6, borderVar: '--border-btn' },
+      { cls: 'btn-md', radiusVar: '--radius-btn-md', fontVar: '--_btn-font-md', pt: 3.0, pb: 3.0, px: 3.8, borderVar: '--border-btn' },
+      { cls: 'btn-lg', radiusVar: '--radius-btn-lg', fontVar: '--_btn-font-lg', pt: 3.25, pb: 3.25, px: 4.0, borderVar: '--border-btn-lg' },
+      { cls: 'btn-xl', radiusVar: '--radius-btn-xl', fontVar: '--_btn-font-xl', pt: 3.5, pb: 3.5, px: 4.2, borderVar: '--border-btn-lg' },
+      { cls: 'btn-card', radiusVar: '--radius-btn-xs', fontVar: '--_btn-font-xs', pt: 2.25, pb: 2.25, px: 3.0, borderVar: '--border-btn', minH: 11 },
+      { cls: 'btn-card-fitted', radiusVar: '--radius-btn-xs', fontVar: '--_btn-font-xs', pt: 2.25, pb: 2.25, px: 3.0, borderVar: '--border-btn', minH: 10 },
     ];
+    let BTN_SIZES = DEFAULT_BTN_SIZES.map((b) => ({ ...b }));
 
     const PILL_SIZES = [
       { cls: 'pill-xs', rem: 0.6875, pt: 1.0, px: 2.0, pb: 0.5 },
@@ -974,14 +976,107 @@
       renderControlsSection();
     }
 
-    // Populate state scheme dropdown
+    // Populate (or refresh) state scheme dropdown
     const stateSelect = document.getElementById('state-scheme-select');
-    for (const s of COLOR_SCHEMES) {
-      const opt = document.createElement('option');
-      opt.value = s.key;
-      opt.textContent = `control-color-${s.key}`;
-      if (s.key === state.stateScheme) opt.selected = true;
-      stateSelect.appendChild(opt);
+    function populateStateSelect() {
+      stateSelect.innerHTML = '';
+      for (const s of COLOR_SCHEMES) {
+        const opt = document.createElement('option');
+        opt.value = s.key;
+        opt.textContent = `control-color-${s.key}`;
+        if (s.key === state.stateScheme) opt.selected = true;
+        stateSelect.appendChild(opt);
+      }
+    }
+    populateStateSelect();
+
+    /**
+     * Parse @utility btn* and @utility control-color-* blocks from utilities.css
+     * so live edits and Browse uploads update BTN_SIZES & COLOR_SCHEMES automatically.
+     */
+    function parseUtilitiesCss(cssText) {
+      const clean = String(cssText || '').replace(/\/\*[\s\S]*?\*\//g, '');
+      const utilityRe = /@utility\s+([a-zA-Z0-9_-]+)\s*\{([^}]*)\}/g;
+      const blocks = new Map();
+      let m;
+      while ((m = utilityRe.exec(clean)) !== null) {
+        blocks.set(m[1], m[2]);
+      }
+
+      // 1. Update COLOR_SCHEMES from @utility control-color-*
+      const parsedSchemes = [];
+      for (const [name, body] of blocks.entries()) {
+        if (!name.startsWith('control-color-')) continue;
+        const key = name.slice('control-color-'.length);
+        const getVar = (primary, legacy) => {
+          const re = new RegExp(`(?:${primary}|${legacy})\\s*:\\s*([^;]+);`);
+          const hit = body.match(re);
+          return hit ? hit[1].trim() : null;
+        };
+        const bg = getVar('--_ctrl-bg', '--bg');
+        const fg = getVar('--_ctrl-fg', '--fg');
+        const border = getVar('--_ctrl-border', '--border');
+        const muted = getVar('--_ctrl-muted', '--muted');
+        if (bg && fg) {
+          const existing = DEFAULT_COLOR_SCHEMES.find((s) => s.key === key);
+          const label = existing
+            ? existing.label
+            : key.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+          parsedSchemes.push({
+            key,
+            label,
+            bg,
+            fg,
+            border: border || bg,
+            muted: muted || border || bg,
+          });
+        }
+      }
+      if (parsedSchemes.length > 0) {
+        COLOR_SCHEMES = parsedSchemes;
+        if (!COLOR_SCHEMES.some((s) => s.key === state.stateScheme)) {
+          state.stateScheme = COLOR_SCHEMES[0].key;
+        }
+        populateStateSelect();
+      }
+
+      // 2. Update BTN_SIZES from @utility btn*
+      const unitVal = (body, prop) => {
+        const re = new RegExp(`${prop}\\s*:\\s*calc\\(\\s*var\\(\\s*--_btn-unit\\s*\\)\\s*\\*\\s*([0-9.]+)\\s*\\)`);
+        const hit = body.match(re);
+        return hit ? parseFloat(hit[1]) : null;
+      };
+      const updatedBtns = DEFAULT_BTN_SIZES.map((def) => {
+        const body = blocks.get(def.cls);
+        if (!body) return { ...def };
+        const next = { ...def };
+        const pb = unitVal(body, 'padding-block');
+        const pt = unitVal(body, 'padding-top');
+        const pbot = unitVal(body, 'padding-bottom');
+        const px = unitVal(body, 'padding-inline');
+        const minH = unitVal(body, 'min-height');
+        if (pb !== null) { next.pt = pb; next.pb = pb; }
+        if (pt !== null) next.pt = pt;
+        if (pbot !== null) next.pb = pbot;
+        if (px !== null) next.px = px;
+        if (minH !== null) next.minH = minH;
+        return next;
+      });
+      // Resolve @apply btn-* inheritance (e.g., btn-card / btn-card-fitted inheriting btn-xs)
+      for (const b of updatedBtns) {
+        const body = blocks.get(b.cls);
+        if (!body) continue;
+        const applyHit = body.match(/@apply\s+(btn(?:-[a-z0-9-]+)?)\s*;/);
+        if (applyHit) {
+          const parent = updatedBtns.find((p) => p.cls === applyHit[1]);
+          if (parent) {
+            if (unitVal(body, 'padding-top') === null && unitVal(body, 'padding-block') === null) b.pt = parent.pt;
+            if (unitVal(body, 'padding-bottom') === null && unitVal(body, 'padding-block') === null) b.pb = parent.pb;
+            if (unitVal(body, 'padding-inline') === null) b.px = parent.px;
+          }
+        }
+      }
+      BTN_SIZES = updatedBtns;
     }
 
     // Bindings
@@ -1017,8 +1112,11 @@
       document.getElementById('toggle-surface-backdrop').checked = false;
       stateSelect.value = 'copper';
       syncStateBgButtons();
-      document.getElementById('injected-foundation-css').textContent = '';
-      document.getElementById('injected-utilities-css').textContent = '';
+      COLOR_SCHEMES = DEFAULT_COLOR_SCHEMES.map((s) => ({ ...s }));
+      BTN_SIZES = DEFAULT_BTN_SIZES.map((b) => ({ ...b }));
+      populateStateSelect();
+      document.getElementById('injected-foundation-css').textContent = document.getElementById('default-foundation-css').textContent;
+      document.getElementById('injected-utilities-css').textContent = document.getElementById('default-utilities-css').textContent;
       renderAll();
       showToast('Reset to utilities.css defaults');
     });
@@ -1026,8 +1124,10 @@
     document.getElementById('file-utilities').addEventListener('change', async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
-      document.getElementById('injected-utilities-css').textContent = await f.text();
-      showToast(`Loaded ${f.name}`);
+      const cssText = await f.text();
+      document.getElementById('injected-utilities-css').textContent = cssText;
+      parseUtilitiesCss(cssText);
+      showToast(`Loaded & parsed ${f.name}`);
       renderAll();
     });
 
@@ -1049,10 +1149,35 @@
     }, { passive: true });
     scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Inject base foundation + utilities defaults on init
+    // Inject base foundation + utilities defaults on init, then auto-load live sibling CSS when served over HTTP(S)
     document.getElementById('injected-foundation-css').textContent = document.getElementById('default-foundation-css').textContent;
     document.getElementById('injected-utilities-css').textContent = document.getElementById('default-utilities-css').textContent;
     renderAll();
+
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      (async () => {
+        try {
+          const [colorsRes, utilRes] = await Promise.all([
+            fetch('./colors.css', { cache: 'no-store' }).catch(() => null),
+            fetch('./utilities.css', { cache: 'no-store' }).catch(() => null),
+          ]);
+          let updated = false;
+          if (colorsRes && colorsRes.ok) {
+            document.getElementById('injected-foundation-css').textContent = await colorsRes.text();
+            updated = true;
+          }
+          if (utilRes && utilRes.ok) {
+            const cssText = await utilRes.text();
+            document.getElementById('injected-utilities-css').textContent = cssText;
+            parseUtilitiesCss(cssText);
+            updated = true;
+          }
+          if (updated) renderAll();
+        } catch {
+          // Fall back silently to embedded defaults
+        }
+      })();
+    }
   </script>
 </body>
 </html>
