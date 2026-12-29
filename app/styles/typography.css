@@ -111,46 +111,9 @@
 
 @font-face {
   font-family: 'Noto Emoji';
+  /* TODO: verify filename spelling on disk (NotoEmjoi vs NotoEmoji) */
   src: url('/fonts/NotoEmoji/NotoEmjoi-VariableFont_wght.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-}
-
-
-:root {
-  --text-size-xxs: clamp(0.75rem, 0.72rem + 0.12vw, 0.95rem);
-  --text-size-xs: clamp(0.85rem, 0.82rem + 0.12vw, 0.95rem);
-  --text-size-sm: clamp(0.95rem, 0.92rem + 0.12vw, 1.05rem);
-  --text-size-base: clamp(1.05rem, 1rem + 0.12vw, 1.15rem);
-  --text-size-md: clamp(1.15rem, 1.1rem + 0.12vw, 1.25rem);
-  --text-size-lg: clamp(1.25rem, 1.2rem + 0.12vw, 1.35rem);
-  --text-size-xl: clamp(1.45rem, 1.4rem + 0.12vw, 1.55rem);
-}
-
-@theme inline {
-  --text-xxs: var(--text-size-xxs);
-  --text-xs: var(--text-size-xs);
-  --text-sm: var(--text-size-sm);
-  --text-base: var(--text-size-base);
-  --text-md: var(--text-size-md);
-  --text-lg: var(--text-size-lg);
-  --text-xl: var(--text-size-xl);
-}
-
-@theme {
-  
-  /* Typography Families */
-  
-  --font-body: "Uchen", Georgia, serif;
-  --font-headline: "DesertRain", Georgia, serif;
-  --font-heading: "DesertRain", Georgia, serif;
-  --font-subheading: "Brothers", "League Spartan", sans-serif;
-  --font-button: "Brothers", "Brothers", "Brothers", "Rockwell", "Clarendon", Georgia, serif;
-  --font-label: "Brothers", "League Spartan", sans-serif;
-  --font-eyebrow: "Bianco Sans", "League Spartan", sans-serif;
-  --font-number: "Bianco Sans", "League Spartan", sans-serif;
-  --font-blockquote: "Cedarville", cursive;
-  --font-emoji: "Noto Emoji", sans-serif;
-  --font-accent: "Tequila Blanco Squat", sans-serif;
 }

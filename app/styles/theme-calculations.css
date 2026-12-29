@@ -60,6 +60,9 @@
   --ap-font-label: var(--font-serif);
   --ap-font-eyebrow: var(--font-mono);
   --ap-font-number: var(--font-mono);
+  --ap-font-blockquote: var(--font-blockquote);
+  --ap-font-emoji: var(--font-emoji);
+  --ap-font-accent: var(--font-accent);
 
   /* Fluid UI Text Scale (preserved from typography.css for controls & body UI) */
   --text-size-xxs: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
@@ -148,46 +151,48 @@
 }
 
 /* 3. Type Lockup Guardrails (Subhead 1-2 steps smaller; Eyebrow <= headline/2 with min floor) */
-.type-lockup {
-  --_headline-size: var(--ap-heading-font-size-lg);
-  --_safe-ratio: max(1.125, var(--heading-ratio, 1.25));
-  --_subhead-divisor: var(--_safe-ratio);
-}
+@layer components {
+  .type-lockup {
+    --_headline-size: var(--ap-heading-font-size-lg);
+    --_safe-ratio: max(1.125, var(--heading-ratio, 1.25));
+    --_subhead-divisor: var(--_safe-ratio);
+  }
 
-.type-lockup[data-size="xs"]   { --_headline-size: var(--ap-heading-font-size-xs); }
-.type-lockup[data-size="sm"]   { --_headline-size: var(--ap-heading-font-size-sm); }
-.type-lockup[data-size="base"] { --_headline-size: var(--ap-heading-font-size-base); }
-.type-lockup[data-size="md"]   { --_headline-size: var(--ap-heading-font-size-md); }
-.type-lockup[data-size="lg"]   { --_headline-size: var(--ap-heading-font-size-lg); }
-.type-lockup[data-size="xl"]   { --_headline-size: var(--ap-heading-font-size-xl); }
+  .type-lockup[data-size="xs"]   { --_headline-size: var(--ap-heading-font-size-xs); }
+  .type-lockup[data-size="sm"]   { --_headline-size: var(--ap-heading-font-size-sm); }
+  .type-lockup[data-size="base"] { --_headline-size: var(--ap-heading-font-size-base); }
+  .type-lockup[data-size="md"]   { --_headline-size: var(--ap-heading-font-size-md); }
+  .type-lockup[data-size="lg"]   { --_headline-size: var(--ap-heading-font-size-lg); }
+  .type-lockup[data-size="xl"]   { --_headline-size: var(--ap-heading-font-size-xl); }
 
-.type-lockup[data-subhead-step="2"] {
-  --_subhead-divisor: calc(var(--_safe-ratio) * var(--_safe-ratio));
-}
+  .type-lockup[data-subhead-step="2"] {
+    --_subhead-divisor: calc(var(--_safe-ratio) * var(--_safe-ratio));
+  }
 
-.type-lockup [data-role="eyebrow"] {
-  font-family: var(--ap-font-eyebrow);
-  font-size: clamp(var(--ap-eyebrow-min-size), calc(var(--_headline-size) / 2), calc(var(--_headline-size) / 2));
-  font-weight: var(--ap-eyebrow-weight);
-  text-transform: var(--ap-eyebrow-case);
-  line-height: 1.2;
-  letter-spacing: 0.06em;
-}
+  .type-lockup [data-role="eyebrow"] {
+    font-family: var(--ap-font-eyebrow);
+    font-size: clamp(var(--ap-eyebrow-min-size), calc(var(--_headline-size) / 2), calc(var(--_headline-size) / 2));
+    font-weight: var(--ap-eyebrow-weight);
+    text-transform: var(--ap-eyebrow-case);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+  }
 
-.type-lockup [data-role="headline"] {
-  font-family: var(--ap-font-headline);
-  font-size: var(--_headline-size);
-  font-weight: var(--ap-headline-weight);
-  text-transform: var(--ap-headline-case);
-  line-height: 1.15;
-}
+  .type-lockup [data-role="headline"] {
+    font-family: var(--ap-font-headline);
+    font-size: var(--_headline-size);
+    font-weight: var(--ap-headline-weight);
+    text-transform: var(--ap-headline-case);
+    line-height: 1.15;
+  }
 
-.type-lockup [data-role="subhead"] {
-  font-family: var(--ap-font-subheading);
-  font-size: clamp(0.875rem, calc(var(--_headline-size) / var(--_subhead-divisor)), calc(var(--_headline-size) * 0.9));
-  font-weight: var(--ap-subhead-weight);
-  text-transform: var(--ap-subhead-case);
-  line-height: 1.35;
+  .type-lockup [data-role="subhead"] {
+    font-family: var(--ap-font-subheading);
+    font-size: clamp(0.875rem, calc(var(--_headline-size) / var(--_subhead-divisor)), calc(var(--_headline-size) * 0.9));
+    font-weight: var(--ap-subhead-weight);
+    text-transform: var(--ap-subhead-case);
+    line-height: 1.35;
+  }
 }
 
 /* 4. Consolidated Tailwind @theme Scales (folded from theme.css & typography.css) */
@@ -201,9 +206,9 @@
   --font-label: var(--ap-font-label);
   --font-eyebrow: var(--ap-font-eyebrow);
   --font-number: var(--ap-font-number);
-  --font-blockquote: var(--font-blockquote);
-  --font-emoji: var(--font-emoji);
-  --font-accent: var(--font-accent);
+  --font-blockquote: var(--ap-font-blockquote);
+  --font-emoji: var(--ap-font-emoji);
+  --font-accent: var(--ap-font-accent);
 
   --font-ap-body: var(--ap-font-body);
   --font-ap-headline: var(--ap-font-headline);

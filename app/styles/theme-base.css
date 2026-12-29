@@ -4,8 +4,9 @@
  */
 
 :root {
+  color-scheme: light;
   
-/* Brand Palette Seeds (each feeds *-500 in colors.css) */
+  /* Brand Palette Seeds (each feeds *-500 in colors.css) */
 
   --mist-base: oklch(96.115% 0.00011 271.152);
   --ash-base: oklch(83.035% 0.01728 88.003);
@@ -112,6 +113,8 @@
 
 
 .dark {
+  color-scheme: dark;
+
   --background: var(--smoke-950);
   --foreground: var(--paper);
   --card: var(--smoke-900);
