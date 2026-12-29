@@ -49,7 +49,7 @@
   border-radius: var(--radius-btn);
   border-width: var(--border-btn);
   border-style: solid;
-  line-height: 100%;
+  line-height: 1;
   letter-spacing: 0.05em;
   padding-top: calc(var(--_btn-unit) * 3.2);    /* 0.80rem at 1x */
   padding-bottom: calc(var(--_btn-unit) * 2.0); /* 0.50rem at 1x */
@@ -93,9 +93,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 4.0);    /* 1.00rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 3.2); /* 0.80rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 4.0); /* 1.00rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 3.6);    /* 0.90rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.8); /* 0.70rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.6); /* 0.90rem at 1x */
 }
 
 @utility btn-lg {
@@ -107,9 +107,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 3.8);    /* 0.95rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.6); /* 0.65rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.8); /* 0.95rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 3.9);    /* 0.975rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 3.0); /* 0.75rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.9); /* 0.975rem at 1x */
 }
 
 @utility btn-xl {
@@ -122,20 +122,18 @@
   line-height: 1;
   letter-spacing: 0.05em;
   padding-top: calc(var(--_btn-unit) * 4.2);    /* 1.05rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 3.0); /* 0.75rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 3.2); /* 0.80rem at 1x */
   padding-inline: calc(var(--_btn-unit) * 4.2); /* 1.05rem at 1x */
 }
 
 @utility btn-card {
   @apply btn-xs;
-  height: calc(var(--_btn-unit) * 11);
   min-height: calc(var(--_btn-unit) * 11);
   white-space: nowrap;
 }
 
 @utility btn-card-fitted {
   @apply btn-xs;
-  height: calc(var(--_btn-unit) * 10);
   min-height: calc(var(--_btn-unit) * 10);
   white-space: nowrap;
 }
@@ -166,132 +164,132 @@
 }
 
 /* ==========================================================================
-   LAYER B: SWITCHABLE COLOR SCHEMES (Exposes --bg, --fg, --border [fade=200], --muted [50])
+   LAYER B: SWITCHABLE COLOR SCHEMES (Namespaced --_ctrl-* vars to avoid shadowing global --border/--muted)
    ========================================================================== */
 
 @utility control-color-dark {
-  --bg: var(--lake-forest);
-  --fg: var(--paper);
-  --border: var(--lake-forest-fade);
-  --muted: var(--lake-forest-muted);
+  --_ctrl-bg: var(--lake-forest);
+  --_ctrl-fg: var(--paper);
+  --_ctrl-border: var(--lake-forest-fade);
+  --_ctrl-muted: var(--lake-forest-muted);
 }
 
 @utility control-color-light {
-  --bg: var(--paper);
-  --fg: var(--lake-forest);
-  --border: var(--paper-fade);
-  --muted: var(--paper-muted);
+  --_ctrl-bg: var(--paper);
+  --_ctrl-fg: var(--lake-forest);
+  --_ctrl-border: var(--paper-fade);
+  --_ctrl-muted: var(--paper-muted);
 }
 
 @utility control-color-alpine-linen {
-  --bg: var(--alpine-linen);
-  --fg: var(--lake-forest);
-  --border: var(--alpine-linen-fade);
-  --muted: var(--alpine-linen-muted);
+  --_ctrl-bg: var(--alpine-linen);
+  --_ctrl-fg: var(--lake-forest);
+  --_ctrl-border: var(--alpine-linen-fade);
+  --_ctrl-muted: var(--alpine-linen-muted);
 }
 
 @utility control-color-cowboy-umber {
-  --bg: var(--cowboy-umber);
-  --fg: var(--alpine-linen);
-  --border: var(--cowboy-umber-fade);
-  --muted: var(--cowboy-umber-muted);
+  --_ctrl-bg: var(--cowboy-umber);
+  --_ctrl-fg: var(--alpine-linen);
+  --_ctrl-border: var(--cowboy-umber-fade);
+  --_ctrl-muted: var(--cowboy-umber-muted);
 }
 
 @utility control-color-smoke {
-  --bg: var(--smoke);
-  --fg: var(--paper);
-  --border: var(--smoke-fade);
-  --muted: var(--smoke-muted);
+  --_ctrl-bg: var(--smoke);
+  --_ctrl-fg: var(--paper);
+  --_ctrl-border: var(--smoke-fade);
+  --_ctrl-muted: var(--smoke-muted);
 }
 
 @utility control-color-lake-forest {
-  --bg: var(--lake-forest);
-  --fg: var(--alpine-linen);
-  --border: var(--lake-forest-fade);
-  --muted: var(--lake-forest-muted);
+  --_ctrl-bg: var(--lake-forest);
+  --_ctrl-fg: var(--alpine-linen);
+  --_ctrl-border: var(--lake-forest-fade);
+  --_ctrl-muted: var(--lake-forest-muted);
 }
 
 @utility control-color-copper {
-  --bg: var(--copper);
-  --fg: var(--alpine-linen-200);
-  --border: var(--copper-fade);
-  --muted: var(--copper-muted);
+  --_ctrl-bg: var(--copper);
+  --_ctrl-fg: var(--alpine-linen-200);
+  --_ctrl-border: var(--copper-fade);
+  --_ctrl-muted: var(--copper-muted);
 }
 
 @utility control-color-oxblood {
-  --bg: var(--oxblood);
-  --fg: var(--alpine-linen-200);
-  --border: var(--oxblood-fade);
-  --muted: var(--oxblood-muted);
+  --_ctrl-bg: var(--oxblood);
+  --_ctrl-fg: var(--alpine-linen-200);
+  --_ctrl-border: var(--oxblood-fade);
+  --_ctrl-muted: var(--oxblood-muted);
 }
 
 @utility control-color-oxidized-teal {
-  --bg: var(--oxidized-teal);
-  --fg: var(--paper);
-  --border: var(--oxidized-teal-fade);
-  --muted: var(--oxidized-teal-muted);
+  --_ctrl-bg: var(--oxidized-teal);
+  --_ctrl-fg: var(--paper);
+  --_ctrl-border: var(--oxidized-teal-fade);
+  --_ctrl-muted: var(--oxidized-teal-muted);
 }
 
 @utility control-color-bandana-red {
-  --bg: var(--bandana-red);
-  --fg: var(--paper);
-  --border: var(--bandana-red-fade);
-  --muted: var(--bandana-red-muted);
+  --_ctrl-bg: var(--bandana-red);
+  --_ctrl-fg: var(--paper);
+  --_ctrl-border: var(--bandana-red-fade);
+  --_ctrl-muted: var(--bandana-red-muted);
 }
 
 @utility control-color-whiskey-sour {
-  --bg: var(--whiskey-sour);
-  --fg: var(--cowboy-umber);
-  --border: var(--whiskey-sour-fade);
-  --muted: var(--whiskey-sour-muted);
+  --_ctrl-bg: var(--whiskey-sour);
+  --_ctrl-fg: var(--cowboy-umber);
+  --_ctrl-border: var(--whiskey-sour-fade);
+  --_ctrl-muted: var(--whiskey-sour-muted);
 }
 
 @utility control-color-lodge-yellow {
-  --bg: var(--lodge-yellow);
-  --fg: var(--lake-forest);
-  --border: var(--lodge-yellow-fade);
-  --muted: var(--lodge-yellow-muted);
+  --_ctrl-bg: var(--lodge-yellow);
+  --_ctrl-fg: var(--lake-forest);
+  --_ctrl-border: var(--lodge-yellow-fade);
+  --_ctrl-muted: var(--lodge-yellow-muted);
 }
 
 @utility control-color-nude-ember {
-  --bg: var(--nude-ember);
-  --fg: var(--lake-forest);
-  --border: var(--nude-ember-fade);
-  --muted: var(--nude-ember-muted);
+  --_ctrl-bg: var(--nude-ember);
+  --_ctrl-fg: var(--lake-forest);
+  --_ctrl-border: var(--nude-ember-fade);
+  --_ctrl-muted: var(--nude-ember-muted);
 }
 
 @utility control-color-paper {
-  --bg: var(--paper);
-  --fg: var(--smoke);
-  --border: var(--smoke-fade);
-  --muted: var(--paper-muted);
+  --_ctrl-bg: var(--paper);
+  --_ctrl-fg: var(--smoke);
+  --_ctrl-border: var(--smoke-fade);
+  --_ctrl-muted: var(--paper-muted);
 }
 
 /* ==========================================================================
-   LAYER A2: VARIANT & STATE ENGINE (Consumes --bg, --fg, --border [fade], --muted)
+   LAYER A2: VARIANT & STATE ENGINE (Consumes --_ctrl-bg, --_ctrl-fg, --_ctrl-border, --_ctrl-muted)
    ========================================================================== */
 
-@utility control-border-background { --selected-control-border: var(--bg); }
-@utility control-border-foreground { --selected-control-border: var(--fg); }
-@utility control-border-faded      { --selected-control-border: var(--border); }
+@utility control-border-background { --selected-control-border: var(--_ctrl-bg); }
+@utility control-border-foreground { --selected-control-border: var(--_ctrl-fg); }
+@utility control-border-faded      { --selected-control-border: var(--_ctrl-border); }
 @utility control-not-clickable     { cursor: default; }
 
 @utility control-filled {
   border-width: 2px;
   border-style: solid;
-  background-color: var(--bg);
-  color: var(--fg);
-  border-color: var(--selected-control-border);
+  background-color: var(--_ctrl-bg);
+  color: var(--_ctrl-fg);
+  border-color: var(--selected-control-border, var(--_ctrl-bg));
   &:hover:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--bg) 78%, var(--border));
+    background-color: color-mix(in oklch, var(--_ctrl-bg) 78%, var(--_ctrl-border));
   }
-  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--bg) 62%, var(--border));
+    background-color: color-mix(in oklch, var(--_ctrl-bg) 62%, var(--_ctrl-border));
   }
   &:disabled {
-    background-color: color-mix(in oklch, var(--bg) 45%, var(--muted));
-    border-color: var(--muted);
+    background-color: color-mix(in oklch, var(--_ctrl-bg) 45%, var(--_ctrl-muted));
+    border-color: var(--_ctrl-muted);
     opacity: 0.65;
     cursor: not-allowed;
   }
@@ -299,103 +297,105 @@
 
 @utility control-outline {
   background-color: transparent;
-  color: var(--bg);
+  color: var(--_ctrl-bg);
   border-style: solid;
   border-width: 2px;
-  border-color: var(--selected-control-border);
+  border-color: var(--selected-control-border, var(--_ctrl-bg));
   &:hover:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--muted) 35%, transparent);
-    border-color: var(--bg);
+    background-color: color-mix(in oklch, var(--_ctrl-muted) 35%, transparent);
+    border-color: var(--_ctrl-bg);
   }
-  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--border) 45%, transparent);
+    background-color: color-mix(in oklch, var(--_ctrl-border) 45%, transparent);
   }
-  &:disabled { border-color: var(--muted); opacity: 0.6; cursor: not-allowed; }
+  &:disabled { border-color: var(--_ctrl-muted); opacity: 0.6; cursor: not-allowed; }
 }
 
 @utility control-pill-outline {
   background-color: transparent;
-  color: var(--bg);
+  color: var(--_ctrl-bg);
   border-width: 2px;
   border-style: solid;
-  border-color: var(--selected-control-border);
+  border-color: var(--selected-control-border, var(--_ctrl-bg));
   &:hover:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--muted) 35%, transparent);
+    background-color: color-mix(in oklch, var(--_ctrl-muted) 35%, transparent);
   }
-  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--border) 45%, transparent);
+    background-color: color-mix(in oklch, var(--_ctrl-border) 45%, transparent);
   }
-  &:disabled { border-color: var(--muted); opacity: 0.6; cursor: not-allowed; }
+  &:disabled { border-color: var(--_ctrl-muted); opacity: 0.6; cursor: not-allowed; }
 }
 
 @utility control-transparent {
   background-color: transparent;
-  color: var(--bg);
+  color: var(--_ctrl-bg);
   border-color: transparent;
   border-style: none;
   &:hover:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--muted) 30%, transparent);
+    background-color: color-mix(in oklch, var(--_ctrl-muted) 30%, transparent);
   }
-  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--border) 40%, transparent);
+    background-color: color-mix(in oklch, var(--_ctrl-border) 40%, transparent);
   }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 
 @utility control-translucent {
-  background-color: color-mix(in oklch, var(--bg) 15%, transparent);
-  color: var(--bg);
-  border: 2px solid var(--selected-control-border);
+  background-color: color-mix(in oklch, var(--_ctrl-bg) 15%, transparent);
+  color: var(--_ctrl-bg);
+  border: 2px solid var(--selected-control-border, var(--_ctrl-bg));
   &:hover:not(:disabled):not([data-clickable="false"]) {
-    background-color: color-mix(in oklch, var(--border) 28%, transparent);
+    background-color: color-mix(in oklch, var(--_ctrl-border) 28%, transparent);
   }
-  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 
 /* Text-case, Checkout Field & Focus Token Helpers */
 @utility text-case-uppercase { text-transform: uppercase; }
-@utility text-case-title     { text-transform: capitalize; }
+/* Editorial Title Case is formatted via toTitleCase() in JS, not CSS text-transform: capitalize */
 @utility text-case-lowercase { text-transform: lowercase; }
 
 @utility checkout-field {
   width: 100%;
   border-width: 2px;
   border-style: solid;
-  border-color: var(--alpine-linen);
+  border-color: var(--input);
   border-radius: calc(var(--radius-btn) * 0.85);
-  background-color: var(--paper);
+  background-color: var(--background);
   padding: calc(var(--_btn-unit) * 3) calc(var(--_btn-unit) * 4);
-  color: var(--smoke);
+  color: var(--foreground);
   font-size: var(--text-sm);
   line-height: 1.5;
-  box-shadow: 0 1px 2px var(--cowboy-umber);
-  outline: none;
+  box-shadow: var(--ap-shadow-2xs);
   transition: border-color 160ms ease, box-shadow 160ms ease;
-  &:focus {
-    border-color: var(--cowboy-umber);
-    box-shadow: 0 0 0 3px var(--cowboy-umber-fade);
+  &:focus-visible {
+    border-color: var(--ring);
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 25%, transparent);
   }
-  &::placeholder { color: var(--cowboy-umber-fade); }
+  &::placeholder { color: var(--muted-foreground); }
 }
 
 @utility primary {
-  --bg: var(--cowboy-umber);
-  --fg: var(--alpine-linen);
-  --border: var(--cowboy-umber-fade);
-  --muted: var(--cowboy-umber-muted);
+  --_ctrl-bg: var(--cowboy-umber);
+  --_ctrl-fg: var(--alpine-linen);
+  --_ctrl-border: var(--cowboy-umber-fade);
+  --_ctrl-muted: var(--cowboy-umber-muted);
 }
 
 @utility secondary {
-  --bg: var(--alpine-linen);
-  --fg: var(--lake-forest);
-  --border: var(--alpine-linen-fade);
-  --muted: var(--alpine-linen-muted);
+  --_ctrl-bg: var(--alpine-linen);
+  --_ctrl-fg: var(--lake-forest);
+  --_ctrl-border: var(--alpine-linen-fade);
+  --_ctrl-muted: var(--alpine-linen-muted);
 }
 
+/* TODO: verify if any components still consume --button-bg / --icon-bg / --invert-bg */
 @utility focus-default {
   --button-bg: var(--secondary);
   --button-fg: var(--secondary-foreground);
