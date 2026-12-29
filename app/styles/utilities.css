@@ -1,0 +1,433 @@
+/* src/styles/utilities.css
+ * Layer A: Control Structure (btn-*, pill-*, control-filled/outline/transparent/translucent, control-border-*)
+ * Layer B: Switchable Approved Color Schemes (control-color-*)
+ */
+
+:root, .dark {
+  /* Base Button Sizing Engine (driven by theme-base.css --control-scale, --button-step-ratio, --spacing, --radius) */
+  --_btn-unit: calc(var(--spacing) * var(--control-scale, 1));
+  --_btn-step: var(--button-step-ratio, 1.125);
+
+  /* Font sizes stepped cleanly from base multiplier */
+  --_btn-font-default: calc(var(--text-size-sm) * var(--control-scale, 1));
+  --_btn-font-sm: calc(var(--_btn-font-default) / var(--_btn-step));
+  --_btn-font-xs: calc(var(--_btn-font-sm) / var(--_btn-step));
+  --_btn-font-md: calc(var(--_btn-font-default) * var(--_btn-step));
+  --_btn-font-lg: calc(var(--_btn-font-md) * var(--_btn-step));
+  --_btn-font-xl: calc(var(--_btn-font-lg) * var(--_btn-step));
+
+  /* Radii scaled from base --radius (14px default) */
+  --radius-btn: calc(var(--radius, 14px) * var(--control-scale, 1));
+  --radius-btn-sm: calc(var(--radius-btn) * 0.857);
+  --radius-btn-xs: calc(var(--radius-btn) * 0.714);
+  --radius-btn-md: calc(var(--radius-btn) * 1.143);
+  --radius-btn-lg: calc(var(--radius-btn) * 1.286);
+  --radius-btn-xl: calc(var(--radius-btn) * 1.428);
+
+  --border-btn: 2px;
+  --border-btn-lg: 2.25px;
+}
+
+@theme inline {
+  --color-button-primary: var(--ap-button-primary);
+  --color-button-primary-foreground: var(--ap-button-primary-foreground);
+  --color-button-primary-hover: var(--ap-button-primary-hover);
+  --color-button-secondary: var(--ap-button-secondary);
+  --color-button-secondary-foreground: var(--ap-button-secondary-foreground);
+  --color-button-secondary-hover: var(--ap-button-secondary-hover);
+}
+
+/* ==========================================================================
+   LAYER A1: BUTTON & PILL STRUCTURE (Scaled from --_btn-unit & --_btn-step)
+   Preserves Brothers optical cap-height lift (padding-top > padding-bottom)
+   ========================================================================== */
+
+@utility btn {
+  font-family: var(--font-button);
+  font-size: var(--_btn-font-default);
+  font-weight: 400;
+  border-radius: var(--radius-btn);
+  border-width: var(--border-btn);
+  border-style: solid;
+  line-height: 100%;
+  letter-spacing: 0.05em;
+  padding-top: calc(var(--_btn-unit) * 3.2);    /* 0.80rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.0); /* 0.50rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.4); /* 0.85rem at 1x */
+}
+
+@utility btn-xs {
+  font-family: var(--font-button);
+  font-size: var(--_btn-font-xs);
+  font-weight: 400;
+  border-radius: var(--radius-btn-xs);
+  border-width: var(--border-btn);
+  border-style: solid;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  padding-top: calc(var(--_btn-unit) * 3.0);    /* 0.75rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.0); /* 0.50rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.0); /* 0.75rem at 1x */
+}
+
+@utility btn-sm {
+  font-family: var(--font-button);
+  font-size: var(--_btn-font-sm);
+  font-weight: 400;
+  border-radius: var(--radius-btn-sm);
+  border-width: var(--border-btn);
+  border-style: solid;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  padding-top: calc(var(--_btn-unit) * 3.4);    /* 0.85rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.6); /* 0.65rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.4); /* 0.85rem at 1x */
+}
+
+@utility btn-md {
+  font-family: var(--font-button);
+  font-size: var(--_btn-font-md);
+  font-weight: 400;
+  border-radius: var(--radius-btn-md);
+  border-width: var(--border-btn);
+  border-style: solid;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  padding-top: calc(var(--_btn-unit) * 4.0);    /* 1.00rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 3.2); /* 0.80rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 4.0); /* 1.00rem at 1x */
+}
+
+@utility btn-lg {
+  font-family: var(--font-button);
+  font-size: var(--_btn-font-lg);
+  font-weight: 400;
+  border-radius: var(--radius-btn-lg);
+  border-width: var(--border-btn-lg);
+  border-style: solid;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  padding-top: calc(var(--_btn-unit) * 3.8);    /* 0.95rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.6); /* 0.65rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.8); /* 0.95rem at 1x */
+}
+
+@utility btn-xl {
+  font-family: var(--font-button);
+  font-size: var(--_btn-font-xl);
+  font-weight: 400;
+  border-radius: var(--radius-btn-xl);
+  border-width: var(--border-btn-lg);
+  border-style: solid;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  padding-top: calc(var(--_btn-unit) * 4.2);    /* 1.05rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 3.0); /* 0.75rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 4.2); /* 1.05rem at 1x */
+}
+
+@utility btn-room-card {
+  @apply btn-xs;
+  height: calc(var(--_btn-unit) * 11);
+  min-height: calc(var(--_btn-unit) * 11);
+  white-space: nowrap;
+}
+
+@utility btn-room-card-fitted {
+  @apply btn-xs;
+  height: calc(var(--_btn-unit) * 10);
+  min-height: calc(var(--_btn-unit) * 10);
+  white-space: nowrap;
+}
+
+@utility btn-label-lift {
+  padding-top: 2.25px;
+  padding-bottom: 0;
+}
+
+@utility pill-xs {
+  font-size: calc(0.6875rem * var(--control-scale, 1));
+  padding: calc(var(--_btn-unit) * 1) calc(var(--_btn-unit) * 2) calc(var(--_btn-unit) * 0.5);
+}
+
+@utility pill-sm {
+  font-size: calc(0.75rem * var(--control-scale, 1));
+  padding: calc(var(--_btn-unit) * 1.5) calc(var(--_btn-unit) * 2.5) calc(var(--_btn-unit) * 1);
+}
+
+@utility pill-default {
+  font-size: calc(0.875rem * var(--control-scale, 1));
+  padding: calc(var(--_btn-unit) * 2.5) calc(var(--_btn-unit) * 3.5) calc(var(--_btn-unit) * 1.5);
+}
+
+@utility pill-lg {
+  font-size: calc(1rem * var(--control-scale, 1));
+  padding: calc(var(--_btn-unit) * 2.75) calc(var(--_btn-unit) * 4) calc(var(--_btn-unit) * 2);
+}
+
+/* ==========================================================================
+   LAYER B: SWITCHABLE COLOR SCHEMES (Exposes --bg, --fg, --border [fade=200], --muted [50])
+   ========================================================================== */
+
+@utility control-color-dark {
+  --bg: var(--lake-forest);
+  --fg: var(--paper);
+  --border: var(--lake-forest-fade);
+  --muted: var(--lake-forest-muted);
+}
+
+@utility control-color-light {
+  --bg: var(--paper);
+  --fg: var(--lake-forest);
+  --border: var(--paper-fade);
+  --muted: var(--paper-muted);
+}
+
+@utility control-color-alpine-linen {
+  --bg: var(--alpine-linen);
+  --fg: var(--lake-forest);
+  --border: var(--alpine-linen-fade);
+  --muted: var(--alpine-linen-muted);
+}
+
+@utility control-color-cowboy-umber {
+  --bg: var(--cowboy-umber);
+  --fg: var(--alpine-linen);
+  --border: var(--cowboy-umber-fade);
+  --muted: var(--cowboy-umber-muted);
+}
+
+@utility control-color-smoke {
+  --bg: var(--smoke);
+  --fg: var(--paper);
+  --border: var(--smoke-fade);
+  --muted: var(--smoke-muted);
+}
+
+@utility control-color-lake-forest {
+  --bg: var(--lake-forest);
+  --fg: var(--alpine-linen);
+  --border: var(--lake-forest-fade);
+  --muted: var(--lake-forest-muted);
+}
+
+@utility control-color-copper {
+  --bg: var(--copper);
+  --fg: var(--alpine-linen-200);
+  --border: var(--copper-fade);
+  --muted: var(--copper-muted);
+}
+
+@utility control-color-oxblood {
+  --bg: var(--oxblood);
+  --fg: var(--alpine-linen-200);
+  --border: var(--oxblood-fade);
+  --muted: var(--oxblood-muted);
+}
+
+@utility control-color-oxidized-teal {
+  --bg: var(--oxidized-teal);
+  --fg: var(--paper);
+  --border: var(--oxidized-teal-fade);
+  --muted: var(--oxidized-teal-muted);
+}
+
+@utility control-color-bandana-red {
+  --bg: var(--bandana-red);
+  --fg: var(--paper);
+  --border: var(--bandana-red-fade);
+  --muted: var(--bandana-red-muted);
+}
+
+@utility control-color-whiskey-sour {
+  --bg: var(--whiskey-sour);
+  --fg: var(--cowboy-umber);
+  --border: var(--whiskey-sour-fade);
+  --muted: var(--whiskey-sour-muted);
+}
+
+@utility control-color-lodge-yellow {
+  --bg: var(--lodge-yellow);
+  --fg: var(--lake-forest);
+  --border: var(--lodge-yellow-fade);
+  --muted: var(--lodge-yellow-muted);
+}
+
+@utility control-color-nude-ember {
+  --bg: var(--nude-ember);
+  --fg: var(--lake-forest);
+  --border: var(--nude-ember-fade);
+  --muted: var(--nude-ember-muted);
+}
+
+@utility control-color-paper {
+  --bg: var(--paper);
+  --fg: var(--smoke);
+  --border: var(--smoke-fade);
+  --muted: var(--paper-muted);
+}
+
+/* ==========================================================================
+   LAYER A2: VARIANT & STATE ENGINE (Consumes --bg, --fg, --border [fade], --muted)
+   ========================================================================== */
+
+@utility control-border-background { --selected-control-border: var(--bg); }
+@utility control-border-foreground { --selected-control-border: var(--fg); }
+@utility control-border-faded      { --selected-control-border: var(--border); }
+@utility control-not-clickable     { cursor: default; }
+
+@utility control-filled {
+  border-width: 2px;
+  border-style: solid;
+  background-color: var(--bg);
+  color: var(--fg);
+  border-color: var(--selected-control-border);
+  &:hover:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--bg) 78%, var(--border));
+  }
+  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:active:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--bg) 62%, var(--border));
+  }
+  &:disabled {
+    background-color: color-mix(in oklch, var(--bg) 45%, var(--muted));
+    border-color: var(--muted);
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+@utility control-outline {
+  background-color: transparent;
+  color: var(--bg);
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--selected-control-border);
+  &:hover:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--muted) 35%, transparent);
+    border-color: var(--bg);
+  }
+  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:active:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--border) 45%, transparent);
+  }
+  &:disabled { border-color: var(--muted); opacity: 0.6; cursor: not-allowed; }
+}
+
+@utility control-pill-outline {
+  background-color: transparent;
+  color: var(--bg);
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--selected-control-border);
+  &:hover:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--muted) 35%, transparent);
+  }
+  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:active:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--border) 45%, transparent);
+  }
+  &:disabled { border-color: var(--muted); opacity: 0.6; cursor: not-allowed; }
+}
+
+@utility control-transparent {
+  background-color: transparent;
+  color: var(--bg);
+  border-color: transparent;
+  border-style: none;
+  &:hover:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--muted) 30%, transparent);
+  }
+  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:active:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--border) 40%, transparent);
+  }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+@utility control-translucent {
+  background-color: color-mix(in oklch, var(--bg) 15%, transparent);
+  color: var(--bg);
+  border: 2px solid var(--selected-control-border);
+  &:hover:not(:disabled):not([data-clickable="false"]) {
+    background-color: color-mix(in oklch, var(--border) 28%, transparent);
+  }
+  &:focus-visible { outline: 2px solid var(--selected-control-border); outline-offset: 3px; }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+/* Text-case, Checkout Field & Focus Token Helpers */
+@utility text-case-uppercase { text-transform: uppercase; }
+@utility text-case-title     { text-transform: capitalize; }
+@utility text-case-lowercase { text-transform: lowercase; }
+
+@utility checkout-field {
+  width: 100%;
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--alpine-linen);
+  border-radius: calc(var(--radius-btn) * 0.85);
+  background-color: var(--paper);
+  padding: calc(var(--_btn-unit) * 3) calc(var(--_btn-unit) * 4);
+  color: var(--smoke);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  box-shadow: 0 1px 2px var(--cowboy-umber);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  &:focus {
+    border-color: var(--cowboy-umber);
+    box-shadow: 0 0 0 3px var(--cowboy-umber-fade);
+  }
+  &::placeholder { color: var(--cowboy-umber-fade); }
+}
+
+@utility primary {
+  --bg: var(--cowboy-umber);
+  --fg: var(--alpine-linen);
+  --border: var(--cowboy-umber-fade);
+  --muted: var(--cowboy-umber-muted);
+}
+
+@utility secondary {
+  --bg: var(--alpine-linen);
+  --fg: var(--lake-forest);
+  --border: var(--alpine-linen-fade);
+  --muted: var(--alpine-linen-muted);
+}
+
+@utility focus-default {
+  --button-bg: var(--secondary);
+  --button-fg: var(--secondary-foreground);
+  --icon-bg: var(--secondary-foreground);
+  --icon-fg: var(--secondary);
+  --invert-bg: var(--secondary-foreground);
+  --invert-fg: var(--secondary);
+}
+
+@utility focus-hover {
+  --button-bg: var(--accent-foreground);
+  --button-fg: var(--accent);
+  --icon-bg: var(--accent);
+  --icon-fg: var(--accent-foreground);
+  --invert-bg: var(--accent-foreground);
+  --invert-fg: var(--muted-foreground);
+}
+
+@utility focus-active {
+  --button-bg: var(--accent);
+  --button-fg: var(--paper);
+  --icon-bg: var(--paper);
+  --icon-fg: var(--accent);
+  --invert-bg: var(--accent-foreground);
+  --invert-fg: var(--accent);
+}
+
+@utility focus-disabled {
+  --button-bg: transparent;
+  --button-fg: transparent;
+  --icon-bg: var(--secondary);
+  --icon-fg: var(--secondary-foreground);
+  --invert-bg: var(--alpine-linen-muted);
+  --invert-fg: var(--smoke-fade);
+}

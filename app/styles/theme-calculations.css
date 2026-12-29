@@ -1,0 +1,273 @@
+/* src/styles/theme-calculations.css
+ * Derived --ap-* tokens, modular typography scale, lockup guardrails, and @theme scales.
+ */
+
+/* 1. Typography Scale & Role Preference Selectors */
+:root[data-heading-base="sm"], [data-heading-base="sm"] { --heading-base-size: 1rem; }
+:root[data-heading-base="md"], [data-heading-base="md"] { --heading-base-size: 1.25rem; }
+:root[data-heading-base="lg"], [data-heading-base="lg"] { --heading-base-size: 1.5rem; }
+:root[data-heading-base="xl"], [data-heading-base="xl"] { --heading-base-size: 1.875rem; }
+
+:root[data-body-base="sm"], [data-body-base="sm"] { --body-base-size: 0.95rem; }
+:root[data-body-base="md"], [data-body-base="md"] { --body-base-size: 1.05rem; }
+:root[data-body-base="lg"], [data-body-base="lg"] { --body-base-size: 1.15rem; }
+
+:root[data-heading-scale="x1"], [data-heading-scale="x1"] { --heading-ratio: 1.125; }
+:root[data-heading-scale="x2"], [data-heading-scale="x2"] { --heading-ratio: 1.25; }
+:root[data-heading-scale="x4"], [data-heading-scale="x4"] { --heading-ratio: 1.414; }
+:root[data-heading-scale="x6"], [data-heading-scale="x6"] { --heading-ratio: 1.618; }
+
+/* Per-Role Weight (400 | 600 | 700) & Case (lower | normal | title | upper) */
+:root[data-eyebrow-weight="normal"]   { --ap-eyebrow-weight: 400; }
+:root[data-eyebrow-weight="semibold"] { --ap-eyebrow-weight: 600; }
+:root[data-eyebrow-weight="bold"]     { --ap-eyebrow-weight: 700; }
+:root[data-eyebrow-case="lower"]      { --ap-eyebrow-case: lowercase; }
+:root[data-eyebrow-case="normal"],
+:root[data-eyebrow-case="title"]      { --ap-eyebrow-case: none; }
+:root[data-eyebrow-case="upper"]      { --ap-eyebrow-case: uppercase; }
+
+:root[data-headline-weight="normal"]   { --ap-headline-weight: 400; }
+:root[data-headline-weight="semibold"] { --ap-headline-weight: 600; }
+:root[data-headline-weight="bold"]     { --ap-headline-weight: 700; }
+:root[data-headline-case="lower"]      { --ap-headline-case: lowercase; }
+:root[data-headline-case="normal"],
+:root[data-headline-case="title"]      { --ap-headline-case: none; }
+:root[data-headline-case="upper"]      { --ap-headline-case: uppercase; }
+
+:root[data-subhead-weight="normal"]   { --ap-subhead-weight: 400; }
+:root[data-subhead-weight="semibold"] { --ap-subhead-weight: 600; }
+:root[data-subhead-weight="bold"]     { --ap-subhead-weight: 700; }
+:root[data-subhead-case="lower"]      { --ap-subhead-case: lowercase; }
+:root[data-subhead-case="normal"],
+:root[data-subhead-case="title"]      { --ap-subhead-case: none; }
+:root[data-subhead-case="upper"]      { --ap-subhead-case: uppercase; }
+
+:root[data-body-weight="normal"]   { --ap-body-weight: 400; }
+:root[data-body-weight="semibold"] { --ap-body-weight: 600; }
+:root[data-body-weight="bold"]     { --ap-body-weight: 700; }
+:root[data-body-case="lower"]      { --ap-body-case: lowercase; }
+:root[data-body-case="normal"],
+:root[data-body-case="title"]      { --ap-body-case: none; }
+:root[data-body-case="upper"]      { --ap-body-case: uppercase; }
+
+/* 2. Computed Application Tokens (:root & .dark) */
+:root, .dark {
+  /* Font Role Contract */
+  --ap-font-body: var(--font-sans);
+  --ap-font-headline: var(--font-display);
+  --ap-font-subheading: var(--font-serif);
+  --ap-font-button: var(--font-serif);
+  --ap-font-label: var(--font-serif);
+  --ap-font-eyebrow: var(--font-mono);
+  --ap-font-number: var(--font-mono);
+
+  /* Fluid UI Text Scale (preserved from typography.css for controls & body UI) */
+  --text-size-xxs: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+  --text-size-xs: clamp(0.85rem, 0.82rem + 0.12vw, 0.95rem);
+  --text-size-sm: clamp(0.95rem, 0.92rem + 0.12vw, 1.05rem);
+  --text-size-base: var(--body-base-size);
+  --text-size-md: clamp(1.15rem, 1.1rem + 0.12vw, 1.25rem);
+  --text-size-lg: clamp(1.25rem, 1.2rem + 0.12vw, 1.35rem);
+  --text-size-xl: clamp(1.45rem, 1.4rem + 0.12vw, 1.55rem);
+
+  /* Modular Heading Scale + User Zoom */
+  --_h-base-raw: calc(var(--heading-base-size) * var(--heading-zoom));
+  --ap-heading-font-size-base: clamp(0.95rem, var(--_h-base-raw), 2.5rem);
+  --ap-heading-font-size-sm: clamp(0.875rem, calc(var(--_h-base-raw) / var(--heading-ratio)), 2.25rem);
+  --ap-heading-font-size-xs: clamp(0.75rem, calc(var(--_h-base-raw) / var(--heading-ratio) / var(--heading-ratio)), 2rem);
+  --ap-heading-font-size-md: clamp(1.05rem, calc(var(--_h-base-raw) * var(--heading-ratio)), 3.25rem);
+  --ap-heading-font-size-lg: clamp(1.15rem, calc(var(--_h-base-raw) * var(--heading-ratio) * var(--heading-ratio)), 4.25rem);
+  --ap-heading-font-size-xl: clamp(1.25rem, calc(var(--_h-base-raw) * var(--heading-ratio) * var(--heading-ratio) * var(--heading-ratio)), 5.5rem);
+
+  --ap-body-font-size: var(--body-base-size);
+  --ap-eyebrow-min-size: 0.75rem;
+
+  /* Default Role Weights & Cases */
+  --ap-eyebrow-weight: 600;
+  --ap-eyebrow-case: uppercase;
+  --ap-headline-weight: 600;
+  --ap-headline-case: none;
+  --ap-subhead-weight: 400;
+  --ap-subhead-case: none;
+  --ap-body-weight: 400;
+  --ap-body-case: none;
+
+  /* Buttons — Colors & Derived Hover Mixes */
+  --ap-button-primary: var(--primary);
+  --ap-button-primary-foreground: var(--primary-foreground);
+  --ap-button-primary-hover: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+
+  --ap-button-secondary: var(--secondary);
+  --ap-button-secondary-foreground: var(--secondary-foreground);
+  --ap-button-secondary-hover: color-mix(in srgb, var(--secondary) 88%, var(--foreground));
+
+  --ap-button-accent: var(--accent);
+  --ap-button-accent-foreground: var(--accent-foreground);
+  --ap-button-accent-hover: color-mix(in srgb, var(--accent) 88%, var(--foreground));
+
+  --ap-button-destructive: var(--destructive);
+  --ap-button-destructive-foreground: var(--destructive-foreground);
+  --ap-button-destructive-hover: color-mix(in srgb, var(--destructive) 86%, var(--smoke-950));
+
+  --ap-button-outline: var(--background);
+  --ap-button-outline-foreground: var(--foreground);
+  --ap-button-outline-border: var(--input);
+  --ap-button-outline-hover: color-mix(in srgb, var(--background) 92%, var(--foreground));
+
+  --ap-button-disabled: var(--muted);
+  --ap-button-disabled-foreground: var(--muted-foreground);
+
+  /* Buttons, Controls, Cards & Layout Dimensions */
+  --ap-button-padding: calc(var(--spacing) * 4);
+  --ap-button-icon-padding: calc(var(--spacing) * 2);
+  --ap-button-radius: var(--radius);
+  --ap-button-border-width: 1px;
+
+  --ap-control-height: calc(var(--spacing) * 10);
+  --ap-control-py: calc(var(--spacing) * 2);
+  --ap-input-padding: calc(var(--spacing) * 3);
+  --ap-input-radius: var(--radius);
+  --ap-input-border-width: 1px;
+  --ap-form-label-gap: calc(var(--spacing) * 2);
+  --ap-form-row-gap: calc(var(--spacing) * 6);
+  --ap-form-column-gap: calc(var(--spacing) * 6);
+
+  --ap-card-padding: calc(var(--spacing) * 9);
+  --ap-card-padding-compact: calc(var(--spacing) * 3);
+  --ap-card-radius: var(--radius);
+  --ap-card-border-width: 1px;
+  --ap-border: var(--border);
+  --ap-section-gap: calc(var(--spacing) * 6);
+  --ap-section-major-gap: calc(var(--spacing) * 18);
+  --ap-secondary-surface: var(--background);
+  --ap-secondary-ink: var(--foreground);
+  --ap-secondary-hover-strength: 10%;
+  --ap-list-hover-multiplier: 2;
+  --ap-muted: var(--muted-foreground);
+  --ap-muted-foreground: var(--muted-foreground);
+}
+
+/* 3. Type Lockup Guardrails (Subhead 1-2 steps smaller; Eyebrow <= headline/2 with min floor) */
+.type-lockup {
+  --_headline-size: var(--ap-heading-font-size-lg);
+  --_safe-ratio: max(1.125, var(--heading-ratio, 1.25));
+  --_subhead-divisor: var(--_safe-ratio);
+}
+
+.type-lockup[data-size="xs"]   { --_headline-size: var(--ap-heading-font-size-xs); }
+.type-lockup[data-size="sm"]   { --_headline-size: var(--ap-heading-font-size-sm); }
+.type-lockup[data-size="base"] { --_headline-size: var(--ap-heading-font-size-base); }
+.type-lockup[data-size="md"]   { --_headline-size: var(--ap-heading-font-size-md); }
+.type-lockup[data-size="lg"]   { --_headline-size: var(--ap-heading-font-size-lg); }
+.type-lockup[data-size="xl"]   { --_headline-size: var(--ap-heading-font-size-xl); }
+
+.type-lockup[data-subhead-step="2"] {
+  --_subhead-divisor: calc(var(--_safe-ratio) * var(--_safe-ratio));
+}
+
+.type-lockup [data-role="eyebrow"] {
+  font-family: var(--ap-font-eyebrow);
+  font-size: clamp(var(--ap-eyebrow-min-size), calc(var(--_headline-size) / 2), calc(var(--_headline-size) / 2));
+  font-weight: var(--ap-eyebrow-weight);
+  text-transform: var(--ap-eyebrow-case);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.type-lockup [data-role="headline"] {
+  font-family: var(--ap-font-headline);
+  font-size: var(--_headline-size);
+  font-weight: var(--ap-headline-weight);
+  text-transform: var(--ap-headline-case);
+  line-height: 1.15;
+}
+
+.type-lockup [data-role="subhead"] {
+  font-family: var(--ap-font-subheading);
+  font-size: clamp(0.875rem, calc(var(--_headline-size) / var(--_subhead-divisor)), calc(var(--_headline-size) * 0.9));
+  font-weight: var(--ap-subhead-weight);
+  text-transform: var(--ap-subhead-case);
+  line-height: 1.35;
+}
+
+/* 4. Consolidated Tailwind @theme Scales (folded from theme.css & typography.css) */
+@theme inline {
+  /* Font Families (both legacy --font-* and explicit --font-ap-* utilities resolve cleanly) */
+  --font-body: var(--ap-font-body);
+  --font-headline: var(--ap-font-headline);
+  --font-heading: var(--ap-font-headline);
+  --font-subheading: var(--ap-font-subheading);
+  --font-button: var(--ap-font-button);
+  --font-label: var(--ap-font-label);
+  --font-eyebrow: var(--ap-font-eyebrow);
+  --font-number: var(--ap-font-number);
+  --font-blockquote: var(--font-blockquote);
+  --font-emoji: var(--font-emoji);
+  --font-accent: var(--font-accent);
+
+  --font-ap-body: var(--ap-font-body);
+  --font-ap-headline: var(--ap-font-headline);
+  --font-ap-subheading: var(--ap-font-subheading);
+  --font-ap-button: var(--ap-font-button);
+  --font-ap-label: var(--ap-font-label);
+  --font-ap-eyebrow: var(--ap-font-eyebrow);
+  --font-ap-number: var(--ap-font-number);
+
+  /* UI & Modular Heading Text Sizes */
+  --text-xxs: var(--text-size-xxs);
+  --text-xs: var(--text-size-xs);
+  --text-sm: var(--text-size-sm);
+  --text-base: var(--text-size-base);
+  --text-md: var(--text-size-md);
+  --text-lg: var(--text-size-lg);
+  --text-xl: var(--text-size-xl);
+
+  --text-ap-h-xs: var(--ap-heading-font-size-xs);
+  --text-ap-h-sm: var(--ap-heading-font-size-sm);
+  --text-ap-h-base: var(--ap-heading-font-size-base);
+  --text-ap-h-md: var(--ap-heading-font-size-md);
+  --text-ap-h-lg: var(--ap-heading-font-size-lg);
+  --text-ap-h-xl: var(--ap-heading-font-size-xl);
+  --text-ap-body: var(--ap-body-font-size);
+}
+
+@theme {
+  /* Radii & Shadows (folded from theme.css, deduplicated) */
+  --radius-xl2: 1rem;
+  --radius-control-xs: 10px;
+  --radius-control-sm: 12px;
+  --radius-control: 14px;
+  --radius-card: 16px;
+  --radius-card-media: 17px;
+  --radius-control-lg: 19px;
+  --radius-control-xl: 20px;
+  --radius-hairline: 2px;
+  --radius-field: 5px;
+  --radius-panel-xs: 22px;
+  --radius-panel-sm: 24px;
+  --radius-panel: 26px;
+  --radius-panel-lg: 28px;
+  --radius-modal: 32px;
+  --radius-modal-lg: 36px;
+  --radius-modal-xl: 40px;
+  --radius-modal-2xl: 48px;
+
+  --shadow-x: 0px;
+  --shadow-y: 0px;
+  --shadow-blur: 0px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0;
+  --shadow-color: transparent;
+  --shadow-2xs: 0px 0px 0px 0px hsl(0 0% 0% / 0.00);
+  --shadow-xs: 0px 0px 0px 0px hsl(0 0% 0% / 0.00);
+  --shadow-sm: 0px 0px 0px 0px hsl(0 0% 0% / 0.00), 0px 1px 2px -1px hsl(0 0% 0% / 0.00);
+  --shadow: 0px 0px 0px 0px hsl(0 0% 0% / 0.00), 0px 1px 2px -1px hsl(0 0% 0% / 0.00);
+  --shadow-md: 0px 0px 0px 0px hsl(0 0% 0% / 0.00), 0px 2px 4px -1px hsl(0 0% 0% / 0.00);
+  --shadow-lg: 0px 0px 0px 0px hsl(0 0% 0% / 0.00), 0px 4px 6px -1px hsl(0 0% 0% / 0.00);
+  --shadow-xl: 0px 0px 0px 0px hsl(0 0% 0% / 0.00), 0px 8px 10px -1px hsl(0 0% 0% / 0.00);
+  --shadow-2xl: 0px 0px 0px 0px hsl(0 0% 0% / 0.00);
+  --shadow-card: 0 4px 20px -2px rgba(78, 51, 45, 0.08);
+  --shadow-float: 0 10px 30px -4px rgba(78, 51, 45, 0.15);
+
+  --tracking-normal: 0.02em;
+}
