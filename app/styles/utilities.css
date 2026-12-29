@@ -126,14 +126,14 @@
   padding-inline: calc(var(--_btn-unit) * 4.2); /* 1.05rem at 1x */
 }
 
-@utility btn-room-card {
+@utility btn-card {
   @apply btn-xs;
   height: calc(var(--_btn-unit) * 11);
   min-height: calc(var(--_btn-unit) * 11);
   white-space: nowrap;
 }
 
-@utility btn-room-card-fitted {
+@utility btn-card-fitted {
   @apply btn-xs;
   height: calc(var(--_btn-unit) * 10);
   min-height: calc(var(--_btn-unit) * 10);

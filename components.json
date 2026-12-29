@@ -10,7 +10,7 @@
     "cssVariables": true,
     "prefix": ""
   },
-  "iconLibrary": "tabular",
+  "iconLibrary": "tabler",
   "rtl": false,
   "aliases": {
     "api": "@api",
