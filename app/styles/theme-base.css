@@ -6,6 +6,7 @@
 :root {
   
 /* Brand Palette Seeds (each feeds *-500 in colors.css) */
+
   --mist-base: oklch(96.115% 0.00011 271.152);
   --ash-base: oklch(83.035% 0.01728 88.003);
   --paper-base: oklch(98.2% 0 11.251);
@@ -20,56 +21,95 @@
   --copper-base: oklch(52.61% 0.1011 45.09);
   --cowboy-umber-base: oklch(35.13% 0.0409 33.02);
   --smoke-base: oklch(33.51% 0.0102 139.44);
-    
-  /* Base Spatial & Control Scale Multipliers */
-    --spacing: 0.25rem;
-    --radius: 14px;             /* Base control radius */
-    --control-scale: 1;         /* Master multiplier for btn-* and pill-* sizes */
-    --button-step-ratio: 1.125; /* Step multiplier between xs -> sm -> default -> md -> lg -> xl */
-    
-  /* Core Theme-Editor Font Slots + Brand Specialty Faces */
-  --font-display: "DesertRain", Georgia, serif;
-  --font-sans: "Uchen", Georgia, serif;
-  --font-serif: "Brothers", "Rockwell", "Clarendon", Georgia, serif;
-  --font-mono: "Bianco Sans", "League Spartan", sans-serif;
 
-  --font-blockquote: "Cedarville", cursive;
-  --font-emoji: "Noto Emoji", sans-serif;
-  --font-accent: "Tequila Blanco Squat", sans-serif;
-
-  /* Configurable Typography Scale Knobs */
-  --heading-base-size: 1.25rem; /* md */
-  --body-base-size: 1.05rem;    /* matches your previous --text-size-base */
-  --heading-ratio: 1.25;        /* x2 */
-  --heading-zoom: 1;            /* User multiplier */
-  
   /* Semantic Brand Color Defaults (Light) */
   --background: var(--paper);
   --foreground: var(--smoke);
-  --card: var(--paper);
-  --card-foreground: var(--smoke);
-  
+
   --primary: var(--lake-forest);
   --primary-foreground: var(--paper);
-  
+
   --secondary: var(--alpine-linen);
   --secondary-foreground: var(--lake-forest);
-  
+
+  --card: var(--paper);
+  --card-foreground: var(--smoke);
+
+  --muted: var(--alpine-linen-muted);
+  --muted-foreground: var(--smoke-300);
+
+  --accent: var(--lake-forest-fade);
+  --accent-foreground: var(--alpine-linen-fade);
+
+  --destructive: var(--bandana-red);
+  --destructive-foreground: var(--paper);
+
   --accent: var(--copper);
   --accent-foreground: var(--paper);
   
-  --destructive: var(--bandana-red);
-  --destructive-foreground: var(--paper);
-  
-  --muted: var(--alpine-linen-muted);
-  --muted-foreground: var(--smoke-300);
-  
+  /* Core Theme-Editor Font Slots + Brand Specialty Faces */
+  --display: "DesertRain", Georgia, serif;
+  --sans: "Uchen", Georgia, serif;
+  --serif: "Brothers", "Rockwell", "Clarendon", Georgia, serif;
+
+  --mono: "Bianco Sans", "League Spartan", sans-serif;
+  --blockquote: "Cedarville", cursive;
+  --emoji: "Noto Emoji", sans-serif;
+  --accent: "Tequila Blanco Squat", sans-serif;
+
+
+  /* Configurable Typography Scale Knobs */
+  --heading-base-size: 1.25rem;     /* md */
+  --body-base-size: 1.05rem;        /* matches your previous --text-size-base */
+  --heading-ratio: 1.25;            /* x2 */
+  --heading-zoom: 1;                /* User multiplier */
+
+  /* Base Spatial & Control Scale Multipliers */
+    --spacing: 0.25rem;
+    --radius: 14px;                 /* Base control radius */
+    --control-scale: 1;             /* Master multiplier for btn-* and pill-* sizes */
+    --button-step-ratio: 1.125;     /* Step multiplier between xs -> sm -> default -> md -> lg -> xl */
+
+    /* Borders, Inputs & Focus */
   --border: var(--alpine-linen-600);
   --input: var(--alpine-linen-700);
   --ring: var(--copper);
+
+    /* Charts */
+  --chart-1: var(--lodge-yellow);
+  --chart-2: var(--nude-ember);
+  --chart-3: var(--bandana-red);
+  --chart-4: var(--oxidized-teal);
+  --chart-5: var(--copper);
+
+  /* Sidebar */
+  --sidebar: var(--lake-forest);
+  --sidebar-foreground: var(--alpine-linen);
+  --sidebar-primary: var(--lake-forest-muted);
+  --sidebar-primary-foreground: var(--lake-forest-800);
+
+  --sidebar-accent: var(--lake-forest-800);
+  --sidebar-accent-foreground: var(--alpine-linen-800);
+  --sidebar-border: var(--lake-forest);
+  --sidebar-ring: var(--lake-forest-muted);
+
+    /* Shadows */
+  --shadow-x: 0px;
+  --shadow-y: 2px;
+  --shadow-blur: 0px;
+  --shadow-spread: 1px;
+  --shadow-opacity: 0.45;
+  --shadow-color: #000000;
+  --shadow-2xs: 0px 2px 0px 1px hsl(0 0% 0% / 0.23);
+  --shadow-xs: 0px 2px 0px 1px hsl(0 0% 0% / 0.23);
+  --shadow-sm: 0px 2px 0px 1px hsl(0 0% 0% / 0.45), 0px 1px 2px 0px hsl(0 0% 0% / 0.45);
+  --shadow: 0px 2px 0px 1px hsl(0 0% 0% / 0.45), 0px 1px 2px 0px hsl(0 0% 0% / 0.45);
+  --shadow-md: 0px 2px 0px 1px hsl(0 0% 0% / 0.45), 0px 2px 4px 0px hsl(0 0% 0% / 0.45);
+  --shadow-lg: 0px 2px 0px 1px hsl(0 0% 0% / 0.45), 0px 4px 6px 0px hsl(0 0% 0% / 0.45);
+  --shadow-xl: 0px 2px 0px 1px hsl(0 0% 0% / 0.45), 0px 8px 10px 0px hsl(0 0% 0% / 0.45);
+  --shadow-2xl: 0px 2px 0px 1px hsl(0 0% 0% / 1.13);
 }
 
-}
 
 .dark {
   --background: var(--smoke-950);
@@ -96,4 +136,143 @@
   --input: var(--smoke-600);
   --ring: var(--copper-300);
 }
+
+/* ============================================================================
+   4. TAILWIND THEME MAPPING
+   Exposes semantic tokens as Tailwind v4 utilities.
+   ========================================================================= */
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-display: var(--display);
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
+  --font-blockquote: var(--blockquote);
+  --font-emoji: var(--emoji);
+  --font-accent: var(--accent);
+
+  --font-body: var(--sans);
+  --font-headline: var(--display);
+  --font-subheading: var(--serif);
+  --font-button: var(--serif);
+  --font-label: var(--serif);
+  --font-eyebrow: var(--mono);
+  --font-number: var(--mono);
+  --font-blockquote: var(--blockquote);
+  --font-emoji: var(--emoji);
+  --font-accent: var(--accent);
+
+  /* Radius */
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
+  --radius-md: max(0px, calc(var(--radius) - 2px));
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Shadows */
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  /* Tracking */
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+}
+
+/* ============================================================================
+   5. BASE STYLES
+   Default border, outline, background, and typography behavior.
+   ========================================================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* Aligned toolbar rows (Page Layout Nav, Item Layout Nav):
+   Force search inputs, dropdowns, icon toggle groups, and buttons to share
+   --ap-control-height first so heights stay identical with or without borders,
+   falling back to component-specific heights (--ap-input-height / --ap-button-height). */
+
+:is([data-slot="page-layout-toolbar"], [data-slot="item-layout-toolbar"])
+  :is([data-slot="input"], [data-slot="native-select"]) {
+  box-sizing: border-box;
+  height: var(--ap-control-height, var(--ap-input-height, 2.25rem));
+}
+
+:is([data-slot="page-layout-toolbar"], [data-slot="item-layout-toolbar"])
+  :is([data-slot="button"], [data-slot="view-mode-toggle"]) {
+  box-sizing: border-box;
+  height: var(--ap-control-height, var(--ap-button-height, 2.25rem));
+}
+
+:is([data-slot="page-layout-toolbar"], [data-slot="item-layout-toolbar"])
+  [data-slot="view-mode-toggle"]
+  > [data-slot="button"] {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+}
+
 
