@@ -173,6 +173,9 @@
   --_ctrl-fg: var(--paper);
   --_ctrl-border: var(--lake-forest-fade);
   --_ctrl-muted: var(--lake-forest-muted);
+  --_ctrl-ring-filled: var(--lake-forest-800);
+  --_ctrl-ring-outline: var(--lake-forest-300);
+  --_ctrl-ring-translucent: var(--lake-forest-100);
 }
 
 @utility control-color-light {
@@ -180,6 +183,9 @@
   --_ctrl-fg: var(--lake-forest);
   --_ctrl-border: var(--paper-fade);
   --_ctrl-muted: var(--paper-muted);
+  --_ctrl-ring-filled: var(--paper-800);
+  --_ctrl-ring-outline: var(--paper-300);
+  --_ctrl-ring-translucent: var(--paper-100);
 }
 
 @utility control-color-alpine-linen {
@@ -187,6 +193,9 @@
   --_ctrl-fg: var(--lake-forest);
   --_ctrl-border: var(--alpine-linen-fade);
   --_ctrl-muted: var(--alpine-linen-muted);
+  --_ctrl-ring-filled: var(--alpine-linen-800);
+  --_ctrl-ring-outline: var(--alpine-linen-300);
+  --_ctrl-ring-translucent: var(--alpine-linen-100);
 }
 
 @utility control-color-cowboy-umber {
@@ -194,6 +203,9 @@
   --_ctrl-fg: var(--alpine-linen);
   --_ctrl-border: var(--cowboy-umber-fade);
   --_ctrl-muted: var(--cowboy-umber-muted);
+  --_ctrl-ring-filled: var(--cowboy-umber-800);
+  --_ctrl-ring-outline: var(--cowboy-umber-300);
+  --_ctrl-ring-translucent: var(--cowboy-umber-100);
 }
 
 @utility control-color-smoke {
@@ -201,6 +213,9 @@
   --_ctrl-fg: var(--paper);
   --_ctrl-border: var(--smoke-fade);
   --_ctrl-muted: var(--smoke-muted);
+  --_ctrl-ring-filled: var(--smoke-800);
+  --_ctrl-ring-outline: var(--smoke-300);
+  --_ctrl-ring-translucent: var(--smoke-100);
 }
 
 @utility control-color-lake-forest {
@@ -208,6 +223,9 @@
   --_ctrl-fg: var(--alpine-linen);
   --_ctrl-border: var(--lake-forest-fade);
   --_ctrl-muted: var(--lake-forest-muted);
+  --_ctrl-ring-filled: var(--lake-forest-800);
+  --_ctrl-ring-outline: var(--lake-forest-300);
+  --_ctrl-ring-translucent: var(--lake-forest-100);
 }
 
 @utility control-color-copper {
@@ -215,6 +233,9 @@
   --_ctrl-fg: var(--alpine-linen-200);
   --_ctrl-border: var(--copper-fade);
   --_ctrl-muted: var(--copper-muted);
+  --_ctrl-ring-filled: var(--copper-800);
+  --_ctrl-ring-outline: var(--copper-300);
+  --_ctrl-ring-translucent: var(--copper-100);
 }
 
 @utility control-color-oxblood {
@@ -222,6 +243,9 @@
   --_ctrl-fg: var(--alpine-linen-200);
   --_ctrl-border: var(--oxblood-fade);
   --_ctrl-muted: var(--oxblood-muted);
+  --_ctrl-ring-filled: var(--oxblood-800);
+  --_ctrl-ring-outline: var(--oxblood-300);
+  --_ctrl-ring-translucent: var(--oxblood-100);
 }
 
 @utility control-color-oxidized-teal {
@@ -229,6 +253,9 @@
   --_ctrl-fg: var(--paper);
   --_ctrl-border: var(--oxidized-teal-fade);
   --_ctrl-muted: var(--oxidized-teal-muted);
+  --_ctrl-ring-filled: var(--oxidized-teal-800);
+  --_ctrl-ring-outline: var(--oxidized-teal-300);
+  --_ctrl-ring-translucent: var(--oxidized-teal-100);
 }
 
 @utility control-color-bandana-red {
@@ -236,6 +263,9 @@
   --_ctrl-fg: var(--paper);
   --_ctrl-border: var(--bandana-red-fade);
   --_ctrl-muted: var(--bandana-red-muted);
+  --_ctrl-ring-filled: var(--bandana-red-800);
+  --_ctrl-ring-outline: var(--bandana-red-300);
+  --_ctrl-ring-translucent: var(--bandana-red-100);
 }
 
 @utility control-color-whiskey-sour {
@@ -243,6 +273,9 @@
   --_ctrl-fg: var(--cowboy-umber);
   --_ctrl-border: var(--whiskey-sour-fade);
   --_ctrl-muted: var(--whiskey-sour-muted);
+  --_ctrl-ring-filled: var(--whiskey-sour-800);
+  --_ctrl-ring-outline: var(--whiskey-sour-300);
+  --_ctrl-ring-translucent: var(--whiskey-sour-100);
 }
 
 @utility control-color-lodge-yellow {
@@ -250,6 +283,9 @@
   --_ctrl-fg: var(--lake-forest);
   --_ctrl-border: var(--lodge-yellow-fade);
   --_ctrl-muted: var(--lodge-yellow-muted);
+  --_ctrl-ring-filled: var(--lodge-yellow-800);
+  --_ctrl-ring-outline: var(--lodge-yellow-300);
+  --_ctrl-ring-translucent: var(--lodge-yellow-100);
 }
 
 @utility control-color-nude-ember {
@@ -257,6 +293,9 @@
   --_ctrl-fg: var(--lake-forest);
   --_ctrl-border: var(--nude-ember-fade);
   --_ctrl-muted: var(--nude-ember-muted);
+  --_ctrl-ring-filled: var(--nude-ember-800);
+  --_ctrl-ring-outline: var(--nude-ember-300);
+  --_ctrl-ring-translucent: var(--nude-ember-100);
 }
 
 @utility control-color-paper {
@@ -264,6 +303,9 @@
   --_ctrl-fg: var(--smoke);
   --_ctrl-border: var(--paper-fade);
   --_ctrl-muted: var(--paper-muted);
+  --_ctrl-ring-filled: var(--paper-800);
+  --_ctrl-ring-outline: var(--paper-300);
+  --_ctrl-ring-translucent: var(--paper-100);
 }
 
 /* ==========================================================================
@@ -284,7 +326,7 @@
   &:hover:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-bg) 78%, var(--_ctrl-border));
   }
-  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--_ctrl-ring-filled, var(--ring)); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-bg) 62%, var(--_ctrl-border));
   }
@@ -306,7 +348,7 @@
     background-color: color-mix(in oklch, var(--_ctrl-muted) 35%, transparent);
     border-color: var(--_ctrl-bg);
   }
-  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--_ctrl-ring-outline, var(--ring)); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-border) 45%, transparent);
   }
@@ -322,7 +364,7 @@
   &:hover:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-muted) 35%, transparent);
   }
-  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--_ctrl-ring-outline, var(--ring)); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-border) 45%, transparent);
   }
@@ -337,7 +379,7 @@
   &:hover:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-muted) 30%, transparent);
   }
-  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid color-mix(in oklch, var(--_ctrl-bg) 50%, transparent); outline-offset: 3px; }
   &:active:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-border) 40%, transparent);
   }
@@ -351,7 +393,7 @@
   &:hover:not(:disabled):not([data-clickable="false"]) {
     background-color: color-mix(in oklch, var(--_ctrl-border) 28%, transparent);
   }
-  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  &:focus-visible { outline: 2px solid var(--_ctrl-ring-translucent, var(--ring)); outline-offset: 3px; }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 
@@ -387,6 +429,9 @@
   --_ctrl-fg: var(--alpine-linen);
   --_ctrl-border: var(--cowboy-umber-fade);
   --_ctrl-muted: var(--cowboy-umber-muted);
+  --_ctrl-ring-filled: var(--cowboy-umber-800);
+  --_ctrl-ring-outline: var(--cowboy-umber-300);
+  --_ctrl-ring-translucent: var(--cowboy-umber-100);
 }
 
 @utility secondary {
@@ -394,6 +439,9 @@
   --_ctrl-fg: var(--lake-forest);
   --_ctrl-border: var(--alpine-linen-fade);
   --_ctrl-muted: var(--alpine-linen-muted);
+  --_ctrl-ring-filled: var(--alpine-linen-800);
+  --_ctrl-ring-outline: var(--alpine-linen-300);
+  --_ctrl-ring-translucent: var(--alpine-linen-100);
 }
 
 /* TODO: verify if any components still consume --button-bg / --icon-bg / --invert-bg */

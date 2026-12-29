@@ -57,7 +57,7 @@
       background-color: color-mix(in oklch, var(--_ctrl-border) 28%, transparent) !important;
     }
     .sim-focus {
-      outline: 2px solid var(--ring, #18181b) !important;
+      outline: 2px solid var(--_ctrl-focus-ring, var(--ring, var(--_ctrl-bg))) !important;
       outline-offset: 3px !important;
     }
     .sim-active {
@@ -89,7 +89,7 @@
       white-space: nowrap;
     }
     .uc-ctrl:focus-visible {
-      outline: 2px solid var(--ring, #18181b);
+      outline: 2px solid var(--_ctrl-focus-ring, var(--ring, var(--_ctrl-bg)));
       outline-offset: 3px;
     }
     .uc-ctrl:disabled,
@@ -100,6 +100,7 @@
 
     /* Variant layers mirroring Layer A2 of utilities.css */
     .uc-variant-filled {
+      --_ctrl-focus-ring: var(--_ctrl-ring-filled, var(--ring));
       border-width: var(--border-btn, 2px);
       border-style: solid;
       background-color: var(--_ctrl-bg);
@@ -114,6 +115,7 @@
     }
 
     .uc-variant-outline {
+      --_ctrl-focus-ring: var(--_ctrl-ring-outline, var(--ring));
       border-width: var(--border-btn, 2px);
       border-style: solid;
       background-color: transparent;
@@ -129,6 +131,7 @@
     }
 
     .uc-variant-translucent {
+      --_ctrl-focus-ring: var(--_ctrl-ring-translucent, var(--ring));
       border-width: var(--border-btn, 2px);
       border-style: solid;
       background-color: color-mix(in oklch, var(--_ctrl-bg) 15%, transparent);
@@ -140,6 +143,7 @@
     }
 
     .uc-variant-transparent {
+      --_ctrl-focus-ring: color-mix(in oklch, var(--_ctrl-bg) 50%, transparent);
       border-width: 0;
       border-style: none;
       background-color: transparent;
@@ -523,20 +527,20 @@
      * states, and controls.
      */
     const DEFAULT_COLOR_SCHEMES = [
-      { key: 'dark', label: 'Dark', bg: 'var(--lake-forest)', fg: 'var(--paper)', border: 'var(--lake-forest-fade)', muted: 'var(--lake-forest-muted)' },
-      { key: 'light', label: 'Light', bg: 'var(--paper)', fg: 'var(--lake-forest)', border: 'var(--paper-fade)', muted: 'var(--paper-muted)' },
-      { key: 'alpine-linen', label: 'Alpine Linen', bg: 'var(--alpine-linen)', fg: 'var(--lake-forest)', border: 'var(--alpine-linen-fade)', muted: 'var(--alpine-linen-muted)' },
-      { key: 'cowboy-umber', label: 'Cowboy Umber', bg: 'var(--cowboy-umber)', fg: 'var(--alpine-linen)', border: 'var(--cowboy-umber-fade)', muted: 'var(--cowboy-umber-muted)' },
-      { key: 'smoke', label: 'Smoke', bg: 'var(--smoke)', fg: 'var(--paper)', border: 'var(--smoke-fade)', muted: 'var(--smoke-muted)' },
-      { key: 'lake-forest', label: 'Lake Forest', bg: 'var(--lake-forest)', fg: 'var(--alpine-linen)', border: 'var(--lake-forest-fade)', muted: 'var(--lake-forest-muted)' },
-      { key: 'copper', label: 'Copper', bg: 'var(--copper)', fg: 'var(--alpine-linen-200)', border: 'var(--copper-fade)', muted: 'var(--copper-muted)' },
-      { key: 'oxblood', label: 'Oxblood', bg: 'var(--oxblood)', fg: 'var(--alpine-linen-200)', border: 'var(--oxblood-fade)', muted: 'var(--oxblood-muted)' },
-      { key: 'oxidized-teal', label: 'Oxidized Teal', bg: 'var(--oxidized-teal)', fg: 'var(--paper)', border: 'var(--oxidized-teal-fade)', muted: 'var(--oxidized-teal-muted)' },
-      { key: 'bandana-red', label: 'Bandana Red', bg: 'var(--bandana-red)', fg: 'var(--paper)', border: 'var(--bandana-red-fade)', muted: 'var(--bandana-red-muted)' },
-      { key: 'whiskey-sour', label: 'Whiskey Sour', bg: 'var(--whiskey-sour)', fg: 'var(--cowboy-umber)', border: 'var(--whiskey-sour-fade)', muted: 'var(--whiskey-sour-muted)' },
-      { key: 'lodge-yellow', label: 'Lodge Yellow', bg: 'var(--lodge-yellow)', fg: 'var(--lake-forest)', border: 'var(--lodge-yellow-fade)', muted: 'var(--lodge-yellow-muted)' },
-      { key: 'nude-ember', label: 'Nude Ember', bg: 'var(--nude-ember)', fg: 'var(--lake-forest)', border: 'var(--nude-ember-fade)', muted: 'var(--nude-ember-muted)' },
-      { key: 'paper', label: 'Paper', bg: 'var(--paper)', fg: 'var(--smoke)', border: 'var(--paper-fade)', muted: 'var(--paper-muted)' },
+      { key: 'dark', label: 'Dark', bg: 'var(--lake-forest)', fg: 'var(--paper)', border: 'var(--lake-forest-fade)', muted: 'var(--lake-forest-muted)', ringFilled: 'var(--lake-forest-800)', ringOutline: 'var(--lake-forest-300)', ringTranslucent: 'var(--lake-forest-100)' },
+      { key: 'light', label: 'Light', bg: 'var(--paper)', fg: 'var(--lake-forest)', border: 'var(--paper-fade)', muted: 'var(--paper-muted)', ringFilled: 'var(--paper-800)', ringOutline: 'var(--paper-300)', ringTranslucent: 'var(--paper-100)' },
+      { key: 'alpine-linen', label: 'Alpine Linen', bg: 'var(--alpine-linen)', fg: 'var(--lake-forest)', border: 'var(--alpine-linen-fade)', muted: 'var(--alpine-linen-muted)', ringFilled: 'var(--alpine-linen-800)', ringOutline: 'var(--alpine-linen-300)', ringTranslucent: 'var(--alpine-linen-100)' },
+      { key: 'cowboy-umber', label: 'Cowboy Umber', bg: 'var(--cowboy-umber)', fg: 'var(--alpine-linen)', border: 'var(--cowboy-umber-fade)', muted: 'var(--cowboy-umber-muted)', ringFilled: 'var(--cowboy-umber-800)', ringOutline: 'var(--cowboy-umber-300)', ringTranslucent: 'var(--cowboy-umber-100)' },
+      { key: 'smoke', label: 'Smoke', bg: 'var(--smoke)', fg: 'var(--paper)', border: 'var(--smoke-fade)', muted: 'var(--smoke-muted)', ringFilled: 'var(--smoke-800)', ringOutline: 'var(--smoke-300)', ringTranslucent: 'var(--smoke-100)' },
+      { key: 'lake-forest', label: 'Lake Forest', bg: 'var(--lake-forest)', fg: 'var(--alpine-linen)', border: 'var(--lake-forest-fade)', muted: 'var(--lake-forest-muted)', ringFilled: 'var(--lake-forest-800)', ringOutline: 'var(--lake-forest-300)', ringTranslucent: 'var(--lake-forest-100)' },
+      { key: 'copper', label: 'Copper', bg: 'var(--copper)', fg: 'var(--alpine-linen-200)', border: 'var(--copper-fade)', muted: 'var(--copper-muted)', ringFilled: 'var(--copper-800)', ringOutline: 'var(--copper-300)', ringTranslucent: 'var(--copper-100)' },
+      { key: 'oxblood', label: 'Oxblood', bg: 'var(--oxblood)', fg: 'var(--alpine-linen-200)', border: 'var(--oxblood-fade)', muted: 'var(--oxblood-muted)', ringFilled: 'var(--oxblood-800)', ringOutline: 'var(--oxblood-300)', ringTranslucent: 'var(--oxblood-100)' },
+      { key: 'oxidized-teal', label: 'Oxidized Teal', bg: 'var(--oxidized-teal)', fg: 'var(--paper)', border: 'var(--oxidized-teal-fade)', muted: 'var(--oxidized-teal-muted)', ringFilled: 'var(--oxidized-teal-800)', ringOutline: 'var(--oxidized-teal-300)', ringTranslucent: 'var(--oxidized-teal-100)' },
+      { key: 'bandana-red', label: 'Bandana Red', bg: 'var(--bandana-red)', fg: 'var(--paper)', border: 'var(--bandana-red-fade)', muted: 'var(--bandana-red-muted)', ringFilled: 'var(--bandana-red-800)', ringOutline: 'var(--bandana-red-300)', ringTranslucent: 'var(--bandana-red-100)' },
+      { key: 'whiskey-sour', label: 'Whiskey Sour', bg: 'var(--whiskey-sour)', fg: 'var(--cowboy-umber)', border: 'var(--whiskey-sour-fade)', muted: 'var(--whiskey-sour-muted)', ringFilled: 'var(--whiskey-sour-800)', ringOutline: 'var(--whiskey-sour-300)', ringTranslucent: 'var(--whiskey-sour-100)' },
+      { key: 'lodge-yellow', label: 'Lodge Yellow', bg: 'var(--lodge-yellow)', fg: 'var(--lake-forest)', border: 'var(--lodge-yellow-fade)', muted: 'var(--lodge-yellow-muted)', ringFilled: 'var(--lodge-yellow-800)', ringOutline: 'var(--lodge-yellow-300)', ringTranslucent: 'var(--lodge-yellow-100)' },
+      { key: 'nude-ember', label: 'Nude Ember', bg: 'var(--nude-ember)', fg: 'var(--lake-forest)', border: 'var(--nude-ember-fade)', muted: 'var(--nude-ember-muted)', ringFilled: 'var(--nude-ember-800)', ringOutline: 'var(--nude-ember-300)', ringTranslucent: 'var(--nude-ember-100)' },
+      { key: 'paper', label: 'Paper', bg: 'var(--paper)', fg: 'var(--smoke)', border: 'var(--paper-fade)', muted: 'var(--paper-muted)', ringFilled: 'var(--paper-800)', ringOutline: 'var(--paper-300)', ringTranslucent: 'var(--paper-100)' },
     ];
     let COLOR_SCHEMES = DEFAULT_COLOR_SCHEMES.map((s) => ({ ...s }));
 
@@ -640,6 +644,9 @@
         `--_ctrl-fg:${scheme.fg}`,
         `--_ctrl-border:${scheme.border}`,
         `--_ctrl-muted:${scheme.muted}`,
+        `--_ctrl-ring-filled:${scheme.ringFilled || scheme.bg}`,
+        `--_ctrl-ring-outline:${scheme.ringOutline || scheme.border}`,
+        `--_ctrl-ring-translucent:${scheme.ringTranslucent || scheme.muted}`,
         `--selected-control-border:${borderMap[state.borderIntent] || scheme.border}`,
       ].join(';');
     }
@@ -752,10 +759,10 @@
       document.getElementById('count-btn-combos').textContent = `${filtered.length} schemes`;
 
       const variants = [
-        { key: 'filled', label: 'Filled' },
-        { key: 'outline', label: 'Outline' },
-        { key: 'translucent', label: 'Translucent' },
-        { key: 'transparent', label: 'Ghost' },
+        { key: 'filled', label: 'Filled', ringFilled: 'var(--filled-800)', ringOutline: 'var(--filled-300)', ringTranslucent: 'var(--filled-100)' },
+        { key: 'outline', label: 'Outline', ringFilled: 'var(--outline-800)', ringOutline: 'var(--outline-300)', ringTranslucent: 'var(--outline-100)' },
+        { key: 'translucent', label: 'Translucent', ringFilled: 'var(--translucent-800)', ringOutline: 'var(--translucent-300)', ringTranslucent: 'var(--translucent-100)' },
+        { key: 'transparent', label: 'Ghost', ringFilled: 'var(--transparent-800)', ringOutline: 'var(--transparent-300)', ringTranslucent: 'var(--transparent-100)' },
       ];
 
       for (const s of filtered) {
@@ -876,10 +883,10 @@
       const scheme = COLOR_SCHEMES.find((s) => s.key === state.stateScheme) || COLOR_SCHEMES[0];
       const surfaceAttr = state.stateSurface === 'dark' ? 'dark' : 'light';
       const variants = [
-        { key: 'filled', label: 'control-filled', hoverCls: 'sim-hover', activeCls: 'sim-active' },
-        { key: 'outline', label: 'control-outline', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline' },
-        { key: 'translucent', label: 'control-translucent', hoverCls: 'sim-hover-translucent', activeCls: 'sim-active-outline' },
-        { key: 'transparent', label: 'control-transparent', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline' },
+        { key: 'filled', label: 'control-filled', hoverCls: 'sim-hover', activeCls: 'sim-active', ringFilled: 'var(--filled-800)', ringOutline: 'var(--filled-300)', ringTranslucent: 'var(--filled-100)' },
+        { key: 'outline', label: 'control-outline', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline', ringFilled: 'var(--outline-800)', ringOutline: 'var(--outline-300)', ringTranslucent: 'var(--outline-100)' },
+        { key: 'translucent', label: 'control-translucent', hoverCls: 'sim-hover-translucent', activeCls: 'sim-active-outline', ringFilled: 'var(--translucent-800)', ringOutline: 'var(--translucent-300)', ringTranslucent: 'var(--translucent-100)' },
+        { key: 'transparent', label: 'control-transparent', hoverCls: 'sim-hover-outline', activeCls: 'sim-active-outline', ringFilled: 'var(--transparent-800)', ringOutline: 'var(--transparent-300)', ringTranslucent: 'var(--transparent-100)' },
       ];
 
       container.innerHTML = `
@@ -1017,6 +1024,9 @@
         const fg = getVar('--_ctrl-fg', '--fg');
         const border = getVar('--_ctrl-border', '--border');
         const muted = getVar('--_ctrl-muted', '--muted');
+        const ringFilled = getVar('--_ctrl-ring-filled', '--_ctrl-ring-filled');
+        const ringOutline = getVar('--_ctrl-ring-outline', '--_ctrl-ring-outline');
+        const ringTranslucent = getVar('--_ctrl-ring-translucent', '--_ctrl-ring-translucent');
         if (bg && fg) {
           const existing = DEFAULT_COLOR_SCHEMES.find((s) => s.key === key);
           const label = existing
@@ -1029,6 +1039,9 @@
             fg,
             border: border || bg,
             muted: muted || border || bg,
+            ringFilled: ringFilled || (existing && existing.ringFilled) || bg,
+            ringOutline: ringOutline || (existing && existing.ringOutline) || border || bg,
+            ringTranslucent: ringTranslucent || (existing && existing.ringTranslucent) || muted || border || bg,
           });
         }
       }
