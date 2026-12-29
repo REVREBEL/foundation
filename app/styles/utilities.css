@@ -40,7 +40,7 @@
 
 /* ==========================================================================
    LAYER A1: BUTTON & PILL STRUCTURE (Scaled from --_btn-unit & --_btn-step)
-   Preserves Brothers optical cap-height lift (padding-top > padding-bottom)
+   Equalized vertical padding (padding-top === padding-bottom) across all button sizes
    ========================================================================== */
 
 @utility btn {
@@ -52,9 +52,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 3.2);    /* 0.80rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.0); /* 0.50rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.4); /* 0.85rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 2.75);    /* 0.6875rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.75); /* 0.6875rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.6);  /* 0.90rem at 1x */
 }
 
 @utility btn-xs {
@@ -66,9 +66,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 3.0);    /* 0.75rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.0); /* 0.50rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.0); /* 0.75rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 2.25);    /* 0.5625rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.25); /* 0.5625rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.0);  /* 0.75rem at 1x */
 }
 
 @utility btn-sm {
@@ -80,9 +80,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 3.4);    /* 0.85rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.6); /* 0.65rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.4); /* 0.85rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 2.5);     /* 0.625rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 2.5);  /* 0.625rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.4);  /* 0.85rem at 1x */
 }
 
 @utility btn-md {
@@ -94,9 +94,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 3.6);    /* 0.90rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.8); /* 0.70rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.6); /* 0.90rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 3.0);     /* 0.75rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 3.0);  /* 0.75rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 3.8);  /* 0.95rem at 1x */
 }
 
 @utility btn-lg {
@@ -108,9 +108,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 3.9);    /* 0.975rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 3.0); /* 0.75rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.9); /* 0.975rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 3.25);    /* 0.8125rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 3.25); /* 0.8125rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 4.0);  /* 1.00rem at 1x */
 }
 
 @utility btn-xl {
@@ -122,9 +122,9 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  padding-top: calc(var(--_btn-unit) * 4.2);    /* 1.05rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 3.2); /* 0.80rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 4.2); /* 1.05rem at 1x */
+  padding-top: calc(var(--_btn-unit) * 3.5);     /* 0.875rem at 1x */
+  padding-bottom: calc(var(--_btn-unit) * 3.5);  /* 0.875rem at 1x */
+  padding-inline: calc(var(--_btn-unit) * 4.2);  /* 1.05rem at 1x */
 }
 
 @utility btn-card {
@@ -262,7 +262,7 @@
 @utility control-color-paper {
   --_ctrl-bg: var(--paper);
   --_ctrl-fg: var(--smoke);
-  --_ctrl-border: var(--smoke-fade);
+  --_ctrl-border: var(--paper-fade);
   --_ctrl-muted: var(--paper-muted);
 }
 
