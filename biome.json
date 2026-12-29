@@ -17,15 +17,9 @@
         "!**/.next",
         "!**/dist",
         "!**/build",
-        "!**/.wrangler",
         "!**/.source",
         "!**/.agents",
         "!**/package-lock.json",
-        "!**/downstream",
-        "!**/research",
-        "!**/styles/docsearch.css",
-        "!**/plans/fumadocs-master-blueprint-expanded.html",
-        "!**/plans/fumadocs-master-blueprint-implementation-plan.md",
         "!**/public/fonts"
       ]
     },
@@ -81,12 +75,7 @@
       }
     },
     {
-      "includes": [
-        "**/components/rooms/RoomsEditorPanel.tsx",
-        "**/components/events/OutletsEventsInsightsPanels.tsx",
-        "**/components/themes/ThemesAndTypographyPanel.tsx",
-        "**/components/property/PropertyEditorialPanel.tsx"
-      ],
+      "includes": [],
       "linter": {
         "rules": {
           "suspicious": {
