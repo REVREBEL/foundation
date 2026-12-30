@@ -17,14 +17,46 @@
   --ap-font-emoji: var(--font-emoji);
   --ap-font-accent: var(--font-accent);
 
-  /* Fluid UI Text Scale */
-  --text-size-xxs: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
-  --text-size-xs: clamp(0.85rem, 0.82rem + 0.12vw, 0.95rem);
-  --text-size-sm: clamp(0.95rem, 0.92rem + 0.12vw, 1.05rem);
+  /* Tailwind Text Scale (derived from --body-base-size & --body-ratio) */
+  --_b-ratio: var(--body-ratio, 1.1);
   --text-size-base: var(--body-base-size);
-  --text-size-md: clamp(1.15rem, 1.1rem + 0.12vw, 1.25rem);
-  --text-size-lg: clamp(1.25rem, 1.2rem + 0.12vw, 1.35rem);
-  --text-size-xl: clamp(1.45rem, 1.4rem + 0.12vw, 1.55rem);
+  --text-size-sm: clamp(0.85rem, calc(var(--body-base-size) / var(--_b-ratio)), 1.15rem);
+  --text-size-xs: clamp(0.75rem, calc(var(--body-base-size) / var(--_b-ratio) / var(--_b-ratio)), 1.05rem);
+  --text-size-xxs: clamp(0.6875rem, calc(var(--body-base-size) / var(--_b-ratio) / var(--_b-ratio) / var(--_b-ratio)), 0.95rem);
+  --text-size-md: clamp(1rem, calc(var(--body-base-size) * var(--_b-ratio)), 1.4rem);
+  --text-size-lg: clamp(1.1rem, calc(var(--body-base-size) * var(--_b-ratio) * var(--_b-ratio)), 1.6rem);
+  --text-size-xl: clamp(1.25rem, calc(var(--body-base-size) * var(--_b-ratio) * var(--_b-ratio) * var(--_b-ratio)), 1.85rem);
+
+  --text-xxs: var(--text-size-xxs);
+  --text-xs: var(--text-size-xs);
+  --text-sm: var(--text-size-sm);
+  --text-base: var(--text-size-base);
+  --text-md: var(--text-size-md);
+  --text-lg: var(--text-size-lg);
+  --text-xl: var(--text-size-xl);
+
+  /* Derived Button & Pill Font Sizes (consume Tailwind --text-* × --ap-*-font-ratio directly) */
+  --ap-button-font-ratio: var(--ratio-button-font, 1);
+  --ap-button-font-size-xs: calc(var(--text-xs) * var(--ap-button-font-ratio));
+  --ap-button-font-size-sm: calc(var(--text-sm) * var(--ap-button-font-ratio));
+  --ap-button-font-size: calc(var(--text-base) * var(--ap-button-font-ratio));
+  --ap-button-font-size-md: calc(var(--text-md) * var(--ap-button-font-ratio));
+  --ap-button-font-size-lg: calc(var(--text-lg) * var(--ap-button-font-ratio));
+  --ap-button-font-size-xl: calc(var(--text-xl) * var(--ap-button-font-ratio));
+
+  --ap-pill-font-ratio: var(--ratio-pill-font, 1);
+  --ap-pill-font-size-xs: calc(var(--text-xxs) * var(--ap-pill-font-ratio));
+  --ap-pill-font-size-sm: calc(var(--text-xs) * var(--ap-pill-font-ratio));
+  --ap-pill-font-size: calc(var(--text-sm) * var(--ap-pill-font-ratio));
+  --ap-pill-font-size-lg: calc(var(--text-base) * var(--ap-pill-font-ratio));
+
+  --ap-input-font-ratio: var(--ratio-input-font, 1);
+  --ap-input-font-size-xs: calc(var(--text-xs) * var(--ap-input-font-ratio));
+  --ap-input-font-size-sm: calc(var(--text-sm) * var(--ap-input-font-ratio));
+  --ap-input-font-size: calc(var(--text-base) * var(--ap-input-font-ratio));
+  --ap-input-font-size-md: calc(var(--text-md) * var(--ap-input-font-ratio));
+  --ap-input-font-size-lg: calc(var(--text-lg) * var(--ap-input-font-ratio));
+  --ap-input-font-size-xl: calc(var(--text-xl) * var(--ap-input-font-ratio));
 
   /* Modular Heading Scale + User Zoom */
   --_h-base-raw: calc(var(--heading-base-size) * var(--heading-zoom));
@@ -47,6 +79,7 @@
   --ap-subhead-case: none;
   --ap-body-weight: 400;
   --ap-body-case: none;
+  --ap-button-case: uppercase;
 
   /* Derived Tracking Scale (driven by --tracking-normal) */
   --ap-tracking-tighter: calc(var(--tracking-normal) - 0.05em);
@@ -56,11 +89,34 @@
   --ap-tracking-wider: calc(var(--tracking-normal) + 0.05em);
   --ap-tracking-widest: calc(var(--tracking-normal) + 0.1em);
 
-  /* Derived Radius Scale (driven by --radius) */
-  --ap-radius-sm: max(0px, calc(var(--radius) - 4px));
-  --ap-radius-md: max(0px, calc(var(--radius) - 2px));
-  --ap-radius-lg: var(--radius);
-  --ap-radius-xl: calc(var(--radius) + 4px);
+  /* Derived Surface Radius Ladders (consume base --radius-* × optional --ratio-*) */
+  --ap-card-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-card, 1)));
+  --ap-card-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-card, 1)));
+  --ap-card-radius: max(0px, calc(var(--radius) * var(--ratio-card, 1)));
+  --ap-card-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-card, 1)));
+  --ap-card-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-card, 1)));
+  --ap-card-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-card, 1)));
+
+  --ap-button-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-button, 1)));
+  --ap-button-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-button, 1)));
+  --ap-button-radius: max(0px, calc(var(--radius) * var(--ratio-button, 1)));
+  --ap-button-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-button, 1)));
+  --ap-button-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-button, 1)));
+  --ap-button-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-button, 1)));
+
+  --ap-pill-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-pill, 999)));
+  --ap-pill-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-pill, 999)));
+  --ap-pill-radius: max(0px, calc(var(--radius) * var(--ratio-pill, 999)));
+  --ap-pill-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-pill, 999)));
+  --ap-pill-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-pill, 999)));
+  --ap-pill-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-pill, 999)));
+
+  --ap-input-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-input, 1)));
+  --ap-input-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-input, 1)));
+  --ap-input-radius: max(0px, calc(var(--radius) * var(--ratio-input, 1)));
+  --ap-input-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-input, 1)));
+  --ap-input-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-input, 1)));
+  --ap-input-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-input, 1)));
 
   /* Derived Shadow Ladder (driven by 2 primary knobs: --shadow-distance & --shadow-blur) */
   --_sd: var(--shadow-distance);
@@ -105,28 +161,64 @@
   --ap-button-disabled: var(--muted);
   --ap-button-disabled-foreground: var(--muted-foreground);
 
-  /* Buttons, Controls, Cards & Layout Dimensions */
-  --ap-button-padding: calc(var(--spacing) * 4);
-  --ap-button-icon-padding: calc(var(--spacing) * 2);
-  --ap-button-radius: var(--radius);
-  --ap-button-border-width: 1px;
+  /* Derived Spacing & Padding Units (consume --spacing × --density × --control-scale) */
+  --_space-unit: calc(var(--spacing) * var(--density, 1));
+  --_ctrl-unit: calc(var(--_space-unit) * var(--control-scale, 1));
 
-  --ap-control-height: calc(var(--spacing) * 10);
-  --ap-control-py: calc(var(--spacing) * 2);
-  --ap-input-padding: calc(var(--spacing) * 3);
-  --ap-input-radius: var(--radius);
-  --ap-input-border-width: 1px;
-  --ap-form-label-gap: calc(var(--spacing) * 2);
-  --ap-form-row-gap: calc(var(--spacing) * 6);
-  --ap-form-column-gap: calc(var(--spacing) * 6);
+  /* Card Padding — Tailwind spacing scale (8 = 2rem, 3 = 0.75rem) */
+  --ap-card-ptb: calc(var(--_space-unit) * 8 * var(--ratio-card-ptb, 1));
+  --ap-card-plr: calc(var(--_space-unit) * 8 * var(--ratio-card-plr, 1));
+  --ap-card-ptb-compact: calc(var(--_space-unit) * 3 * var(--ratio-card-ptb, 1));
+  --ap-card-plr-compact: calc(var(--_space-unit) * 3 * var(--ratio-card-plr, 1));
+  --ap-card-padding: var(--ap-card-ptb) var(--ap-card-plr);
+  --ap-card-padding-compact: var(--ap-card-ptb-compact) var(--ap-card-plr-compact);
 
-  --ap-card-padding: calc(var(--spacing) * 9);
-  --ap-card-padding-compact: calc(var(--spacing) * 3);
-  --ap-card-radius: var(--radius);
-  --ap-card-border-width: 1px;
+  /* Button Padding — Tailwind spacing scale (2, 2.5, 3, 3.5, 4, 5, 6) */
+  --ap-button-ptb-xs: calc(var(--_ctrl-unit) * 2 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-xs: calc(var(--_ctrl-unit) * 3 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-sm: calc(var(--_ctrl-unit) * 2.5 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-sm: calc(var(--_ctrl-unit) * 3.5 * var(--ratio-button-plr, 1));
+  --ap-button-ptb: calc(var(--_ctrl-unit) * 2.5 * var(--ratio-button-ptb, 1));
+  --ap-button-plr: calc(var(--_ctrl-unit) * 4 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-md: calc(var(--_ctrl-unit) * 3 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-md: calc(var(--_ctrl-unit) * 4 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-lg: calc(var(--_ctrl-unit) * 3.5 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-lg: calc(var(--_ctrl-unit) * 5 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-xl: calc(var(--_ctrl-unit) * 4 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-xl: calc(var(--_ctrl-unit) * 6 * var(--ratio-button-plr, 1));
+  --ap-button-padding: var(--ap-button-ptb) var(--ap-button-plr);
+  --ap-button-icon-padding: calc(var(--_ctrl-unit) * 2);
+
+  /* Pill Padding — Tailwind spacing scale (0.5, 1, 1.5, 2, 2.5, 3.5, 4) */
+  --ap-pill-ptb-xs: calc(var(--_ctrl-unit) * 0.5 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr-xs: calc(var(--_ctrl-unit) * 2 * var(--ratio-pill-plr, 1));
+  --ap-pill-ptb-sm: calc(var(--_ctrl-unit) * 1 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr-sm: calc(var(--_ctrl-unit) * 2.5 * var(--ratio-pill-plr, 1));
+  --ap-pill-ptb: calc(var(--_ctrl-unit) * 1.5 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr: calc(var(--_ctrl-unit) * 3.5 * var(--ratio-pill-plr, 1));
+  --ap-pill-ptb-lg: calc(var(--_ctrl-unit) * 2 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr-lg: calc(var(--_ctrl-unit) * 4 * var(--ratio-pill-plr, 1));
+
+  /* Input Padding (ptb = top/bottom, plr = left/right) */
+  --ap-input-ptb: calc(var(--_space-unit) * 2 * var(--ratio-input-ptb, 1));
+  --ap-input-plr: calc(var(--_space-unit) * 3 * var(--ratio-input-plr, 1));
+  --ap-input-padding: var(--ap-input-ptb) var(--ap-input-plr);
+  --ap-control-py: var(--ap-input-ptb);
+  --ap-control-height: calc(var(--_space-unit) * 10);
+
+  /* Derived Border Widths (consume --border-width × optional --ratio-*-border) */
+  --ap-card-border-width: calc(var(--border-width, 1px) * var(--ratio-card-border, 1));
+  --ap-input-border-width: calc(var(--border-width, 1px) * var(--ratio-input-border, 1));
+  --ap-button-border-width: calc(var(--border-width, 1px) * var(--ratio-button-border, 2));
+  --ap-button-border-width-lg: calc(var(--ap-button-border-width) * 1.125);
+
+  /* Form & Section Rhythm */
+  --ap-form-label-gap: calc(var(--_space-unit) * 2);
+  --ap-form-row-gap: calc(var(--_space-unit) * 6);
+  --ap-form-column-gap: calc(var(--_space-unit) * 6);
   --ap-border: var(--border);
-  --ap-section-gap: calc(var(--spacing) * 6);
-  --ap-section-major-gap: calc(var(--spacing) * 18);
+  --ap-section-gap: calc(var(--_space-unit) * 6);
+  --ap-section-major-gap: calc(var(--_space-unit) * 18);
   --ap-secondary-surface: var(--background);
   --ap-secondary-ink: var(--foreground);
   --ap-secondary-hover-strength: 10%;
@@ -182,6 +274,11 @@
 :root[data-body-case="normal"],     [data-body-case="normal"],
 :root[data-body-case="title"],      [data-body-case="title"]      { --ap-body-case: none; }
 :root[data-body-case="upper"],      [data-body-case="upper"]      { --ap-body-case: uppercase; }
+
+:root[data-button-case="lower"],    [data-button-case="lower"]    { --ap-button-case: lowercase; }
+:root[data-button-case="normal"],   [data-button-case="normal"],
+:root[data-button-case="title"],    [data-button-case="title"]    { --ap-button-case: none; }
+:root[data-button-case="upper"],    [data-button-case="upper"]    { --ap-button-case: uppercase; }
 
 /* 3. Type Lockup & Toolbar Guardrails (@layer components so utilities can override) */
 @layer components {
@@ -297,11 +394,44 @@
   --text-ap-h-xl: var(--ap-heading-font-size-xl);
   --text-ap-body: var(--ap-body-font-size);
 
-  /* Derived Core Radii */
-  --radius-sm: var(--ap-radius-sm);
-  --radius-md: var(--ap-radius-md);
-  --radius-lg: var(--ap-radius-lg);
-  --radius-xl: var(--ap-radius-xl);
+  /* Surface Radii (driven by theme-base.css --radius-* & --ratio-*) */
+  --radius-control-xs: var(--ap-button-radius-xs);
+  --radius-control-sm: var(--ap-button-radius-sm);
+  --radius-control: var(--ap-button-radius);
+  --radius-control-md: var(--ap-button-radius-md);
+  --radius-control-lg: var(--ap-button-radius-lg);
+  --radius-control-xl: var(--ap-button-radius-xl);
+
+  --radius-card-xs: var(--ap-card-radius-xs);
+  --radius-card-sm: var(--ap-card-radius-sm);
+  --radius-card: var(--ap-card-radius);
+  --radius-card-md: var(--ap-card-radius-md);
+  --radius-card-lg: var(--ap-card-radius-lg);
+  --radius-card-xl: var(--ap-card-radius-xl);
+  --radius-card-media: calc(var(--ap-card-radius) + 1px);
+
+  --radius-pill-xs: var(--ap-pill-radius-xs);
+  --radius-pill-sm: var(--ap-pill-radius-sm);
+  --radius-pill: var(--ap-pill-radius);
+  --radius-pill-md: var(--ap-pill-radius-md);
+  --radius-pill-lg: var(--ap-pill-radius-lg);
+  --radius-pill-xl: var(--ap-pill-radius-xl);
+
+  --radius-input-xs: var(--ap-input-radius-xs);
+  --radius-input-sm: var(--ap-input-radius-sm);
+  --radius-input: var(--ap-input-radius);
+  --radius-input-md: var(--ap-input-radius-md);
+  --radius-input-lg: var(--ap-input-radius-lg);
+  --radius-input-xl: var(--ap-input-radius-xl);
+
+  --radius-panel-xs: var(--radius-xl);
+  --radius-panel-sm: var(--radius-2xl);
+  --radius-panel: calc(var(--radius-2xl) + 2px);
+  --radius-panel-lg: calc(var(--radius-2xl) + 4px);
+  --radius-modal: var(--radius-3xl);
+  --radius-modal-lg: calc(var(--radius-3xl) + 4px);
+  --radius-modal-xl: var(--radius-4xl);
+  --radius-modal-2xl: calc(var(--radius-4xl) + 8px);
 
   /* Derived Shadows (driven by --shadow-distance & --shadow-blur) */
   --shadow-2xs: var(--ap-shadow-2xs);
@@ -325,23 +455,8 @@
 }
 
 @theme {
-  /* Named Component Radii */
-  --radius-xl2: 1rem;
-  --radius-control-xs: 10px;
-  --radius-control-sm: 12px;
-  --radius-control: 14px;
-  --radius-card: 16px;
-  --radius-card-media: 17px;
-  --radius-control-lg: 19px;
-  --radius-control-xl: 20px;
+  /* Fixed Micro-Radii */
   --radius-hairline: 2px;
   --radius-field: 5px;
-  --radius-panel-xs: 22px;
-  --radius-panel-sm: 24px;
-  --radius-panel: 26px;
-  --radius-panel-lg: 28px;
-  --radius-modal: 32px;
-  --radius-modal-lg: 36px;
-  --radius-modal-xl: 40px;
-  --radius-modal-2xl: 48px;
+  --radius-xl2: 1rem;
 }
