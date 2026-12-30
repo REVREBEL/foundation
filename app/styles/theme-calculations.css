@@ -99,24 +99,27 @@
 
   --ap-button-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-button, 1)));
   --ap-button-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-button, 1)));
-  --ap-button-radius: max(0px, calc(var(--radius) * var(--ratio-button, 1)));
+  --ap-button-radius:    max(0px, calc(var(--radius)    * var(--ratio-button, 1)));
   --ap-button-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-button, 1)));
   --ap-button-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-button, 1)));
   --ap-button-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-button, 1)));
 
   --ap-pill-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-pill, 999)));
   --ap-pill-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-pill, 999)));
-  --ap-pill-radius: max(0px, calc(var(--radius) * var(--ratio-pill, 999)));
+  --ap-pill-radius:    max(0px, calc(var(--radius)    * var(--ratio-pill, 999)));
   --ap-pill-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-pill, 999)));
   --ap-pill-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-pill, 999)));
   --ap-pill-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-pill, 999)));
 
   --ap-input-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-input, 1)));
   --ap-input-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-input, 1)));
-  --ap-input-radius: max(0px, calc(var(--radius) * var(--ratio-input, 1)));
+  --ap-input-radius: max(0px, calc(var(--radius)       * var(--ratio-input, 1)));
   --ap-input-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-input, 1)));
   --ap-input-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-input, 1)));
   --ap-input-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-input, 1)));
+  
+  
+  
 
   /* Derived Shadow Ladder (driven by 2 primary knobs: --shadow-distance & --shadow-blur) */
   --_sd: var(--shadow-distance);

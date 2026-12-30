@@ -15,8 +15,41 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | Category | Tokens | Notes |
 | :--- | :--- | :--- |
 | **Palette Seeds** *(placeholder)* | `--mist-base`, `--ash-base`, `--paper-base`, `--alpine-linen-base`, `--nude-ember-base`, `--bandana-red-base`, `--oxblood-base`, `--oxidized-teal-base`, `--lake-forest-base`, `--lodge-yellow-base`, `--whiskey-sour-base`, `--copper-base`, `--cowboy-umber-base`, `--smoke-base` | Each feeds `--<name>-500` in `colors.css` to derive its full 50–950 OKLCH ramp. |
-| **Semantic Colors** | `--background`, `--foreground`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--accent`, `--accent-foreground`, `--destructive`, `--destructive-foreground`, `--muted`, `--muted-foreground`, `--border`, `--input`, `--ring` | Emitted for both `:root` (`color-scheme: light`) and `.dark` (`color-scheme: dark`). |
-| **Charts** | `--chart-1`, `--chart-2`, `--chart-3`, `--chart-4`, `--chart-5` | Data visualization series colors. |
+
+
+
+
+| **Semantic Colors** ||
+| :--- 	  | :--- 			| :--- 				| 
+| `--background`  |  `--foreground` 			|  
+| `--card`		  |  `--card-foreground` 		|  
+| `--popover` 	  |  `--popover-foreground`		|   
+| `--primary` 	  |  `--primary-foreground`  	|  
+| `--secondary`   |  `--secondary-foreground`   |  
+| `--accent` 	  |  `--accent-foreground` 		|  
+| `--destructive` |  `--destructive-foreground` |  
+| `--muted` 	  |  `--muted-foreground` 		|
+
+
+| **Semantic Colors** |||
+| :--- 	  		  | :--- 			| :--- 				|   
+| `--border` 	  |  `--input` 		| 	`--ring` 		| 
+
+Emitted for both `:root` (`color-scheme: light`) and `.dark` (`color-scheme: dark`). |
+
+
+
+
+
+| **Charts** |||
+| :--- 	  | :--- 			| :--- 								| 
+| Color 1 | `--chart-1`		| Data visualization series colors. |
+| Color 2 | `--chart-2` 	| Data visualization series colors. |
+| Color 3 | `--chart-3` 	| Data visualization series colors. |
+| Color 4 | `--chart-4` 	| Data visualization series colors. |
+| Color 5 | `--chart-5` 	| Data visualization series colors. |
+
+
 | **Sidebar** | `--sidebar`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border`, `--sidebar-ring` | Defined on `:root` (`lake-forest`) and intentionally preserved in `.dark`. |
 | **Font Inputs** | `--font-display`, `--font-sans`, `--font-serif`, `--font-mono`, `--font-blockquote`, `--font-emoji`, `--font-accent` | Mapped to `--ap-font-*` application roles in `theme-calculations.css`. |
 | **Typography Knobs** | `--heading-base-size`, `--body-base-size`, `--body-ratio`, `--heading-ratio`, `--heading-zoom`, `--tracking-normal` | Controlled via `:root` / scoped container `data-*` attributes and user zoom preferences (`--body-ratio` drives `--text-size-xxs..xl`). |
@@ -66,7 +99,32 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | `--ap-<role>-case` | `lowercase` \| `none` \| `uppercase` | — | Driven by `data-<role>-case="lower\|normal\|title\|upper"` (`eyebrow`, `headline`, `subhead`, `body`, `button`; `--ap-button-case` defaults to `uppercase` and applies universally inside `btn*` utilities). |
 | `--ap-tracking-tighter` .. `widest` | `calc(var(--tracking-normal) +/- offset)` | `tracking-tighter` .. `tracking-widest` | Letter-spacing scale derived from `--tracking-normal`. |
 
----
+
+
+Tailwind Size Tokens by Component - Use Granulal Token in Components
+
+| Token	      | TW 4 Class 	| Buttons		 		| Pills				  | Inputs    		 	 | Cards	 	  	  | 
+| :--- 		  | :--- 		| :--- 	   		  		| :--- 		 		  | :--- 	   		   	 | :--- 	   		  |	
+| --radius-xs |  rounded-xs	| --ap-button-radius-xs | --ap-pill-radius-xs | --ap-input-radius-xs |--ap-card-radius-xs | 
+| --radius-sm |  rounded-sm	| --ap-button-radius-sm | --ap-pill-radius-sm | --ap-input-radius-sm |--ap-card-radius-sm | 
+| --radius	  |  rounded 	| --ap-button-radius	| --ap-pill-radius	  | --ap-input-radius	 |--ap-card-radius-xs | 
+| --radius-md |  rounded-md	| --ap-button-radius-md | --ap-pill-radius-md | --ap-input-radius-md |--ap-card-radius-md |
+| --radius-lg |  rounded-lg	| --ap-button-radius-lg | --ap-pill-radius-lg | --ap-input-radius-lg |--ap-card-radius-lg |
+| --radius-xl |  rounded-xl	| --ap-button-radius-xl | --ap-pill-radius-xl | --ap-input-radius-xl |--ap-card-radius-xl |
+| --rounded   |  rounded-xl	| --ap-button-rounded 	| --ap-pill-rounded   | --ap-input-rounded   |   			      |
+
+
+```
+--ap-[COMPONENT]-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+--ap-[COMPONENT]-radius-sm: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+--ap-[COMPONENT]-radius: 	max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+--ap-[COMPONENT]-radius-md: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+--ap-[COMPONENT]-radius-lg: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+--ap-[COMPONENT]-radius-xl: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+--ap-[COMPONENT]-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+
+```
+
 
 ## 4. Radii, Elevation (Shadows), Buttons, Controls & Surface Tokens
 
@@ -78,6 +136,7 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | `--ap-pill-radius-xs` .. `xl` (incl. `--ap-pill-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-pill, 999)))` | `rounded-pill-xs` .. `rounded-pill-xl`, `rounded-pill` | Pill & badge radii (defaults to full pill; scales to `--radius-*` when `--ratio-pill: 1`). |
 | `--ap-input-radius-xs` .. `xl` (incl. `--ap-input-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-input, 1)))` | `rounded-input-xs` .. `rounded-input-xl`, `rounded-input` | Input, select, and textarea corner radii. |
 | Base & Structural Radii | Mapped from `--radius-xs`..`4xl` | `rounded-xs`..`rounded-4xl`, `rounded-panel-*`, `rounded-modal-*`, `rounded-hairline` (`2px`), `rounded-field` (`5px`), `rounded-xl2` (`1rem`) | Standard Tailwind, panel, modal, and fixed micro-radii. |
+
 
 ### Derived Shadow Ladder (`theme-calculations.css`)
 | Application Token | Tailwind Utility | Formula Basis |
@@ -100,6 +159,21 @@ This document is the **single canonical dictionary** of CSS custom properties in
   - Border intent override: `--selected-control-border` (set by `control-border-background` / `foreground` / `faded`, falls back to `--_ctrl-bg`).
   - Per-variant `:focus-visible` ring contract: `control-filled` → `*-800`, `control-outline` / `control-pill-outline` → `*-300`, `control-translucent` → `*-100`, `control-transparent` → `*-500/50%` (private `--_ctrl-*` vars never shadow global `--border` / `--muted`).
   - Legacy `focus-*` utilities (`--button-bg`, `--button-fg`, `--icon-bg`, `--icon-fg`, `--invert-bg`, `--invert-fg`) are flagged `TODO` pending usage audit.
+
+ 
+| Variant 		  | Background 				  | Foreground   						 | Hover (OKLCH) 				   | Border 			             |
+| --- 			  | --- 					  | --- 						         | --- 						       | --- 						     |
+| **Primary** 	  | `--ap-button-primary`     | `--ap-button-primary-foreground`     | `--ap-button-primary-hover`     | `--ap-button-primary-border`    |
+| **Secondary**   | `--ap-button-secondary`   | `--ap-button-secondary-foreground`.  | `--ap-button-secondary-hover`   | `--ap-button-secondary-border`  |
+| **Accent** 	  | `--ap-button-accent`      | `--ap-button-accent-foreground`.     | `--ap-button-accent-hover`      | `--ap-button-accent-border`     |    
+| **Destructive** | `--ap-button-destructive` | `--ap-button-destructive-foreground` | `--ap-button-destructive-hover` | `--ap-button-destructive-border`|
+| **Outline**     | `--ap-button-outline`     | `--ap-button-outline-foreground`     | `--ap-button-outline-hover`     | `--ap-button-outline-border`    |
+| **Disabled** 	  | `--ap-button-disabled`    | `--ap-button-disabled-foreground`    | 								   | `--ap-button-disabled-border`   |  
+ 
+ 
+ 
+ 
+ 
 
 ### Padding (`card`, `button`, `pill`, `input` × `ptb` / `plr`), Borders & Layout (`theme-calculations.css`)
 | Application Token | Mapping / Formula | Purpose |
