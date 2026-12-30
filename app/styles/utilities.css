@@ -3,30 +3,6 @@
  * Layer B: Switchable Approved Color Schemes (control-color-*)
  */
 
-:root, .dark {
-  /* Base Button Sizing Engine (consumes derived --ap-* tokens from theme-calculations.css) */
-  --_btn-unit: calc(var(--spacing) * var(--density, 1) * var(--control-scale, 1));
-
-  /* Font sizes from theme-calculations.css */
-  --_btn-font-default: var(--ap-button-font-size);
-  --_btn-font-sm: var(--ap-button-font-size-sm);
-  --_btn-font-xs: var(--ap-button-font-size-xs);
-  --_btn-font-md: var(--ap-button-font-size-md);
-  --_btn-font-lg: var(--ap-button-font-size-lg);
-  --_btn-font-xl: var(--ap-button-font-size-xl);
-
-  /* Radii derived from --ap-button-radius-* × --control-scale */
-  --radius-btn-xs: calc(var(--ap-button-radius-xs, 10px) * var(--control-scale, 1));
-  --radius-btn-sm: calc(var(--ap-button-radius-sm, 12px) * var(--control-scale, 1));
-  --radius-btn: calc(var(--ap-button-radius, 14px) * var(--control-scale, 1));
-  --radius-btn-md: calc(var(--ap-button-radius-md, 16px) * var(--control-scale, 1));
-  --radius-btn-lg: calc(var(--ap-button-radius-lg, 18px) * var(--control-scale, 1));
-  --radius-btn-xl: calc(var(--ap-button-radius-xl, 20px) * var(--control-scale, 1));
-
-  /* Border widths from theme-calculations.css */
-  --border-btn: var(--ap-button-border-width, 2px);
-  --border-btn-lg: var(--ap-button-border-width-lg, 2.25px);
-}
 
 @theme inline {
   --color-button-primary: var(--ap-button-primary);
@@ -39,16 +15,16 @@
 }
 
 /* ==========================================================================
-   LAYER A1: BUTTON & PILL STRUCTURE (Scaled from --_btn-unit & --_btn-step)
+   LAYER A1: BUTTON & PILL STRUCTURE (Consumes derived --ap-button-* & --ap-pill-* tokens directly)
    Equalized vertical padding (padding-top === padding-bottom) across all button sizes
    ========================================================================== */
 
 @utility btn {
   font-family: var(--font-button);
-  font-size: var(--_btn-font-default);
+  font-size: var(--ap-button-font-size);
   font-weight: 400;
-  border-radius: var(--radius-btn);
-  border-width: var(--border-btn);
+  border-radius: var(--ap-button-radius);
+  border-width: var(--ap-button-border-width);
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
@@ -60,10 +36,10 @@
 
 @utility btn-xs {
   font-family: var(--font-button);
-  font-size: var(--_btn-font-xs);
+  font-size: var(--ap-button-font-size-xs);
   font-weight: 400;
-  border-radius: var(--radius-btn-xs);
-  border-width: var(--border-btn);
+  border-radius: var(--ap-button-radius-xs);
+  border-width: var(--ap-button-border-width);
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
@@ -75,10 +51,10 @@
 
 @utility btn-sm {
   font-family: var(--font-button);
-  font-size: var(--_btn-font-sm);
+  font-size: var(--ap-button-font-size-sm);
   font-weight: 400;
-  border-radius: var(--radius-btn-sm);
-  border-width: var(--border-btn);
+  border-radius: var(--ap-button-radius-sm);
+  border-width: var(--ap-button-border-width);
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
@@ -90,10 +66,10 @@
 
 @utility btn-md {
   font-family: var(--font-button);
-  font-size: var(--_btn-font-md);
+  font-size: var(--ap-button-font-size-md);
   font-weight: 400;
-  border-radius: var(--radius-btn-md);
-  border-width: var(--border-btn);
+  border-radius: var(--ap-button-radius-md);
+  border-width: var(--ap-button-border-width);
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
@@ -105,10 +81,10 @@
 
 @utility btn-lg {
   font-family: var(--font-button);
-  font-size: var(--_btn-font-lg);
+  font-size: var(--ap-button-font-size-lg);
   font-weight: 400;
-  border-radius: var(--radius-btn-lg);
-  border-width: var(--border-btn-lg);
+  border-radius: var(--ap-button-radius-lg);
+  border-width: var(--ap-button-border-width-lg);
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
@@ -120,10 +96,10 @@
 
 @utility btn-xl {
   font-family: var(--font-button);
-  font-size: var(--_btn-font-xl);
+  font-size: var(--ap-button-font-size-xl);
   font-weight: 400;
-  border-radius: var(--radius-btn-xl);
-  border-width: var(--border-btn-lg);
+  border-radius: var(--ap-button-radius-xl);
+  border-width: var(--ap-button-border-width-lg);
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
@@ -135,13 +111,13 @@
 
 @utility btn-card {
   @apply btn-xs;
-  min-height: calc(var(--_btn-unit) * 11);
+  min-height: calc(var(--spacing) * var(--density, 1) * 11);
   white-space: nowrap;
 }
 
 @utility btn-card-fitted {
   @apply btn-xs;
-  min-height: calc(var(--_btn-unit) * 10);
+  min-height: calc(var(--spacing) * var(--density, 1) * 10);
   white-space: nowrap;
 }
 

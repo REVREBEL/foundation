@@ -56,7 +56,8 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | Token / Attribute | Mapping / Formula | Tailwind Utilities | Purpose |
 | :--- | :--- | :--- | :--- |
 | `--text-size-xxs` .. `--text-size-xl` | `clamp(..., var(--body-base-size) */ var(--body-ratio)^n, ...)` | `text-xxs` .. `text-xl` | Fluid UI text scale derived from `--body-base-size` and `--body-ratio`. |
-| `--ap-button-font-size-xs` .. `xl`, `--ap-pill-font-size-xs` .. `lg` | `calc(var(--text-size-*) * var(--control-scale))` | — | Derived button and pill font sizes consumed by `utilities.css`. |
+| `--ap-button-font-ratio`, `--ap-button-font-size-xs` .. `xl` | `calc(var(--text-xs..xl) * var(--ap-button-font-ratio))` | — | Button font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.btn*`). |
+| `--ap-pill-font-ratio`, `--ap-pill-font-size-xs` .. `lg` | `calc(var(--text-xxs..base) * var(--ap-pill-font-ratio))` | — | Pill font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.pill-*`). |
 | `--ap-heading-font-size-xs` .. `xl` | `clamp(..., base * ratio^n * zoom, ...)` | `text-ap-h-xs` .. `text-ap-h-xl` | Responsive, zoom-aware modular heading steps. |
 | `--ap-body-font-size` | `var(--body-base-size)` | `text-ap-body` | Base editorial/body font size. |
 | `--ap-eyebrow-min-size` | `0.75rem` | — | Hard legibility floor for eyebrows (`max(min, headline / 2)`). |
@@ -74,7 +75,6 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | `--ap-card-radius-xs` .. `xl` (incl. `--ap-card-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-card, 1)))` | `rounded-card-xs` .. `rounded-card-xl`, `rounded-card`, `rounded-card-media` | Card container & media radii. |
 | `--ap-button-radius-xs` .. `xl` (incl. `--ap-button-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-button, 1)))` | `rounded-control-xs` .. `rounded-control-xl`, `rounded-control` | Button & control corner radii. |
 | `--ap-input-radius` | `max(0px, calc(var(--radius) * var(--ratio-input, 1)))` | — | Input, select, and textarea corner radius. |
-| `--radius-btn-xs` .. `xl` (incl. `--radius-btn`) | `calc(var(--ap-button-radius-*) * var(--control-scale, 1))` | — | Live button radii consumed by `.btn` / `.btn-xs`..`.btn-xl` in `utilities.css`. |
 | Base & Structural Radii | Mapped from `--radius-xs`..`4xl` | `rounded-xs`..`rounded-4xl`, `rounded-panel-*`, `rounded-modal-*`, `rounded-hairline` (`2px`), `rounded-field` (`5px`), `rounded-xl2` (`1rem`) | Standard Tailwind, panel, modal, and fixed micro-radii. |
 
 ### Derived Shadow Ladder (`theme-calculations.css`)
@@ -94,7 +94,7 @@ This document is the **single canonical dictionary** of CSS custom properties in
 
 - **Tailwind Button Color Aliases (`utilities.css`):** `--color-button-primary`, `--color-button-primary-foreground`, `--color-button-primary-hover`, `--color-button-secondary`, `--color-button-secondary-foreground`, `--color-button-secondary-hover`.
 - **Control Engine (`utilities.css`):**
-  - Border widths: `--border-btn` (`2px`), `--border-btn-lg` (`2.25px`).
+  - Border widths: `.btn*` utilities consume `--ap-button-border-width` / `--ap-button-border-width-lg` directly.
   - Border intent override: `--selected-control-border` (set by `control-border-background` / `foreground` / `faded`, falls back to `--_ctrl-bg`).
   - Per-variant `:focus-visible` ring contract: `control-filled` → `*-800`, `control-outline` / `control-pill-outline` → `*-300`, `control-translucent` → `*-100`, `control-transparent` → `*-500/50%` (private `--_ctrl-*` vars never shadow global `--border` / `--muted`).
   - Legacy `focus-*` utilities (`--button-bg`, `--button-fg`, `--icon-bg`, `--icon-fg`, `--invert-bg`, `--invert-fg`) are flagged `TODO` pending usage audit.
@@ -107,7 +107,7 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | `--ap-button-ptb-xs` .. `xl`, `--ap-button-plr-xs` .. `xl` | `calc(var(--_ctrl-unit) * step * var(--ratio-button-ptb/plr))` | Equalized button `ptb` / `plr` padding ladder consumed by `.btn` / `.btn-xs..xl` (`--ap-button-padding` shorthand, `--ap-button-icon-padding`). |
 | `--ap-pill-ptb-xs` .. `lg`, `--ap-pill-plr-xs` .. `lg` | `calc(var(--_ctrl-unit) * step * var(--ratio-pill-ptb/plr))` | Equalized pill `ptb` / `plr` padding ladder consumed by `.pill-xs..lg`. |
 | `--ap-input-ptb`, `--ap-input-plr` | `calc(var(--_space-unit) * 2/3 * var(--ratio-input-ptb/plr))` | Input `ptb` / `plr` padding (`--ap-input-padding` shorthand, `--ap-control-py`). |
-| `--ap-card-border-width`, `--ap-input-border-width`, `--ap-button-border-width`, `--ap-button-border-width-lg` | `calc(var(--border-width) * var(--ratio-*-border))` | Derived surface border widths (`utilities.css` `--border-btn` / `--border-btn-lg` consume `--ap-button-border-width*`). |
+| `--ap-card-border-width`, `--ap-input-border-width`, `--ap-button-border-width`, `--ap-button-border-width-lg` | `calc(var(--border-width) * var(--ratio-*-border))` | Derived surface border widths (consumed directly by `.btn*` and `.checkout-field` in `utilities.css`). |
 | `--ap-control-height` | `calc(var(--spacing) * var(--density) * 10)` | Target height for inputs, selects, toggles, and aligned toolbars. |
 | `--ap-form-label-gap`, `--ap-form-row-gap`, `--ap-form-column-gap` | `calc(var(--spacing) * var(--density) * 2 / 6)` | Form spacing rhythm. |
 | `--ap-border` | `var(--border)` | Standard section and card border color. |

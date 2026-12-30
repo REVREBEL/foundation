@@ -17,7 +17,7 @@
   --ap-font-emoji: var(--font-emoji);
   --ap-font-accent: var(--font-accent);
 
-  /* Fluid UI Text Scale (derived from --body-base-size & --body-ratio) */
+  /* Tailwind Text Scale (derived from --body-base-size & --body-ratio) */
   --_b-ratio: var(--body-ratio, 1.1);
   --text-size-base: var(--body-base-size);
   --text-size-sm: clamp(0.85rem, calc(var(--body-base-size) / var(--_b-ratio)), 1.15rem);
@@ -27,19 +27,28 @@
   --text-size-lg: clamp(1.1rem, calc(var(--body-base-size) * var(--_b-ratio) * var(--_b-ratio)), 1.6rem);
   --text-size-xl: clamp(1.25rem, calc(var(--body-base-size) * var(--_b-ratio) * var(--_b-ratio) * var(--_b-ratio)), 1.85rem);
 
-  /* Derived Button & Pill Font Sizes (consume --text-size-* × --control-scale & --button-step-ratio) */
-  --_btn-step: var(--button-step-ratio, 1.125);
-  --ap-button-font-size: calc(var(--text-size-sm) * var(--control-scale, 1));
-  --ap-button-font-size-sm: calc(var(--ap-button-font-size) / var(--_btn-step));
-  --ap-button-font-size-xs: calc(var(--ap-button-font-size-sm) / var(--_btn-step));
-  --ap-button-font-size-md: calc(var(--ap-button-font-size) * var(--_btn-step));
-  --ap-button-font-size-lg: calc(var(--ap-button-font-size-md) * var(--_btn-step));
-  --ap-button-font-size-xl: calc(var(--ap-button-font-size-lg) * var(--_btn-step));
+  --text-xxs: var(--text-size-xxs);
+  --text-xs: var(--text-size-xs);
+  --text-sm: var(--text-size-sm);
+  --text-base: var(--text-size-base);
+  --text-md: var(--text-size-md);
+  --text-lg: var(--text-size-lg);
+  --text-xl: var(--text-size-xl);
 
-  --ap-pill-font-size-xs: calc(var(--text-size-xxs) * var(--control-scale, 1));
-  --ap-pill-font-size-sm: calc(var(--text-size-xs) * var(--control-scale, 1));
-  --ap-pill-font-size: calc(var(--text-size-sm) * var(--control-scale, 1));
-  --ap-pill-font-size-lg: calc(var(--text-size-base) * var(--control-scale, 1));
+  /* Derived Button & Pill Font Sizes (consume Tailwind --text-* × --ap-*-font-ratio directly) */
+  --ap-button-font-ratio: var(--ratio-button-font, 1);
+  --ap-button-font-size-xs: calc(var(--text-xs) * var(--ap-button-font-ratio));
+  --ap-button-font-size-sm: calc(var(--text-sm) * var(--ap-button-font-ratio));
+  --ap-button-font-size: calc(var(--text-base) * var(--ap-button-font-ratio));
+  --ap-button-font-size-md: calc(var(--text-md) * var(--ap-button-font-ratio));
+  --ap-button-font-size-lg: calc(var(--text-lg) * var(--ap-button-font-ratio));
+  --ap-button-font-size-xl: calc(var(--text-xl) * var(--ap-button-font-ratio));
+
+  --ap-pill-font-ratio: var(--ratio-pill-font, 1);
+  --ap-pill-font-size-xs: calc(var(--text-xxs) * var(--ap-pill-font-ratio));
+  --ap-pill-font-size-sm: calc(var(--text-xs) * var(--ap-pill-font-ratio));
+  --ap-pill-font-size: calc(var(--text-sm) * var(--ap-pill-font-ratio));
+  --ap-pill-font-size-lg: calc(var(--text-base) * var(--ap-pill-font-ratio));
 
   /* Modular Heading Scale + User Zoom */
   --_h-base-raw: calc(var(--heading-base-size) * var(--heading-zoom));
