@@ -4,19 +4,18 @@
  */
 
 :root, .dark {
-  /* Base Button Sizing Engine (driven by theme-base.css --control-scale, --button-step-ratio, --spacing, --radius) */
-  --_btn-unit: calc(var(--spacing) * var(--control-scale, 1));
-  --_btn-step: var(--button-step-ratio, 1.125);
+  /* Base Button Sizing Engine (consumes derived --ap-* tokens from theme-calculations.css) */
+  --_btn-unit: calc(var(--spacing) * var(--density, 1) * var(--control-scale, 1));
 
-  /* Font sizes stepped cleanly from base multiplier */
-  --_btn-font-default: calc(var(--text-size-sm) * var(--control-scale, 1));
-  --_btn-font-sm: calc(var(--_btn-font-default) / var(--_btn-step));
-  --_btn-font-xs: calc(var(--_btn-font-sm) / var(--_btn-step));
-  --_btn-font-md: calc(var(--_btn-font-default) * var(--_btn-step));
-  --_btn-font-lg: calc(var(--_btn-font-md) * var(--_btn-step));
-  --_btn-font-xl: calc(var(--_btn-font-lg) * var(--_btn-step));
+  /* Font sizes from theme-calculations.css */
+  --_btn-font-default: var(--ap-button-font-size);
+  --_btn-font-sm: var(--ap-button-font-size-sm);
+  --_btn-font-xs: var(--ap-button-font-size-xs);
+  --_btn-font-md: var(--ap-button-font-size-md);
+  --_btn-font-lg: var(--ap-button-font-size-lg);
+  --_btn-font-xl: var(--ap-button-font-size-xl);
 
-  /* Radii derived from --ap-button-radius-* (theme-calculations.css) × --control-scale */
+  /* Radii derived from --ap-button-radius-* × --control-scale */
   --radius-btn-xs: calc(var(--ap-button-radius-xs, 10px) * var(--control-scale, 1));
   --radius-btn-sm: calc(var(--ap-button-radius-sm, 12px) * var(--control-scale, 1));
   --radius-btn: calc(var(--ap-button-radius, 14px) * var(--control-scale, 1));
@@ -24,8 +23,9 @@
   --radius-btn-lg: calc(var(--ap-button-radius-lg, 18px) * var(--control-scale, 1));
   --radius-btn-xl: calc(var(--ap-button-radius-xl, 20px) * var(--control-scale, 1));
 
-  --border-btn: 2px;
-  --border-btn-lg: 2.25px;
+  /* Border widths from theme-calculations.css */
+  --border-btn: var(--ap-button-border-width, 2px);
+  --border-btn-lg: var(--ap-button-border-width-lg, 2.25px);
 }
 
 @theme inline {
@@ -53,9 +53,9 @@
   line-height: 1;
   letter-spacing: 0.05em;
   text-transform: var(--ap-button-case, uppercase);
-  padding-top: calc(var(--_btn-unit) * 2.75);    /* 0.6875rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.75); /* 0.6875rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.6);  /* 0.90rem at 1x */
+  padding-top: var(--ap-button-ptb);
+  padding-bottom: var(--ap-button-ptb);
+  padding-inline: var(--ap-button-plr);
 }
 
 @utility btn-xs {
@@ -68,9 +68,9 @@
   line-height: 1;
   letter-spacing: 0.05em;
   text-transform: var(--ap-button-case, uppercase);
-  padding-top: calc(var(--_btn-unit) * 2.25);    /* 0.5625rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.25); /* 0.5625rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.0);  /* 0.75rem at 1x */
+  padding-top: var(--ap-button-ptb-xs);
+  padding-bottom: var(--ap-button-ptb-xs);
+  padding-inline: var(--ap-button-plr-xs);
 }
 
 @utility btn-sm {
@@ -83,9 +83,9 @@
   line-height: 1;
   letter-spacing: 0.05em;
   text-transform: var(--ap-button-case, uppercase);
-  padding-top: calc(var(--_btn-unit) * 2.5);     /* 0.625rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 2.5);  /* 0.625rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.4);  /* 0.85rem at 1x */
+  padding-top: var(--ap-button-ptb-sm);
+  padding-bottom: var(--ap-button-ptb-sm);
+  padding-inline: var(--ap-button-plr-sm);
 }
 
 @utility btn-md {
@@ -98,9 +98,9 @@
   line-height: 1;
   letter-spacing: 0.05em;
   text-transform: var(--ap-button-case, uppercase);
-  padding-top: calc(var(--_btn-unit) * 3.0);     /* 0.75rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 3.0);  /* 0.75rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 3.8);  /* 0.95rem at 1x */
+  padding-top: var(--ap-button-ptb-md);
+  padding-bottom: var(--ap-button-ptb-md);
+  padding-inline: var(--ap-button-plr-md);
 }
 
 @utility btn-lg {
@@ -113,9 +113,9 @@
   line-height: 1;
   letter-spacing: 0.05em;
   text-transform: var(--ap-button-case, uppercase);
-  padding-top: calc(var(--_btn-unit) * 3.25);    /* 0.8125rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 3.25); /* 0.8125rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 4.0);  /* 1.00rem at 1x */
+  padding-top: var(--ap-button-ptb-lg);
+  padding-bottom: var(--ap-button-ptb-lg);
+  padding-inline: var(--ap-button-plr-lg);
 }
 
 @utility btn-xl {
@@ -128,9 +128,9 @@
   line-height: 1;
   letter-spacing: 0.05em;
   text-transform: var(--ap-button-case, uppercase);
-  padding-top: calc(var(--_btn-unit) * 3.5);     /* 0.875rem at 1x */
-  padding-bottom: calc(var(--_btn-unit) * 3.5);  /* 0.875rem at 1x */
-  padding-inline: calc(var(--_btn-unit) * 4.2);  /* 1.05rem at 1x */
+  padding-top: var(--ap-button-ptb-xl);
+  padding-bottom: var(--ap-button-ptb-xl);
+  padding-inline: var(--ap-button-plr-xl);
 }
 
 @utility btn-card {
@@ -151,23 +151,27 @@
 }
 
 @utility pill-xs {
-  font-size: calc(0.6875rem * var(--control-scale, 1));
-  padding: calc(var(--_btn-unit) * 1) calc(var(--_btn-unit) * 2) calc(var(--_btn-unit) * 0.5);
+  font-size: var(--ap-pill-font-size-xs);
+  padding-block: var(--ap-pill-ptb-xs);
+  padding-inline: var(--ap-pill-plr-xs);
 }
 
 @utility pill-sm {
-  font-size: calc(0.75rem * var(--control-scale, 1));
-  padding: calc(var(--_btn-unit) * 1.5) calc(var(--_btn-unit) * 2.5) calc(var(--_btn-unit) * 1);
+  font-size: var(--ap-pill-font-size-sm);
+  padding-block: var(--ap-pill-ptb-sm);
+  padding-inline: var(--ap-pill-plr-sm);
 }
 
 @utility pill-default {
-  font-size: calc(0.875rem * var(--control-scale, 1));
-  padding: calc(var(--_btn-unit) * 2.5) calc(var(--_btn-unit) * 3.5) calc(var(--_btn-unit) * 1.5);
+  font-size: var(--ap-pill-font-size);
+  padding-block: var(--ap-pill-ptb);
+  padding-inline: var(--ap-pill-plr);
 }
 
 @utility pill-lg {
-  font-size: calc(1rem * var(--control-scale, 1));
-  padding: calc(var(--_btn-unit) * 2.75) calc(var(--_btn-unit) * 4) calc(var(--_btn-unit) * 2);
+  font-size: var(--ap-pill-font-size-lg);
+  padding-block: var(--ap-pill-ptb-lg);
+  padding-inline: var(--ap-pill-plr-lg);
 }
 
 /* ==========================================================================
@@ -410,12 +414,13 @@
 
 @utility checkout-field {
   width: 100%;
-  border-width: 2px;
+  border-width: var(--ap-input-border-width);
   border-style: solid;
   border-color: var(--input);
-  border-radius: calc(var(--radius-btn) * 0.85);
+  border-radius: var(--ap-input-radius);
   background-color: var(--background);
-  padding: calc(var(--_btn-unit) * 3) calc(var(--_btn-unit) * 4);
+  padding-block: var(--ap-input-ptb);
+  padding-inline: var(--ap-input-plr);
   color: var(--foreground);
   font-size: var(--text-sm);
   line-height: 1.5;

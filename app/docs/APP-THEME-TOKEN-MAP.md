@@ -19,10 +19,11 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | **Charts** | `--chart-1`, `--chart-2`, `--chart-3`, `--chart-4`, `--chart-5` | Data visualization series colors. |
 | **Sidebar** | `--sidebar`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border`, `--sidebar-ring` | Defined on `:root` (`lake-forest`) and intentionally preserved in `.dark`. |
 | **Font Inputs** | `--font-display`, `--font-sans`, `--font-serif`, `--font-mono`, `--font-blockquote`, `--font-emoji`, `--font-accent` | Mapped to `--ap-font-*` application roles in `theme-calculations.css`. |
-| **Typography Knobs** | `--heading-base-size`, `--body-base-size`, `--heading-ratio`, `--heading-zoom`, `--tracking-normal` | Controlled via `:root` / scoped container `data-*` attributes and user zoom preferences. |
+| **Typography Knobs** | `--heading-base-size`, `--body-base-size`, `--body-ratio`, `--heading-ratio`, `--heading-zoom`, `--tracking-normal` | Controlled via `:root` / scoped container `data-*` attributes and user zoom preferences (`--body-ratio` drives `--text-size-xxs..xl`). |
 | **Base Radius Scale** | `--radius`, `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-3xl`, `--radius-4xl` | Individually editable; defaults derive from `--radius` (`14px`) so paste-in shadcn themes work out of the box. |
 | **Surface Radius Multipliers** | `--ratio-card`, `--ratio-button`, `--ratio-input` | Optional multipliers (default `1`) applied in `theme-calculations.css` to derive `--ap-card-radius-*`, `--ap-button-radius-*`, and `--ap-input-radius`. |
-| **Spatial & Control Multipliers** | `--spacing`, `--control-scale`, `--button-step-ratio` | Base dimensional unit (`0.25rem`), global `btn-*`/`pill-*` scale multiplier (`1`), and button size step ratio (`1.125`). |
+| **Spatial, Density & Padding Multipliers** | `--spacing`, `--density`, `--control-scale`, `--button-step-ratio`, `--ratio-card-ptb`, `--ratio-card-plr`, `--ratio-button-ptb`, `--ratio-button-plr`, `--ratio-pill-ptb`, `--ratio-pill-plr`, `--ratio-input-ptb`, `--ratio-input-plr` | Base unit (`0.25rem`), master density (`1`), control scale (`1`), button step (`1.125`), and per-surface vertical (`ptb`) / horizontal (`plr`) padding multipliers. |
+| **Border Widths & Multipliers** | `--border-width`, `--ratio-card-border`, `--ratio-input-border`, `--ratio-button-border` | Base border width (`1px`) and per-surface border multipliers (`--ratio-button-border: 2` for `2px` controls). |
 | **Shadow Primary Knobs** | `--shadow-distance`, `--shadow-blur`, `--shadow-color`, `--shadow-opacity` | Two primary geometry knobs (`distance`, `blur`) plus color & opacity (`0.14` light / `0.30` dark) driving the full `--ap-shadow-*` elevation ladder. |
 
 ---
@@ -54,7 +55,8 @@ This document is the **single canonical dictionary** of CSS custom properties in
 ### Fluid UI Scale, Modular Headings & Role Styling
 | Token / Attribute | Mapping / Formula | Tailwind Utilities | Purpose |
 | :--- | :--- | :--- | :--- |
-| `--text-size-xxs` .. `--text-size-xl` | `clamp(...)` (`--text-size-base: var(--body-base-size)`) | `text-xxs` .. `text-xl` | Fluid UI text scale for controls and body copy. |
+| `--text-size-xxs` .. `--text-size-xl` | `clamp(..., var(--body-base-size) */ var(--body-ratio)^n, ...)` | `text-xxs` .. `text-xl` | Fluid UI text scale derived from `--body-base-size` and `--body-ratio`. |
+| `--ap-button-font-size-xs` .. `xl`, `--ap-pill-font-size-xs` .. `lg` | `calc(var(--text-size-*) * var(--control-scale))` | — | Derived button and pill font sizes consumed by `utilities.css`. |
 | `--ap-heading-font-size-xs` .. `xl` | `clamp(..., base * ratio^n * zoom, ...)` | `text-ap-h-xs` .. `text-ap-h-xl` | Responsive, zoom-aware modular heading steps. |
 | `--ap-body-font-size` | `var(--body-base-size)` | `text-ap-body` | Base editorial/body font size. |
 | `--ap-eyebrow-min-size` | `0.75rem` | — | Hard legibility floor for eyebrows (`max(min, headline / 2)`). |
@@ -97,25 +99,19 @@ This document is the **single canonical dictionary** of CSS custom properties in
   - Per-variant `:focus-visible` ring contract: `control-filled` → `*-800`, `control-outline` / `control-pill-outline` → `*-300`, `control-translucent` → `*-100`, `control-transparent` → `*-500/50%` (private `--_ctrl-*` vars never shadow global `--border` / `--muted`).
   - Legacy `focus-*` utilities (`--button-bg`, `--button-fg`, `--icon-bg`, `--icon-fg`, `--invert-bg`, `--invert-fg`) are flagged `TODO` pending usage audit.
 
-### Dimensions, Forms & Surfaces (`theme-calculations.css`)
-| Application Token | Mapping / Default | Purpose |
+### Padding (`card`, `button`, `pill`, `input` × `ptb` / `plr`), Borders & Layout (`theme-calculations.css`)
+| Application Token | Mapping / Formula | Purpose |
 | :--- | :--- | :--- |
-| `--ap-button-padding` | `calc(var(--spacing) * 4)` | Standard button horizontal padding scale. |
-| `--ap-button-icon-padding` | `calc(var(--spacing) * 2)` | Icon button padding. |
-| `--ap-button-border-width` | `1px` | Button border thickness. |
-| `--ap-control-height` | `calc(var(--spacing) * 10)` | Target height for inputs, selects, toggles, and aligned toolbars. |
-| `--ap-control-py` | `calc(var(--spacing) * 2)` | Vertical control padding. |
-| `--ap-input-padding` | `calc(var(--spacing) * 3)` | Input horizontal/content padding. |
-| `--ap-input-border-width` | `1px` | Input border thickness. |
-| `--ap-form-label-gap` | `calc(var(--spacing) * 2)` | Gap between field label and control. |
-| `--ap-form-row-gap` | `calc(var(--spacing) * 6)` | Vertical gap between form rows. |
-| `--ap-form-column-gap` | `calc(var(--spacing) * 6)` | Horizontal gap between form columns. |
-| `--ap-card-padding` | `calc(var(--spacing) * 9)` | Standard card padding. |
-| `--ap-card-padding-compact` | `calc(var(--spacing) * 3)` | Compact card padding. |
-| `--ap-card-border-width` | `1px` | Card border thickness. |
+| `--ap-card-ptb`, `--ap-card-plr` | `calc(var(--spacing) * var(--density) * 9 * var(--ratio-card-ptb/plr))` | Card top/bottom (`ptb`) and left/right (`plr`) padding (`--ap-card-padding` shorthand). |
+| `--ap-card-ptb-compact`, `--ap-card-plr-compact` | `calc(var(--spacing) * var(--density) * 3 * var(--ratio-card-ptb/plr))` | Compact card `ptb` / `plr` padding (`--ap-card-padding-compact` shorthand). |
+| `--ap-button-ptb-xs` .. `xl`, `--ap-button-plr-xs` .. `xl` | `calc(var(--_ctrl-unit) * step * var(--ratio-button-ptb/plr))` | Equalized button `ptb` / `plr` padding ladder consumed by `.btn` / `.btn-xs..xl` (`--ap-button-padding` shorthand, `--ap-button-icon-padding`). |
+| `--ap-pill-ptb-xs` .. `lg`, `--ap-pill-plr-xs` .. `lg` | `calc(var(--_ctrl-unit) * step * var(--ratio-pill-ptb/plr))` | Equalized pill `ptb` / `plr` padding ladder consumed by `.pill-xs..lg`. |
+| `--ap-input-ptb`, `--ap-input-plr` | `calc(var(--_space-unit) * 2/3 * var(--ratio-input-ptb/plr))` | Input `ptb` / `plr` padding (`--ap-input-padding` shorthand, `--ap-control-py`). |
+| `--ap-card-border-width`, `--ap-input-border-width`, `--ap-button-border-width`, `--ap-button-border-width-lg` | `calc(var(--border-width) * var(--ratio-*-border))` | Derived surface border widths (`utilities.css` `--border-btn` / `--border-btn-lg` consume `--ap-button-border-width*`). |
+| `--ap-control-height` | `calc(var(--spacing) * var(--density) * 10)` | Target height for inputs, selects, toggles, and aligned toolbars. |
+| `--ap-form-label-gap`, `--ap-form-row-gap`, `--ap-form-column-gap` | `calc(var(--spacing) * var(--density) * 2 / 6)` | Form spacing rhythm. |
 | `--ap-border` | `var(--border)` | Standard section and card border color. |
-| `--ap-section-gap` | `calc(var(--spacing) * 6)` | Standard spacing between section elements. |
-| `--ap-section-major-gap` | `calc(var(--spacing) * 18)` | Separation between major page sections. |
+| `--ap-section-gap`, `--ap-section-major-gap` | `calc(var(--spacing) * var(--density) * 6 / 18)` | Intra-section and major section spacing. |
 | `--ap-secondary-surface` | `var(--background)` | Secondary surface fill. |
 | `--ap-secondary-ink` | `var(--foreground)` | Foreground ink on secondary surfaces. |
 | `--ap-secondary-hover-strength` | `10%` | Secondary surface hover strength. |

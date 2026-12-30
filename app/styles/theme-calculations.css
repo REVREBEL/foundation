@@ -17,14 +17,29 @@
   --ap-font-emoji: var(--font-emoji);
   --ap-font-accent: var(--font-accent);
 
-  /* Fluid UI Text Scale */
-  --text-size-xxs: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
-  --text-size-xs: clamp(0.85rem, 0.82rem + 0.12vw, 0.95rem);
-  --text-size-sm: clamp(0.95rem, 0.92rem + 0.12vw, 1.05rem);
+  /* Fluid UI Text Scale (derived from --body-base-size & --body-ratio) */
+  --_b-ratio: var(--body-ratio, 1.1);
   --text-size-base: var(--body-base-size);
-  --text-size-md: clamp(1.15rem, 1.1rem + 0.12vw, 1.25rem);
-  --text-size-lg: clamp(1.25rem, 1.2rem + 0.12vw, 1.35rem);
-  --text-size-xl: clamp(1.45rem, 1.4rem + 0.12vw, 1.55rem);
+  --text-size-sm: clamp(0.85rem, calc(var(--body-base-size) / var(--_b-ratio)), 1.15rem);
+  --text-size-xs: clamp(0.75rem, calc(var(--body-base-size) / var(--_b-ratio) / var(--_b-ratio)), 1.05rem);
+  --text-size-xxs: clamp(0.6875rem, calc(var(--body-base-size) / var(--_b-ratio) / var(--_b-ratio) / var(--_b-ratio)), 0.95rem);
+  --text-size-md: clamp(1rem, calc(var(--body-base-size) * var(--_b-ratio)), 1.4rem);
+  --text-size-lg: clamp(1.1rem, calc(var(--body-base-size) * var(--_b-ratio) * var(--_b-ratio)), 1.6rem);
+  --text-size-xl: clamp(1.25rem, calc(var(--body-base-size) * var(--_b-ratio) * var(--_b-ratio) * var(--_b-ratio)), 1.85rem);
+
+  /* Derived Button & Pill Font Sizes (consume --text-size-* × --control-scale & --button-step-ratio) */
+  --_btn-step: var(--button-step-ratio, 1.125);
+  --ap-button-font-size: calc(var(--text-size-sm) * var(--control-scale, 1));
+  --ap-button-font-size-sm: calc(var(--ap-button-font-size) / var(--_btn-step));
+  --ap-button-font-size-xs: calc(var(--ap-button-font-size-sm) / var(--_btn-step));
+  --ap-button-font-size-md: calc(var(--ap-button-font-size) * var(--_btn-step));
+  --ap-button-font-size-lg: calc(var(--ap-button-font-size-md) * var(--_btn-step));
+  --ap-button-font-size-xl: calc(var(--ap-button-font-size-lg) * var(--_btn-step));
+
+  --ap-pill-font-size-xs: calc(var(--text-size-xxs) * var(--control-scale, 1));
+  --ap-pill-font-size-sm: calc(var(--text-size-xs) * var(--control-scale, 1));
+  --ap-pill-font-size: calc(var(--text-size-sm) * var(--control-scale, 1));
+  --ap-pill-font-size-lg: calc(var(--text-size-base) * var(--control-scale, 1));
 
   /* Modular Heading Scale + User Zoom */
   --_h-base-raw: calc(var(--heading-base-size) * var(--heading-zoom));
@@ -127,25 +142,64 @@
   --ap-button-disabled: var(--muted);
   --ap-button-disabled-foreground: var(--muted-foreground);
 
-  /* Buttons, Controls, Cards & Layout Dimensions */
-  --ap-button-padding: calc(var(--spacing) * 4);
-  --ap-button-icon-padding: calc(var(--spacing) * 2);
-  --ap-button-border-width: 1px;
+  /* Derived Spacing & Padding Units (consume --spacing × --density × --control-scale) */
+  --_space-unit: calc(var(--spacing) * var(--density, 1));
+  --_ctrl-unit: calc(var(--_space-unit) * var(--control-scale, 1));
 
-  --ap-control-height: calc(var(--spacing) * 10);
-  --ap-control-py: calc(var(--spacing) * 2);
-  --ap-input-padding: calc(var(--spacing) * 3);
-  --ap-input-border-width: 1px;
-  --ap-form-label-gap: calc(var(--spacing) * 2);
-  --ap-form-row-gap: calc(var(--spacing) * 6);
-  --ap-form-column-gap: calc(var(--spacing) * 6);
+  /* Card Padding (ptb = top/bottom, plr = left/right) */
+  --ap-card-ptb: calc(var(--_space-unit) * 9 * var(--ratio-card-ptb, 1));
+  --ap-card-plr: calc(var(--_space-unit) * 9 * var(--ratio-card-plr, 1));
+  --ap-card-ptb-compact: calc(var(--_space-unit) * 3 * var(--ratio-card-ptb, 1));
+  --ap-card-plr-compact: calc(var(--_space-unit) * 3 * var(--ratio-card-plr, 1));
+  --ap-card-padding: var(--ap-card-ptb) var(--ap-card-plr);
+  --ap-card-padding-compact: var(--ap-card-ptb-compact) var(--ap-card-plr-compact);
 
-  --ap-card-padding: calc(var(--spacing) * 9);
-  --ap-card-padding-compact: calc(var(--spacing) * 3);
-  --ap-card-border-width: 1px;
+  /* Button Padding (ptb = top/bottom, plr = left/right across xs..xl) */
+  --ap-button-ptb-xs: calc(var(--_ctrl-unit) * 2.25 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-xs: calc(var(--_ctrl-unit) * 3.0 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-sm: calc(var(--_ctrl-unit) * 2.5 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-sm: calc(var(--_ctrl-unit) * 3.4 * var(--ratio-button-plr, 1));
+  --ap-button-ptb: calc(var(--_ctrl-unit) * 2.75 * var(--ratio-button-ptb, 1));
+  --ap-button-plr: calc(var(--_ctrl-unit) * 3.6 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-md: calc(var(--_ctrl-unit) * 3.0 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-md: calc(var(--_ctrl-unit) * 3.8 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-lg: calc(var(--_ctrl-unit) * 3.25 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-lg: calc(var(--_ctrl-unit) * 4.0 * var(--ratio-button-plr, 1));
+  --ap-button-ptb-xl: calc(var(--_ctrl-unit) * 3.5 * var(--ratio-button-ptb, 1));
+  --ap-button-plr-xl: calc(var(--_ctrl-unit) * 4.2 * var(--ratio-button-plr, 1));
+  --ap-button-padding: var(--ap-button-ptb) var(--ap-button-plr);
+  --ap-button-icon-padding: calc(var(--_ctrl-unit) * 2);
+
+  /* Pill Padding (ptb = top/bottom, plr = left/right across xs..lg) */
+  --ap-pill-ptb-xs: calc(var(--_ctrl-unit) * 0.75 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr-xs: calc(var(--_ctrl-unit) * 2.0 * var(--ratio-pill-plr, 1));
+  --ap-pill-ptb-sm: calc(var(--_ctrl-unit) * 1.25 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr-sm: calc(var(--_ctrl-unit) * 2.5 * var(--ratio-pill-plr, 1));
+  --ap-pill-ptb: calc(var(--_ctrl-unit) * 2.0 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr: calc(var(--_ctrl-unit) * 3.5 * var(--ratio-pill-plr, 1));
+  --ap-pill-ptb-lg: calc(var(--_ctrl-unit) * 2.375 * var(--ratio-pill-ptb, 1));
+  --ap-pill-plr-lg: calc(var(--_ctrl-unit) * 4.0 * var(--ratio-pill-plr, 1));
+
+  /* Input Padding (ptb = top/bottom, plr = left/right) */
+  --ap-input-ptb: calc(var(--_space-unit) * 2 * var(--ratio-input-ptb, 1));
+  --ap-input-plr: calc(var(--_space-unit) * 3 * var(--ratio-input-plr, 1));
+  --ap-input-padding: var(--ap-input-ptb) var(--ap-input-plr);
+  --ap-control-py: var(--ap-input-ptb);
+  --ap-control-height: calc(var(--_space-unit) * 10);
+
+  /* Derived Border Widths (consume --border-width × optional --ratio-*-border) */
+  --ap-card-border-width: calc(var(--border-width, 1px) * var(--ratio-card-border, 1));
+  --ap-input-border-width: calc(var(--border-width, 1px) * var(--ratio-input-border, 1));
+  --ap-button-border-width: calc(var(--border-width, 1px) * var(--ratio-button-border, 2));
+  --ap-button-border-width-lg: calc(var(--ap-button-border-width) * 1.125);
+
+  /* Form & Section Rhythm */
+  --ap-form-label-gap: calc(var(--_space-unit) * 2);
+  --ap-form-row-gap: calc(var(--_space-unit) * 6);
+  --ap-form-column-gap: calc(var(--_space-unit) * 6);
   --ap-border: var(--border);
-  --ap-section-gap: calc(var(--spacing) * 6);
-  --ap-section-major-gap: calc(var(--spacing) * 18);
+  --ap-section-gap: calc(var(--_space-unit) * 6);
+  --ap-section-major-gap: calc(var(--_space-unit) * 18);
   --ap-secondary-surface: var(--background);
   --ap-secondary-ink: var(--foreground);
   --ap-secondary-hover-strength: 10%;
