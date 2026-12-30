@@ -9,13 +9,13 @@ export type LinkSize = "inherit" | "xs" | "sm" | "default" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<LinkVariant, string> = {
   inline:
-    "text-[var(--primary)] underline decoration-[color-mix(in_oklch,var(--primary)_45%,transparent)] underline-offset-4 hover:decoration-current",
+    "text-primary underline decoration-primary/45 underline-offset-4 hover:decoration-current",
   standalone:
-    "text-[var(--foreground)] no-underline underline-offset-4 hover:underline",
+    "text-foreground no-underline underline-offset-4 hover:underline",
   muted:
-    "text-[var(--ap-muted-foreground)] no-underline underline-offset-4 hover:text-[var(--foreground)] hover:underline",
+    "text-(--ap-muted-foreground) no-underline underline-offset-4 hover:text-foreground hover:underline",
   nav:
-    "font-[var(--ap-font-label)] text-[var(--foreground)] no-underline hover:text-[var(--primary)]",
+    "font-label text-foreground no-underline hover:text-primary",
 };
 
 const SIZE_CLASSES: Record<LinkSize, string> = {
@@ -28,7 +28,7 @@ const SIZE_CLASSES: Record<LinkSize, string> = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center gap-1.5 font-[var(--ap-font-body)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--ring)] focus-visible:outline-offset-2 rounded-[var(--radius-hairline)] [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  "inline-flex items-center gap-1.5 font-body transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 rounded-hairline [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 function joinClasses(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
