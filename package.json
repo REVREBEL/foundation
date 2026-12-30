@@ -87,7 +87,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.0.0",
     "camelcase": "10.0.1",
     "concurrently": "^10.1.0",
     "detect-port": "^2.1.0",
