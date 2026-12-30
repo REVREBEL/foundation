@@ -40,12 +40,12 @@ const STYLE_CLASSES: Record<IconButtonStyle, string> = {
 };
 
 const SIZE_CLASSES: Record<IconButtonSize, string> = {
-  xs: "btn-xs !p-[calc(var(--_ctrl-unit)*1.5)] aspect-square",
-  sm: "btn-sm !p-[var(--ap-button-icon-padding)] aspect-square",
-  default: "btn !p-[var(--ap-button-icon-padding)] aspect-square",
-  md: "btn-md !p-[calc(var(--_ctrl-unit)*2.5)] aspect-square",
-  lg: "btn-lg !p-[calc(var(--_ctrl-unit)*3)] aspect-square",
-  xl: "btn-xl !p-[calc(var(--_ctrl-unit)*3.5)] aspect-square",
+  xs: "btn-xs p-[calc(var(--_ctrl-unit)*1.5)]! aspect-square",
+  sm: "btn-sm p-(--ap-button-icon-padding)! aspect-square",
+  default: "btn p-(--ap-button-icon-padding)! aspect-square",
+  md: "btn-md p-[calc(var(--_ctrl-unit)*2.5)]! aspect-square",
+  lg: "btn-lg p-[calc(var(--_ctrl-unit)*3)]! aspect-square",
+  xl: "btn-xl p-[calc(var(--_ctrl-unit)*3.5)]! aspect-square",
 };
 
 const COLOR_CLASSES: Record<IconButtonColor, string> = {

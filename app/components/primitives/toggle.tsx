@@ -11,15 +11,15 @@ export type ToggleBorderIntent = "background" | "foreground" | "faded";
 
 const STYLE_CLASSES: Record<ToggleStyle, string> = {
   outline:
-    "control-outline data-[pressed]:bg-[var(--_ctrl-bg)] data-[pressed]:text-[var(--_ctrl-fg)] data-[pressed]:border-[var(--_ctrl-bg)] data-[pressed]:hover:bg-[color-mix(in_oklch,var(--_ctrl-bg)_85%,var(--_ctrl-border))]",
+    "control-outline data-[pressed]:bg-(--_ctrl-bg) data-[pressed]:text-(--_ctrl-fg) data-[pressed]:border-(--_ctrl-bg) data-[pressed]:hover:bg-[color-mix(in_oklch,var(--_ctrl-bg)_85%,var(--_ctrl-border))]",
   "pill-outline":
-    "control-pill-outline data-[pressed]:bg-[var(--_ctrl-bg)] data-[pressed]:text-[var(--_ctrl-fg)] data-[pressed]:border-[var(--_ctrl-bg)] data-[pressed]:hover:bg-[color-mix(in_oklch,var(--_ctrl-bg)_85%,var(--_ctrl-border))]",
+    "control-pill-outline data-[pressed]:bg-(--_ctrl-bg) data-[pressed]:text-(--_ctrl-fg) data-[pressed]:border-(--_ctrl-bg) data-[pressed]:hover:bg-[color-mix(in_oklch,var(--_ctrl-bg)_85%,var(--_ctrl-border))]",
   translucent:
-    "control-translucent data-[pressed]:bg-[var(--_ctrl-bg)] data-[pressed]:text-[var(--_ctrl-fg)] data-[pressed]:border-[var(--_ctrl-bg)] data-[pressed]:hover:bg-[color-mix(in_oklch,var(--_ctrl-bg)_85%,var(--_ctrl-border))]",
+    "control-translucent data-[pressed]:bg-(--_ctrl-bg) data-[pressed]:text-(--_ctrl-fg) data-[pressed]:border-(--_ctrl-bg) data-[pressed]:hover:bg-[color-mix(in_oklch,var(--_ctrl-bg)_85%,var(--_ctrl-border))]",
   transparent:
-    "control-transparent data-[pressed]:bg-[var(--_ctrl-muted)] data-[pressed]:text-[var(--_ctrl-bg)]",
+    "control-transparent data-[pressed]:bg-(--_ctrl-muted) data-[pressed]:text-(--_ctrl-bg)",
   filled:
-    "control-filled data-[pressed]:ring-2 data-[pressed]:ring-[var(--_ctrl-ring-filled,var(--ring))] data-[pressed]:ring-offset-2",
+    "control-filled data-[pressed]:ring-2 data-[pressed]:ring-(--_ctrl-ring-filled,var(--ring)) data-[pressed]:ring-offset-2",
 };
 
 const SIZE_CLASSES: Record<ToggleSize, string> = {
@@ -87,7 +87,7 @@ export function Toggle({
     COLOR_CLASSES[color],
     borderIntent && BORDER_INTENT_CLASSES[borderIntent],
     rounded && "btn-rounded",
-    iconOnly && "!p-[var(--ap-button-icon-padding)] aspect-square",
+    iconOnly && "p-(--ap-button-icon-padding)! aspect-square",
   );
 
   const resolvedClassName: BaseToggle.Props["className"] =
