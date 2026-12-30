@@ -1,227 +1,517 @@
 # Application Theme Token Map
 
+## Contents
+
+- [01. Architecture](#01-architecture)
+- [02. Colors](#02-colors)
+- [03. Typography](#03-typography)
+- [04. Radii](#04-radii)
+- [05. Spacing and layout](#05-spacing-and-layout)
+- [06. Borders](#06-borders)
+- [07. Elevation](#07-elevation)
+- [08. Controls](#08-controls)
+- [09. Motion](#09-motion)
+- [10. Migration reference](#10-migration-reference)
+
+## 01. Architecture
+
 This document is the **single canonical dictionary** of CSS custom properties in the system. No other Markdown document should duplicate full token tables.
 
-## Layer Separation
+### Token pipeline
+
+| Stage | Responsibility | Source |
+| --- | --- | --- |
+| 1 | Palette ramps and approved Tailwind colors | `app/styles/colors.css` |
+| 2 | Editable tenant inputs (`:root`, `.dark`) | `app/styles/theme-base.css`, `serializeSysThemeCss` |
+| 3 | Immutable application calculations and `@theme inline` scales | `app/styles/theme-calculations.css` |
+| 4 | Composable control utilities and motion | `app/styles/utilities.css`, `app/styles/keyframes.css` |
+
+Components consume Layer 4 utilities or Layer 3 `--ap-*` tokens. Never redefine Layer 3 calculations.
+
 1. **Palette & Tailwind Color Guardrail (`app/styles/colors.css`):** Derives 50–950 OKLCH ramps (`*-muted = *-50`, `*-fade = *-200`) from base seeds and locks Tailwind to approved tokens (`--color-*: initial;`).
-2. **Editable Base Inputs (`app/styles/theme-base.css` & `serializeSysThemeCss`):** Raw `:root` and `.dark` shadcn-compatible inputs ONLY (palette seeds, semantic colors, charts, sidebar, font slots, typography knobs, base `--radius-*` scale, optional `--ratio-*` surface multipliers, `--spacing`, control scale, and shadow primary knobs).
-3. **Derived Application Tokens (`app/styles/theme-calculations.css`):** Immutable `--ap-*` tokens that always consume base inputs via `calc()`, `clamp()`, `max()`, `color-mix(in oklch, ...)`, and `oklch(from ...)`, plus `@layer components` guardrails (`.type-lockup`, toolbars) and consolidated `@theme inline` scales.
-4. **Control & Utility Engine (`app/styles/utilities.css` & `app/styles/keyframes.css`):** Composable button/pill size utilities (`btn-*`, `pill-*`), variant/state layer (`control-filled`/`outline`/`translucent`/`transparent`), switchable color schemes (`control-color-*`), and `@theme` keyframe animations with `prefers-reduced-motion` guardrails.
+2. **Editable Base Inputs (`app/styles/theme-base.css` & `serializeSysThemeCss`):** Raw `:root` and `.dark` shadcn-compatible inputs ONLY (palette seeds, semantic colors, charts, sidebar, font slots, typography knobs, base `--radius-*` scale, optional `--ratio-*` surface multipliers, `--spacing`, control scale, border widths, and shadow primary knobs).
+3. **Derived Application Tokens (`app/styles/theme-calculations.css`):** Immutable `--ap-*` tokens that consume base inputs via `calc()`, `clamp()`, `max()`, `color-mix(in oklch, ...)`, and `oklch(from ...)`, plus `@layer components` guardrails (`.type-lockup`, toolbars) and consolidated `@theme inline` scales.
+4. **Control & Utility Engine (`app/styles/utilities.css` & `app/styles/keyframes.css`):** Composable button/pill/input utilities (`btn-*`, `pill-*`, `*-rounded`, `checkout-field`), variant/state layer (`control-filled` / `outline` / `pill-outline` / `translucent` / `transparent`), switchable color schemes (`control-color-*`), and `@theme` keyframe animations with `prefers-reduced-motion` guardrails.
 
 ---
 
-## 1. Base Theme Inputs (`theme-base.css`, Serialized Per Tenant)
+## 02. Colors
 
-| Category | Tokens | Notes |
-| :--- | :--- | :--- |
-| **Palette Seeds** *(placeholder)* | `--mist-base`, `--ash-base`, `--paper-base`, `--alpine-linen-base`, `--nude-ember-base`, `--bandana-red-base`, `--oxblood-base`, `--oxidized-teal-base`, `--lake-forest-base`, `--lodge-yellow-base`, `--whiskey-sour-base`, `--copper-base`, `--cowboy-umber-base`, `--smoke-base` | Each feeds `--<name>-500` in `colors.css` to derive its full 50–950 OKLCH ramp. |
+Source: `theme-base.css`, `colors.css`
 
+### Palette Seeds *(placeholder brand names)*
 
+| Seed Token | Default OKLCH Value (`:root`) | Base Stop | Derived Stops | Tailwind Prefix |
+| :--- | :--- | :--- | :--- | :--- |
+| `--mist-base` | `oklch(96.115% 0.00011 271.152)` | `--mist` | Single-stop neutral | `--color-mist` |
+| `--ash-base` | `oklch(83.035% 0.01728 88.003)` | `--ash` | Single-stop neutral | `--color-ash` |
+| `--paper-base` | `oklch(98.2% 0 11.251)` | `--paper-500` (`--paper`) | `50..950`, `--paper-muted`, `--paper-fade` | `--color-paper*` |
+| `--alpine-linen-base` | `oklch(93.112% 0.01107 89.719)` | `--alpine-linen-500` | `50..950`, `*-muted`, `*-fade` | `--color-alpine-linen*` |
+| `--nude-ember-base` | `oklch(80.63% 0.0853 20)` | `--nude-ember-500` | `50..950`, `*-muted`, `*-fade` | `--color-nude-ember*` |
+| `--bandana-red-base` | `oklch(61.112% 0.16959 30.026)` | `--bandana-red-500` | `50..950`, `*-muted`, `*-fade` | `--color-bandana-red*` |
+| `--oxblood-base` | `oklch(37.2% 0.0993 4.1)` | `--oxblood-500` | `50..950`, `*-muted`, `*-fade` | `--color-oxblood*` |
+| `--oxidized-teal-base` | `oklch(49.17% 0.0748 217.82)` | `--oxidized-teal-500` | `50..950`, `*-muted`, `*-fade` | `--color-oxidized-teal*` |
+| `--lake-forest-base` | `oklch(27.726% 0.05667 152.427)` | `--lake-forest-500` | `50..950`, `*-muted`, `*-fade` | `--color-lake-forest*` |
+| `--lodge-yellow-base` | `oklch(89.78% 0.1586 95.79)` | `--lodge-yellow-500` | `50..950`, `*-muted`, `*-fade` | `--color-lodge-yellow*` |
+| `--whiskey-sour-base` | `oklch(83.522% 0.0518 75.687)` | `--whiskey-sour-500` | `50..950`, `*-muted`, `*-fade` | `--color-whiskey-sour*` |
+| `--copper-base` | `oklch(52.61% 0.1011 45.09)` | `--copper-500` | `50..950`, `*-muted`, `*-fade` | `--color-copper*` |
+| `--cowboy-umber-base` | `oklch(35.13% 0.0409 33.02)` | `--cowboy-umber-500` | `50..950`, `*-muted`, `*-fade` | `--color-cowboy-umber*` |
+| `--smoke-base` | `oklch(33.51% 0.0102 139.44)` | `--smoke-500` | `50..950`, `*-muted`, `*-fade` | `--color-smoke*` |
 
+### Semantic Colors (`:root` Light & `.dark`)
 
-| **Semantic Colors** ||
-| :--- 	  | :--- 			| :--- 				| 
-| `--background`  |  `--foreground` 			|  
-| `--card`		  |  `--card-foreground` 		|  
-| `--popover` 	  |  `--popover-foreground`		|   
-| `--primary` 	  |  `--primary-foreground`  	|  
-| `--secondary`   |  `--secondary-foreground`   |  
-| `--accent` 	  |  `--accent-foreground` 		|  
-| `--destructive` |  `--destructive-foreground` |  
-| `--muted` 	  |  `--muted-foreground` 		|
+| Semantic Token | Light Default (`:root`) | Dark Default (`.dark`) | Tailwind | Primary App / Utility Target |
+| :--- | :--- | :--- | :--- | :--- |
+| `--background` | `--paper` | `--smoke-950` | `--color-background` | `--ap-secondary-surface`, `--ap-button-outline` |
+| `--foreground` | `--smoke` | `--paper` | `--color-foreground` | `--ap-secondary-ink`, `--ap-button-outline-foreground` |
+| `--card` | `--paper` | `--smoke-900` | `--color-card` | Card surface fill (`bg-card`) |
+| `--card-foreground` | `--smoke` | `--paper` | `--color-card-foreground` | Card text color (`text-card-foreground`) |
+| `--popover` | `--paper` | `--smoke-900` | `--color-popover` | Popover surface fill (`bg-popover`) |
+| `--popover-foreground` | `--smoke` | `--paper` | `--color-popover-foreground` | Popover text color (`text-popover-foreground`) |
+| `--primary` | `--lake-forest` | `--alpine-linen` | `--color-primary` | `--ap-button-primary`, `--ap-button-primary-hover` |
+| `--primary-foreground` | `--paper` | `--lake-forest-950` | `--color-primary-foreground` | `--ap-button-primary-foreground` |
+| `--secondary` | `--alpine-linen` | `--smoke-700` | `--color-secondary` | `--ap-button-secondary`, `--ap-button-secondary-hover` |
+| `--secondary-foreground` | `--lake-forest` | `--alpine-linen` | `--color-secondary-foreground` | `--ap-button-secondary-foreground` |
+| `--accent` | `--copper` | `--copper-300` | `--color-accent` | `--ap-button-accent`, `--ap-button-accent-hover` |
+| `--accent-foreground` | `--paper` | `--smoke-950` | `--color-accent-foreground` | `--ap-button-accent-foreground` |
+| `--destructive` | `--bandana-red` | `--bandana-red-400` | `--color-destructive` | `--ap-button-destructive`, `--ap-button-destructive-hover` |
+| `--destructive-foreground` | `--paper` | `--paper` | `--color-destructive-foreground` | `--ap-button-destructive-foreground` |
+| `--muted` | `--alpine-linen-muted` | `--smoke-800` | `--color-muted` | `--ap-button-disabled` |
+| `--muted-foreground` | `--smoke-300` | `--alpine-linen-600` | `--color-muted-foreground` | `--ap-muted`, `--ap-muted-foreground`, `--ap-button-disabled-foreground` |
+| `--border` | `--alpine-linen-600` | `--smoke-700` | `--color-border` | `--ap-border` (default divider & card border color) |
+| `--input` | `--alpine-linen-700` | `--smoke-600` | `--color-input` | `--ap-button-outline-border`, `.checkout-field` |
+| `--ring` | `--copper` | `--copper-300` | `--color-ring` | Default keyboard `:focus-visible` ring color |
 
+### Charts & Sidebar
 
-| **Semantic Colors** |||
-| :--- 	  		  | :--- 			| :--- 				|   
-| `--border` 	  |  `--input` 		| 	`--ring` 		| 
+**Charts** *(data visualization series colors)*:
+| Base token | Default (`:root`) | Tailwind | Utility prefix |
+| :--- | :--- | :--- | :--- |
+| `--chart-1` | `--lodge-yellow` | `--color-chart-1` | `*-chart-1` |
+| `--chart-2` | `--nude-ember` | `--color-chart-2` | `*-chart-2` |
+| `--chart-3` | `--bandana-red` | `--color-chart-3` | `*-chart-3` |
+| `--chart-4` | `--oxidized-teal` | `--color-chart-4` | `*-chart-4` |
+| `--chart-5` | `--copper` | `--color-chart-5` | `*-chart-5` |
 
-Emitted for both `:root` (`color-scheme: light`) and `.dark` (`color-scheme: dark`). |
+**Sidebar** *(defined on `:root` and intentionally preserved in `.dark`)*:
+| Base token | Default (`:root`) | Tailwind | Utility prefix |
+| :--- | :--- | :--- | :--- |
+| `--sidebar` | `--lake-forest` | `--color-sidebar` | `*-sidebar` |
+| `--sidebar-foreground` | `--alpine-linen` | `--color-sidebar-foreground` | `*-sidebar-foreground` |
+| `--sidebar-primary` | `--lake-forest-muted` | `--color-sidebar-primary` | `*-sidebar-primary` |
+| `--sidebar-primary-foreground` | `--lake-forest-800` | `--color-sidebar-primary-foreground` | `*-sidebar-primary-foreground` |
+| `--sidebar-accent` | `--lake-forest-800` | `--color-sidebar-accent` | `*-sidebar-accent` |
+| `--sidebar-accent-foreground` | `--alpine-linen-800` | `--color-sidebar-accent-foreground` | `*-sidebar-accent-foreground` |
+| `--sidebar-border` | `--lake-forest` | `--color-sidebar-border` | `*-sidebar-border` |
+| `--sidebar-ring` | `--lake-forest-muted` | `--color-sidebar-ring` | `*-sidebar-ring` |
 
+### Palette derivation
 
+- **Guardrail:** `@theme inline` declares `--color-*: initial;` to disable default Tailwind palettes so only approved brand and semantic tokens compile.
+- **Mapping Transition:**
+  ```text
+  --<name>-base (theme-base.css)
+    → --<name>-500 / --<name> + --<name>-50..950 + --<name>-muted (50) + --<name>-fade (200) (colors.css)
+      → @theme inline --color-<name>* (colors.css)
+        → bg-<name>-*, text-<name>-*, border-<name>-* (Tailwind)
+  ```
 
-
-
-| **Charts** |||
-| :--- 	  | :--- 			| :--- 								| 
-| Color 1 | `--chart-1`		| Data visualization series colors. |
-| Color 2 | `--chart-2` 	| Data visualization series colors. |
-| Color 3 | `--chart-3` 	| Data visualization series colors. |
-| Color 4 | `--chart-4` 	| Data visualization series colors. |
-| Color 5 | `--chart-5` 	| Data visualization series colors. |
-
-
-| **Sidebar** | `--sidebar`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border`, `--sidebar-ring` | Defined on `:root` (`lake-forest`) and intentionally preserved in `.dark`. |
-| **Font Inputs** | `--font-display`, `--font-sans`, `--font-serif`, `--font-mono`, `--font-blockquote`, `--font-emoji`, `--font-accent` | Mapped to `--ap-font-*` application roles in `theme-calculations.css`. |
-| **Typography Knobs** | `--heading-base-size`, `--body-base-size`, `--body-ratio`, `--heading-ratio`, `--heading-zoom`, `--tracking-normal` | Controlled via `:root` / scoped container `data-*` attributes and user zoom preferences (`--body-ratio` drives `--text-size-xxs..xl`). |
-| **Base Radius Scale** | `--radius`, `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-3xl`, `--radius-4xl` | Individually editable; defaults derive from `--radius` (`14px`) so paste-in shadcn themes work out of the box. |
-| **Surface Radius Multipliers** | `--ratio-card`, `--ratio-button`, `--ratio-pill`, `--ratio-input` | Optional multipliers (`1` default, `--ratio-pill: 999` for full pills) applied in `theme-calculations.css` to derive `--ap-{card,button,pill,input}-radius-xs..xl`. |
-| **Spatial, Density & Padding Multipliers** | `--spacing`, `--density`, `--control-scale`, `--button-step-ratio`, `--ratio-card-ptb`, `--ratio-card-plr`, `--ratio-button-ptb`, `--ratio-button-plr`, `--ratio-pill-ptb`, `--ratio-pill-plr`, `--ratio-input-ptb`, `--ratio-input-plr` | Base unit (`0.25rem`), master density (`1`), control scale (`1`), button step (`1.125`), and per-surface vertical (`ptb`) / horizontal (`plr`) padding multipliers. |
-| **Border Widths & Multipliers** | `--border-width`, `--ratio-card-border`, `--ratio-input-border`, `--ratio-button-border` | Base border width (`1px`) and per-surface border multipliers (`--ratio-button-border: 2` for `2px` controls). |
-| **Shadow Primary Knobs** | `--shadow-distance`, `--shadow-blur`, `--shadow-color`, `--shadow-opacity` | Two primary geometry knobs (`distance`, `blur`) plus color & opacity (`0.14` light / `0.30` dark) driving the full `--ap-shadow-*` elevation ladder. |
+### Brand Ramp Stop Progression (`<name>` listed under Palette Seeds)
+| Step / Alias | Derivation | `@theme inline` Token | Utility example |
+| :--- | :--- | :--- | :--- |
+| **`50`** | `oklch` tint from `--<name>-base` | `--color-<name>-50` | `bg-<name>-50`, `text-<name>-50` |
+| **`100`** | `oklch` tint from `--<name>-base` | `--color-<name>-100` | `bg-<name>-100`, `text-<name>-100` |
+| **`200`** | `oklch` tint from `--<name>-base` | `--color-<name>-200` | `bg-<name>-200`, `text-<name>-200` |
+| **`300`** | `oklch` tint from `--<name>-base` | `--color-<name>-300` | `bg-<name>-300`, `text-<name>-300` |
+| **`400`** | `oklch` tint from `--<name>-base` | `--color-<name>-400` | `bg-<name>-400`, `text-<name>-400` |
+| **`500`** | `var(--<name>-base)` (alias `--<name>`) | `--color-<name>-500`, `--color-<name>` | `bg-<name>-500`, `bg-<name>` |
+| **`600`** | `oklch` shade from `--<name>-base` | `--color-<name>-600` | `bg-<name>-600`, `text-<name>-600` |
+| **`700`** | `oklch` shade from `--<name>-base` | `--color-<name>-700` | `bg-<name>-700`, `text-<name>-700` |
+| **`800`** | `oklch` shade from `--<name>-base` | `--color-<name>-800` | `bg-<name>-800`, `text-<name>-800` |
+| **`900`** | `oklch` shade from `--<name>-base` | `--color-<name>-900` | `bg-<name>-900`, `text-<name>-900` |
+| **`950`** | `oklch` shade from `--<name>-base` | `--color-<name>-950` | `bg-<name>-950`, `text-<name>-950` |
+| **`muted`** | `var(--<name>-50)` | `--color-<name>-muted` | `bg-<name>-muted` (`--_ctrl-muted`) |
+| **`fade`** | `var(--<name>-200)` | `--color-<name>-fade` | `border-<name>-fade` (`--_ctrl-border`) |
 
 ---
 
-## 2. Color Palette & Tailwind Mapping (`colors.css`)
+## 03. Typography
 
-- **Guardrail:** `@theme inline` declares `--color-*: initial;` to disable default Tailwind palettes.
-- **Ramp Contract:** Every multi-stop palette exposes `--<name>` (`500`), `--<name>-50` through `--<name>-950`, `--<name>-muted` (`*-50`), and `--<name>-fade` (`*-200`), mapped into Tailwind as `--color-<name>*`. Single-stop neutrals (`--mist`, `--ash`) expose `--color-mist` and `--color-ash`.
-- **Semantic Tailwind Mappings:** `--color-background`, `--color-foreground`, `--color-card`, `--color-card-foreground`, `--color-popover`, `--color-popover-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-secondary-foreground`, `--color-accent`, `--color-accent-foreground`, `--color-destructive`, `--color-destructive-foreground`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-chart-1`..`5`, and `--color-sidebar*`.
+Source: `theme-base.css`, `theme-calculations.css`
 
----
+### Editable inputs
 
-## 3. Typography Role, Scale & Tracking Tokens (`theme-calculations.css`)
+| Category | Token | Default | Derived mapping |
+| --- | --- | --- | --- |
+| **Font Slot** | `--font-display` | `"DesertRain", Georgia, serif` | `--ap-font-headline` |
+| **Font Slot** | `--font-sans` | `"Uchen", Georgia, serif` | `--ap-font-body` |
+| **Font Slot** | `--font-serif` | `"Brothers", "Rockwell", "Clarendon", Georgia, serif` | `--ap-font-subheading`, `--ap-font-button`, `--ap-font-label` |
+| **Font Slot** | `--font-mono` | `"Bianco Sans", "League Spartan", sans-serif` | `--ap-font-eyebrow`, `--ap-font-number` |
+| **Font Slot** | `--font-blockquote` | `"Cedarville", cursive` | `--ap-font-blockquote` |
+| **Font Slot** | `--font-emoji` | `"Noto Emoji", sans-serif` | `--ap-font-emoji` |
+| **Font Slot** | `--font-accent` | `"Tequila Blanco Squat", sans-serif` | `--ap-font-accent` |
+| **Typography** | `--body-base-size` | `1.05rem` | `--text-size-base`, `--ap-body-font-size` |
+| **Typography** | `--body-ratio` | `1.1` | `--_b-ratio` `--text-size-xxs`..`xl` |
+| **Typography** | `--heading-base-size` | `1.25rem` (`md`) | `--_h-base-raw` `--ap-heading-font-size-base` |
+| **Typography** | `--heading-ratio` | `1.25` (`x2`) | `--ap-heading-font-size-xs`..`xl`, `.type-lockup` |
+| **Typography** | `--heading-zoom` | `1` | `--_h-base-raw` `--ap-heading-font-size-xs`..`xl` |
+| **Typography** | `--tracking-normal` | `0.02em` | `--ap-tracking-tighter`..`widest` |
 
 ### Font Family Roles
-| Application Token | Source Mapping | Tailwind Utilities (`@theme inline`) | Purpose |
-| :--- | :--- | :--- | :--- |
-| `--ap-font-body` | `var(--font-sans)` | `font-sans`, `font-body`, `font-ap-body` | Body copy font. |
-| `--ap-font-headline` | `var(--font-display)` | `font-display`, `font-headline`, `font-heading`, `font-ap-headline` | Headline / display font. |
-| `--ap-font-subheading` | `var(--font-serif)` | `font-serif`, `font-subheading`, `font-ap-subheading` | Subheading font. |
-| `--ap-font-button` | `var(--font-serif)` | `font-button`, `font-ap-button` | Button label font. |
-| `--ap-font-label` | `var(--font-serif)` | `font-label`, `font-ap-label` | Form and interface label font. |
-| `--ap-font-eyebrow` | `var(--font-mono)` | `font-mono`, `font-eyebrow`, `font-ap-eyebrow` | Eyebrow / kicker font. |
-| `--ap-font-number` | `var(--font-mono)` | `font-number`, `font-ap-number` | Numeric / tabular data font. |
-| `--ap-font-blockquote` | `var(--font-blockquote)` | `font-blockquote` | Editorial pull-quote / script face. |
-| `--ap-font-emoji` | `var(--font-emoji)` | `font-emoji` | Emoji font stack. |
-| `--ap-font-accent` | `var(--font-accent)` | `font-accent` | Specialty brand accent face. |
+| Base Input | Derived Role | `@theme inline` Token | Tailwind Utilities | Purpose |
+| :--- | :--- | :--- | :--- | :--- |
+| `--font-sans` | `--ap-font-body` | `--font-sans`, `--font-body`, `--font-ap-body` | `font-sans`, `font-body`, `font-ap-body` | Body copy font. |
+| `--font-display` | `--ap-font-headline` | `--font-display`, `--font-headline`, `--font-heading`, `--font-ap-headline` | `font-display`, `font-headline`, `font-heading`, `font-ap-headline` | Headline / display font. |
+| `--font-serif` | `--ap-font-subheading` | `--font-serif`, `--font-subheading`, `--font-ap-subheading` | `font-serif`, `font-subheading`, `font-ap-subheading` | Subheading font. |
+| `--font-serif` | `--ap-font-button` | `--font-button`, `--font-ap-button` | `font-button`, `font-ap-button` | Button label font. |
+| `--font-serif` | `--ap-font-label` | `--font-label`, `--font-ap-label` | `font-label`, `font-ap-label` | Form and interface label font. |
+| `--font-mono` | `--ap-font-eyebrow` | `--font-mono`, `--font-eyebrow`, `--font-ap-eyebrow` | `font-mono`, `font-eyebrow`, `font-ap-eyebrow` | Eyebrow / kicker font. |
+| `--font-mono` | `--ap-font-number` | `--font-number`, `--font-ap-number` | `font-number`, `font-ap-number` | Numeric / tabular data font. |
+| `--font-blockquote` | `--ap-font-blockquote` | `--font-blockquote` | `font-blockquote` | Editorial pull-quote / script face. |
+| `--font-emoji` | `--ap-font-emoji` | `--font-emoji` | `font-emoji` | Emoji font stack. |
+| `--font-accent` | `--ap-font-accent` | `--font-accent` | `font-accent` | Specialty brand accent face. |
 
-### Fluid UI Scale, Modular Headings & Role Styling
-| Token / Attribute | Mapping / Formula | Tailwind Utilities | Purpose |
-| :--- | :--- | :--- | :--- |
-| `--text-size-xxs` .. `--text-size-xl` | `clamp(..., var(--body-base-size) */ var(--body-ratio)^n, ...)` | `text-xxs` .. `text-xl` | Fluid UI text scale derived from `--body-base-size` and `--body-ratio`. |
-| `--ap-button-font-ratio`, `--ap-button-font-size-xs` .. `xl` | `calc(var(--text-xs..xl) * var(--ap-button-font-ratio))` | — | Button font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.btn*`). |
-| `--ap-pill-font-ratio`, `--ap-pill-font-size-xs` .. `lg` | `calc(var(--text-xxs..base) * var(--ap-pill-font-ratio))` | — | Pill font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.pill-*`). |
-| `--ap-input-font-ratio`, `--ap-input-font-size-xs` .. `xl` | `calc(var(--text-xs..xl) * var(--ap-input-font-ratio))` | — | Input font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.checkout-field`). |
-| `--ap-heading-font-size-xs` .. `xl` | `clamp(..., base * ratio^n * zoom, ...)` | `text-ap-h-xs` .. `text-ap-h-xl` | Responsive, zoom-aware modular heading steps. |
-| `--ap-body-font-size` | `var(--body-base-size)` | `text-ap-body` | Base editorial/body font size. |
-| `--ap-eyebrow-min-size` | `0.75rem` | — | Hard legibility floor for eyebrows (`max(min, headline / 2)`). |
-| `--ap-<role>-weight` | `400` \| `600` \| `700` | — | Driven by `data-<role>-weight="normal\|semibold\|bold"` on `:root` or preview container (`eyebrow`, `headline`, `subhead`, `body`). |
-| `--ap-<role>-case` | `lowercase` \| `none` \| `uppercase` | — | Driven by `data-<role>-case="lower\|normal\|title\|upper"` (`eyebrow`, `headline`, `subhead`, `body`, `button`; `--ap-button-case` defaults to `uppercase` and applies universally inside `btn*` utilities). |
-| `--ap-tracking-tighter` .. `widest` | `calc(var(--tracking-normal) +/- offset)` | `tracking-tighter` .. `tracking-widest` | Letter-spacing scale derived from `--tracking-normal`. |
+### Fluid UI Scale & Component Font Sizes (`xxs → xl`)
+**Transition:** `--body-base-size` & `--body-ratio` (`--_b-ratio`) `--text-size-*` `@theme inline --text-*` (`text-*`) `--ap-{button,pill,input}-font-size-*` `utilities.css`
 
+| Step | Base Formula (`--text-size-*`) | TW4 Class | Buttons (`× --ap-button-font-ratio`) | Pills (`× --ap-pill-font-ratio`) | Inputs (`× --ap-input-font-ratio`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`xxs`** | `clamp(0.6875rem, base / ratio^3, 0.95rem)` | `text-xxs` | — | `--ap-pill-font-size-xs` | — |
+| **`xs`** | `clamp(0.75rem, base / ratio^2, 1.05rem)` | `text-xs` | `--ap-button-font-size-xs` | `--ap-pill-font-size-sm` | `--ap-input-font-size-xs` |
+| **`sm`** | `clamp(0.85rem, base / ratio, 1.15rem)` | `text-sm` | `--ap-button-font-size-sm` | `--ap-pill-font-size` | `--ap-input-font-size-sm` |
+| **`base`** | `var(--body-base-size)` | `text-base` | `--ap-button-font-size` | `--ap-pill-font-size-lg` | `--ap-input-font-size` |
+| **`md`** | `clamp(1rem, base * ratio, 1.4rem)` | `text-md` | `--ap-button-font-size-md` | — | `--ap-input-font-size-md` |
+| **`lg`** | `clamp(1.1rem, base * ratio^2, 1.6rem)` | `text-lg` | `--ap-button-font-size-lg` | — | `--ap-input-font-size-lg` |
+| **`xl`** | `clamp(1.25rem, base * ratio^3, 1.85rem)` | `text-xl` | `--ap-button-font-size-xl` | — | `--ap-input-font-size-xl` |
 
+- **Optional per-component font multipliers:** `--ratio-button-font` (feeds `--ap-button-font-ratio`), `--ratio-pill-font` (feeds `--ap-pill-font-ratio`), and `--ratio-input-font` (feeds `--ap-input-font-ratio`), all defaulting to `1`.
+- **Direct consumers (`utilities.css`):** `.btn` / `.btn-xs..xl` consume `--ap-button-font-size*`, `.pill-xs..lg` / `.pill-default` consume `--ap-pill-font-size*`, and `.checkout-field` consumes `--ap-input-font-size`.
 
-Tailwind Size Tokens by Component - Use Granulal Token in Components
+### Modular Heading & Editorial Size Ladder (`xs → xl`)
+**Transition:** `--heading-base-size` × `--heading-zoom` (`--_h-base-raw`) & `--heading-ratio` `--ap-heading-font-size-*` `@theme inline --text-ap-h-*` `text-ap-h-*` / `.type-lockup`
 
-| Token	      | TW 4 Class 	| Buttons		 		| Pills				  | Inputs    		 	 | Cards	 	  	  | 
-| :--- 		  | :--- 		| :--- 	   		  		| :--- 		 		  | :--- 	   		   	 | :--- 	   		  |	
-| --radius-xs |  rounded-xs	| --ap-button-radius-xs | --ap-pill-radius-xs | --ap-input-radius-xs |--ap-card-radius-xs | 
-| --radius-sm |  rounded-sm	| --ap-button-radius-sm | --ap-pill-radius-sm | --ap-input-radius-sm |--ap-card-radius-sm | 
-| --radius	  |  rounded 	| --ap-button-radius	| --ap-pill-radius	  | --ap-input-radius	 |--ap-card-radius-xs | 
-| --radius-md |  rounded-md	| --ap-button-radius-md | --ap-pill-radius-md | --ap-input-radius-md |--ap-card-radius-md |
-| --radius-lg |  rounded-lg	| --ap-button-radius-lg | --ap-pill-radius-lg | --ap-input-radius-lg |--ap-card-radius-lg |
-| --radius-xl |  rounded-xl	| --ap-button-radius-xl | --ap-pill-radius-xl | --ap-input-radius-xl |--ap-card-radius-xl |
-| --rounded   |  rounded-xl	| --ap-button-rounded 	| --ap-pill-rounded   | --ap-input-rounded   |   			      |
+| Step | Formula (`clamp` over `--_h-base-raw` & `--heading-ratio`) | Derived token | `@theme inline` | TW4 / Component Consumer |
+| :--- | :--- | :--- | :--- | :--- |
+| **`xs`** | `clamp(0.75rem, _h-base-raw / ratio^2, 2rem)` | `--ap-heading-font-size-xs` | `--text-ap-h-xs` | `text-ap-h-xs`, `.type-lockup[data-size="xs"]` |
+| **`sm`** | `clamp(0.875rem, _h-base-raw / ratio, 2.25rem)` | `--ap-heading-font-size-sm` | `--text-ap-h-sm` | `text-ap-h-sm`, `.type-lockup[data-size="sm"]` |
+| **`base`** | `clamp(0.95rem, _h-base-raw, 2.5rem)` | `--ap-heading-font-size-base` | `--text-ap-h-base` | `text-ap-h-base`, `.type-lockup[data-size="base"]` |
+| **`md`** | `clamp(1.05rem, _h-base-raw * ratio, 3.25rem)` | `--ap-heading-font-size-md` | `--text-ap-h-md` | `text-ap-h-md`, `.type-lockup[data-size="md"]` |
+| **`lg`** | `clamp(1.15rem, _h-base-raw * ratio^2, 4.25rem)` | `--ap-heading-font-size-lg` | `--text-ap-h-lg` | `text-ap-h-lg`, `.type-lockup[data-size="lg"]` |
+| **`xl`** | `clamp(1.25rem, _h-base-raw * ratio^3, 5.5rem)` | `--ap-heading-font-size-xl` | `--text-ap-h-xl` | `text-ap-h-xl`, `.type-lockup[data-size="xl"]` |
+| **Body** | `var(--body-base-size)` | `--ap-body-font-size` | `--text-ap-body` | `text-ap-body` |
+| **Eyebrow** | `0.75rem` floor (`max(min, headline / 2)`) | `--ap-eyebrow-min-size` | — | `.type-lockup [data-role="eyebrow"]` |
 
+### Tracking Scale (`tighter → widest`)
+**Transition:** `--tracking-normal` (`theme-base.css`) `--ap-tracking-*` `@theme inline --tracking-*` `tracking-*`
 
-```
---ap-[COMPONENT]-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
---ap-[COMPONENT]-radius-sm: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
---ap-[COMPONENT]-radius: 	max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
---ap-[COMPONENT]-radius-md: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
---ap-[COMPONENT]-radius-lg: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
---ap-[COMPONENT]-radius-xl: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
---ap-[COMPONENT]-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-[COMPONENT], 1)));
+| Step | Formula (`calc` over `--tracking-normal`) | Derived token | `@theme inline` | Utility |
+| :--- | :--- | :--- | :--- | :--- |
+| **`tighter`** | `calc(var(--tracking-normal) - 0.05em)` | `--ap-tracking-tighter` | `--tracking-tighter` | `tracking-tighter` |
+| **`tight`** | `calc(var(--tracking-normal) - 0.025em)` | `--ap-tracking-tight` | `--tracking-tight` | `tracking-tight` |
+| **`normal`** | `var(--tracking-normal)` | `--ap-tracking-normal` | `--tracking-normal` | `tracking-normal` |
+| **`wide`** | `calc(var(--tracking-normal) + 0.025em)` | `--ap-tracking-wide` | `--tracking-wide` | `tracking-wide` |
+| **`wider`** | `calc(var(--tracking-normal) + 0.05em)` | `--ap-tracking-wider` | `--tracking-wider` | `tracking-wider` |
+| **`widest`** | `calc(var(--tracking-normal) + 0.1em)` | `--ap-tracking-widest` | `--tracking-widest` | `tracking-widest` |
 
-```
-
-
-## 4. Radii, Elevation (Shadows), Buttons, Controls & Surface Tokens
-
-### Derived Radii (`theme-calculations.css` & `utilities.css`)
-| Token Group | Formula | Tailwind Utilities (`@theme inline`) | Purpose |
-| :--- | :--- | :--- | :--- |
-| `--ap-card-radius-xs` .. `xl` (incl. `--ap-card-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-card, 1)))` | `rounded-card-xs` .. `rounded-card-xl`, `rounded-card`, `rounded-card-media` | Card container & media radii. |
-| `--ap-button-radius-xs` .. `xl` (incl. `--ap-button-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-button, 1)))` | `rounded-control-xs` .. `rounded-control-xl`, `rounded-control` | Button & control corner radii. |
-| `--ap-pill-radius-xs` .. `xl` (incl. `--ap-pill-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-pill, 999)))` | `rounded-pill-xs` .. `rounded-pill-xl`, `rounded-pill` | Pill & badge radii (defaults to full pill; scales to `--radius-*` when `--ratio-pill: 1`). |
-| `--ap-input-radius-xs` .. `xl` (incl. `--ap-input-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-input, 1)))` | `rounded-input-xs` .. `rounded-input-xl`, `rounded-input` | Input, select, and textarea corner radii. |
-| Base & Structural Radii | Mapped from `--radius-xs`..`4xl` | `rounded-xs`..`rounded-4xl`, `rounded-panel-*`, `rounded-modal-*`, `rounded-hairline` (`2px`), `rounded-field` (`5px`), `rounded-xl2` (`1rem`) | Standard Tailwind, panel, modal, and fixed micro-radii. |
-
-
-### Derived Shadow Ladder (`theme-calculations.css`)
-| Application Token | Tailwind Utility | Formula Basis |
-| :--- | :--- | :--- |
-| `--ap-shadow-2xs`, `--ap-shadow-xs` | `shadow-2xs`, `shadow-xs` | Single ambient layer scaled from `--shadow-distance` (`0.5×`) & `--shadow-blur` (`0.25×` / `0.5×`). |
-| `--ap-shadow-sm`, `--ap-shadow`, `--ap-shadow-md`, `--ap-shadow-lg`, `--ap-shadow-xl` | `shadow-sm`, `shadow`, `shadow-md`, `shadow-lg`, `shadow-xl` | Dual key + ambient layers (`oklch(from var(--shadow-color) ...)`) scaling cleanly from `--shadow-distance` & `--shadow-blur` (setting `--shadow-blur: 0px` produces hard-offset shadows). |
-| `--ap-shadow-2xl`, `--ap-shadow-card`, `--ap-shadow-float` | `shadow-2xl`, `shadow-card`, `shadow-float` | Deep overlay, card, and floating elevation layers. |
-
-### Buttons — Colors & States (`theme-calculations.css` & `utilities.css`)
-| Property | Primary | Secondary | Accent | Destructive | Outline | Disabled |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Background** | `--ap-button-primary` | `--ap-button-secondary` | `--ap-button-accent` | `--ap-button-destructive` | `--ap-button-outline` | `--ap-button-disabled` |
-| **Foreground** | `--ap-button-primary-foreground` | `--ap-button-secondary-foreground` | `--ap-button-accent-foreground` | `--ap-button-destructive-foreground` | `--ap-button-outline-foreground` | `--ap-button-disabled-foreground` |
-| **Hover (OKLCH)** | `--ap-button-primary-hover` | `--ap-button-secondary-hover` | `--ap-button-accent-hover` | `--ap-button-destructive-hover` | `--ap-button-outline-hover` | — |
-| **Border** | — | — | — | — | `--ap-button-outline-border` | — |
-
-- **Tailwind Button Color Aliases (`utilities.css`):** `--color-button-primary`, `--color-button-primary-foreground`, `--color-button-primary-hover`, `--color-button-secondary`, `--color-button-secondary-foreground`, `--color-button-secondary-hover`.
-- **Control Engine (`utilities.css`):**
-  - Border widths: `.btn*` utilities consume `--ap-button-border-width` / `--ap-button-border-width-lg` directly.
-  - Border intent override: `--selected-control-border` (set by `control-border-background` / `foreground` / `faded`, falls back to `--_ctrl-bg`).
-  - Per-variant `:focus-visible` ring contract: `control-filled` → `*-800`, `control-outline` / `control-pill-outline` → `*-300`, `control-translucent` → `*-100`, `control-transparent` → `*-500/50%` (private `--_ctrl-*` vars never shadow global `--border` / `--muted`).
-  - Legacy `focus-*` utilities (`--button-bg`, `--button-fg`, `--icon-bg`, `--icon-fg`, `--invert-bg`, `--invert-fg`) are flagged `TODO` pending usage audit.
-
- 
-| Variant 		  | Background 				  | Foreground   						 | Hover (OKLCH) 				   | Border 			             |
-| --- 			  | --- 					  | --- 						         | --- 						       | --- 						     |
-| **Primary** 	  | `--ap-button-primary`     | `--ap-button-primary-foreground`     | `--ap-button-primary-hover`     | `--ap-button-primary-border`    |
-| **Secondary**   | `--ap-button-secondary`   | `--ap-button-secondary-foreground`.  | `--ap-button-secondary-hover`   | `--ap-button-secondary-border`  |
-| **Accent** 	  | `--ap-button-accent`      | `--ap-button-accent-foreground`.     | `--ap-button-accent-hover`      | `--ap-button-accent-border`     |    
-| **Destructive** | `--ap-button-destructive` | `--ap-button-destructive-foreground` | `--ap-button-destructive-hover` | `--ap-button-destructive-border`|
-| **Outline**     | `--ap-button-outline`     | `--ap-button-outline-foreground`     | `--ap-button-outline-hover`     | `--ap-button-outline-border`    |
-| **Disabled** 	  | `--ap-button-disabled`    | `--ap-button-disabled-foreground`    | 								   | `--ap-button-disabled-border`   |  
- 
- 
- 
- 
- 
-
-### Padding (`card`, `button`, `pill`, `input` × `ptb` / `plr`), Borders & Layout (`theme-calculations.css`)
-| Application Token | Mapping / Formula | Purpose |
-| :--- | :--- | :--- |
-| `--ap-card-ptb`, `--ap-card-plr` | `calc(var(--spacing) * var(--density) * 8 * var(--ratio-card-ptb/plr))` | Card top/bottom (`ptb`) and left/right (`plr`) padding (`--ap-card-padding` shorthand). |
-| `--ap-card-ptb-compact`, `--ap-card-plr-compact` | `calc(var(--spacing) * var(--density) * 3 * var(--ratio-card-ptb/plr))` | Compact card `ptb` / `plr` padding (`--ap-card-padding-compact` shorthand). |
-| `--ap-button-ptb-xs` .. `xl`, `--ap-button-plr-xs` .. `xl` | `calc(var(--_ctrl-unit) * step * var(--ratio-button-ptb/plr))` | Tailwind-scale button `ptb` / `plr` padding ladder (`2/3`, `2.5/3.5`, `2.5/4`, `3/4`, `3.5/5`, `4/6`) consumed by `.btn` / `.btn-xs..xl`. |
-| `--ap-pill-ptb-xs` .. `lg`, `--ap-pill-plr-xs` .. `lg` | `calc(var(--_ctrl-unit) * step * var(--ratio-pill-ptb/plr))` | Tailwind-scale pill `ptb` / `plr` padding ladder (`0.5/2`, `1/2.5`, `1.5/3.5`, `2/4`) consumed by `.pill-xs..lg`. |
-| `--ap-input-ptb`, `--ap-input-plr` | `calc(var(--_space-unit) * 2/3 * var(--ratio-input-ptb/plr))` | Input `ptb` / `plr` padding (`--ap-input-padding` shorthand, `--ap-control-py`). |
-| `--ap-card-border-width`, `--ap-input-border-width`, `--ap-button-border-width`, `--ap-button-border-width-lg` | `calc(var(--border-width) * var(--ratio-*-border))` | Derived surface border widths (consumed directly by `.btn*` and `.checkout-field` in `utilities.css`). |
-| `--ap-control-height` | `calc(var(--spacing) * var(--density) * 10)` | Target height for inputs, selects, toggles, and aligned toolbars. |
-| `--ap-form-label-gap`, `--ap-form-row-gap`, `--ap-form-column-gap` | `calc(var(--spacing) * var(--density) * 2 / 6)` | Form spacing rhythm. |
-| `--ap-border` | `var(--border)` | Standard section and card border color. |
-| `--ap-section-gap`, `--ap-section-major-gap` | `calc(var(--spacing) * var(--density) * 6 / 18)` | Intra-section and major section spacing. |
-| `--ap-secondary-surface` | `var(--background)` | Secondary surface fill. |
-| `--ap-secondary-ink` | `var(--foreground)` | Foreground ink on secondary surfaces. |
-| `--ap-secondary-hover-strength` | `10%` | Secondary surface hover strength. |
-| `--ap-list-hover-multiplier` | `2` | List-item hover multiplier. |
-| `--ap-muted` / `--ap-muted-foreground` | `var(--muted-foreground)` | Muted secondary/helper text. |
+### Role Weight & Case Selectors (`data-*` Attributes)
+| Role | Weight Attribute (`normal\|semibold\|bold`) | Weight Token (Default) | Case Attribute (`lower\|normal\|title\|upper`) | Case Token (Default) | Consumer |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Eyebrow** | `data-eyebrow-weight` | `--ap-eyebrow-weight` (`600`) | `data-eyebrow-case` | `--ap-eyebrow-case` (`uppercase`) | `.type-lockup [data-role="eyebrow"]` |
+| **Headline** | `data-headline-weight` | `--ap-headline-weight` (`600`) | `data-headline-case` | `--ap-headline-case` (`none`) | `.type-lockup [data-role="headline"]` |
+| **Subhead** | `data-subhead-weight` | `--ap-subhead-weight` (`400`) | `data-subhead-case` | `--ap-subhead-case` (`none`) | `.type-lockup [data-role="subhead"]` |
+| **Body** | `data-body-weight` | `--ap-body-weight` (`400`) | `data-body-case` | `--ap-body-case` (`none`) | Body typography |
+| **Button** | — *(always `400` in `.btn*`)* | — | `data-button-case` | `--ap-button-case` (`uppercase`) | `.btn`, `.btn-xs`..`xl` |
 
 ---
 
-## 5. Animation & Motion Tokens (`keyframes.css`)
+## 04. Radii
 
-| Token | Default / Mapping | Purpose |
+Source: `theme-base.css`, `theme-calculations.css`, `utilities.css`
+
+### Editable inputs
+
+| Category | Token | Default | Derived mapping |
+| --- | --- | --- | --- |
+| **Base Radius** | `--radius-xs` | `max(0px, calc(var(--radius) - 4px))` | `--ap-{button,pill,input,card}-radius-xs` |
+| **Base Radius** | `--radius-sm` | `max(0px, calc(var(--radius) - 2px))` | `--ap-{button,pill,input,card}-radius-sm` |
+| **Base Radius** | `--radius` | `14px` | `--ap-{button,pill,input,card}-radius` |
+| **Base Radius** | `--radius-md` | `calc(var(--radius) + 2px)` | `--ap-{button,pill,input,card}-radius-md` |
+| **Base Radius** | `--radius-lg` | `calc(var(--radius) + 4px)` | `--ap-{button,pill,input,card}-radius-lg` |
+| **Base Radius** | `--radius-xl` | `calc(var(--radius) + 6px)` | `--ap-{button,pill,input,card}-radius-xl`, `--radius-panel-xs` |
+| **Base Radius** | `--radius-2xl` | `calc(var(--radius) + 10px)` | `--radius-panel-sm`, `--radius-panel`, `--radius-panel-lg` |
+| **Base Radius** | `--radius-3xl` | `calc(var(--radius) + 18px)` | `--radius-modal`, `--radius-modal-lg` |
+| **Base Radius** | `--radius-4xl` | `calc(var(--radius) + 26px)` | `--radius-modal-xl`, `--radius-modal-2xl` |
+| **Radius Ratio** | `--ratio-card` | `1` | Multiplies `--radius-xs..xl` `--ap-card-radius*` |
+| **Radius Ratio** | `--ratio-button` | `1` | Multiplies `--radius-xs..xl` `--ap-button-radius*` |
+| **Radius Ratio** | `--ratio-pill` | `999` | Multiplies `--radius-xs..xl` `--ap-pill-radius*` |
+| **Radius Ratio** | `--ratio-input` | `1` | Multiplies `--radius-xs..xl` `--ap-input-radius*` |
+
+### Granular Component Radius Matrix (`xs → xl → rounded`)
+Use component-scoped radius tokens in components rather than raw `--radius-*` so each surface can scale independently via `--ratio-*`.
+
+| Base token | Base TW4 Class | Buttons (`--ratio-button: 1`) | Pills (`--ratio-pill: 999`) | Inputs (`--ratio-input: 1`) | Cards (`--ratio-card: 1`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `--radius-xs` | `rounded-xs` | `--ap-button-radius-xs` | `--ap-pill-radius-xs` | `--ap-input-radius-xs` | `--ap-card-radius-xs` |
+| `--radius-sm` | `rounded-sm` | `--ap-button-radius-sm` | `--ap-pill-radius-sm` | `--ap-input-radius-sm` | `--ap-card-radius-sm` |
+| `--radius` | `rounded` | `--ap-button-radius` | `--ap-pill-radius` | `--ap-input-radius` | `--ap-card-radius` |
+| `--radius-md` | `rounded-md` | `--ap-button-radius-md` | `--ap-pill-radius-md` | `--ap-input-radius-md` | `--ap-card-radius-md` |
+| `--radius-lg` | `rounded-lg` | `--ap-button-radius-lg` | `--ap-pill-radius-lg` | `--ap-input-radius-lg` | `--ap-card-radius-lg` |
+| `--radius-xl` | `rounded-xl` | `--ap-button-radius-xl` | `--ap-pill-radius-xl` | `--ap-input-radius-xl` | `--ap-card-radius-xl` |
+| *(full-pill `9999px`)* | `rounded-full` | `--ap-button-rounded` | `--ap-pill-rounded` | `--ap-input-rounded` | — *(Cards excluded)* |
+
+```css
+/* Standard derivation pattern for [component] ∈ {button, pill, input, card} */
+--ap-[component]-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-[component], 1)));
+--ap-[component]-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-[component], 1)));
+--ap-[component]-radius:    max(0px, calc(var(--radius)    * var(--ratio-[component], 1)));
+--ap-[component]-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-[component], 1)));
+--ap-[component]-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-[component], 1)));
+--ap-[component]-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-[component], 1)));
+
+/* Full-pill rounded token (button, pill, input only — card intentionally excluded) */
+--ap-[component]-rounded: 9999px;
+```
+*(For `pill`, the default fallback multiplier is `999` instead of `1`, producing full pills out of the box while allowing `--ratio-pill: 1` to snap pills back to `--radius-*`.)*
+
+### `@theme inline` & Utility Radius Progression (`xs → xl → rounded`)
+| Step | Buttons (`rounded-button*` / `rounded-control*`) | Pills (`rounded-pill*`) | Inputs (`rounded-input*`) | Cards (`rounded-card*`) | Utility Consumer |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`xs`** | `rounded-button-xs` / `rounded-control-xs` | `rounded-pill-xs` | `rounded-input-xs` | `rounded-card-xs` | `.btn-xs`, `.pill-xs` |
+| **`sm`** | `rounded-button-sm` / `rounded-control-sm` | `rounded-pill-sm` | `rounded-input-sm` | `rounded-card-sm` | `.btn-sm`, `.pill-sm` |
+| **default** | `rounded-button` / `rounded-control` | `rounded-pill` | `rounded-input` | `rounded-card` (`-media` +1px) | `.btn`, `.pill-default`, `.checkout-field` |
+| **`md`** | `rounded-button-md` / `rounded-control-md` | `rounded-pill-md` | `rounded-input-md` | `rounded-card-md` | `.btn-md` |
+| **`lg`** | `rounded-button-lg` / `rounded-control-lg` | `rounded-pill-lg` | `rounded-input-lg` | `rounded-card-lg` | `.btn-lg`, `.pill-lg` |
+| **`xl`** | `rounded-button-xl` / `rounded-control-xl` | `rounded-pill-xl` | `rounded-input-xl` | `rounded-card-xl` | `.btn-xl` |
+| **rounded** | `rounded-button-rounded` | `rounded-pill-rounded` | `rounded-input-rounded` | — *(Cards excluded)* | `.btn-rounded`, `.pill-rounded`, `.input-rounded` |
+
+### Structural Panel, Modal & Fixed Radii (`theme-calculations.css`)
+| Category | Base / Static Value | `@theme inline` / `@theme` | Utility | Role |
+| :--- | :--- | :--- | :--- | :--- |
+| **Panel** | `var(--radius-xl)` | `--radius-panel-xs` | `rounded-panel-xs` | Extra-small panel radius. |
+| **Panel** | `var(--radius-2xl)` | `--radius-panel-sm` | `rounded-panel-sm` | Small panel radius. |
+| **Panel** | `calc(var(--radius-2xl) + 2px)` | `--radius-panel` | `rounded-panel` | Default panel radius. |
+| **Panel** | `calc(var(--radius-2xl) + 4px)` | `--radius-panel-lg` | `rounded-panel-lg` | Large panel radius. |
+| **Modal** | `var(--radius-3xl)` | `--radius-modal` | `rounded-modal` | Default modal radius. |
+| **Modal** | `calc(var(--radius-3xl) + 4px)` | `--radius-modal-lg` | `rounded-modal-lg` | Large modal radius. |
+| **Modal** | `var(--radius-4xl)` | `--radius-modal-xl` | `rounded-modal-xl` | Extra-large modal radius. |
+| **Modal** | `calc(var(--radius-4xl) + 8px)` | `--radius-modal-2xl` | `rounded-modal-2xl` | 2XL modal radius. |
+| **Fixed Micro** | `2px` | `--radius-hairline` | `rounded-hairline` | Fixed hairline corner. |
+| **Fixed Micro** | `5px` | `--radius-field` | `rounded-field` | Fixed micro-field corner. |
+| **Fixed Micro** | `1rem` | `--radius-xl2` | `rounded-xl2` | Fixed `1rem` corner token. |
+
+---
+
+## 05. Spacing and layout
+
+Source: `theme-base.css`, `theme-calculations.css`
+
+### Editable inputs
+
+| Category | Token | Default | Derived mapping |
+| --- | --- | --- | --- |
+| **Spatial** | `--spacing` | `0.25rem` | `--_space-unit` all padding & layout gaps |
+| **Spatial** | `--density` | `1` | Master spacing/padding multiplier `--_space-unit` |
+| **Spatial** | `--control-scale` | `1` | `--_ctrl-unit` button & pill padding |
+| **Spatial** | `--button-step-ratio` | `1.125` | Step ratio reference between `xs`..`xl` controls |
+| **Padding Ratio** | `--ratio-card-ptb` | `1` | Multiplies `--ap-card-ptb`, `--ap-card-ptb-compact` |
+| **Padding Ratio** | `--ratio-card-plr` | `1` | Multiplies `--ap-card-plr`, `--ap-card-plr-compact` |
+| **Padding Ratio** | `--ratio-button-ptb` | `1` | Multiplies `--ap-button-ptb-xs`..`xl` |
+| **Padding Ratio** | `--ratio-button-plr` | `1` | Multiplies `--ap-button-plr-xs`..`xl` |
+| **Padding Ratio** | `--ratio-pill-ptb` | `1` | Multiplies `--ap-pill-ptb-xs`..`lg` |
+| **Padding Ratio** | `--ratio-pill-plr` | `1` | Multiplies `--ap-pill-plr-xs`..`lg` |
+| **Padding Ratio** | `--ratio-input-ptb` | `1` | Multiplies `--ap-input-ptb` |
+| **Padding Ratio** | `--ratio-input-plr` | `1` | Multiplies `--ap-input-plr` |
+
+### Surface × Axis Padding Ladders (`xs → xl`)
+**Transition:** `--spacing` (`0.25rem`) × `--density` `--_space-unit` (× `--control-scale` `--_ctrl-unit`) × Tailwind step × `--ratio-{surface}-{ptb|plr}` `--ap-{surface}-{ptb|plr}*`
+
+| Surface / Size | Base Unit | Top / Bottom (`ptb`) Token (`step`) | Left / Right (`plr`) Token (`step`) | Shorthand / Primary Consumer |
+| :--- | :--- | :--- | :--- | :--- |
+| **Card (compact)** | `--_space-unit` | `--ap-card-ptb-compact` (`3`) | `--ap-card-plr-compact` (`3`) | `--ap-card-padding-compact` |
+| **Card (default)** | `--_space-unit` | `--ap-card-ptb` (`8`) | `--ap-card-plr` (`8`) | `--ap-card-padding` |
+| **Button (`xs`)** | `--_ctrl-unit` | `--ap-button-ptb-xs` (`2`) | `--ap-button-plr-xs` (`3`) | `.btn-xs` |
+| **Button (`sm`)** | `--_ctrl-unit` | `--ap-button-ptb-sm` (`2.5`) | `--ap-button-plr-sm` (`3.5`) | `.btn-sm` |
+| **Button (default)** | `--_ctrl-unit` | `--ap-button-ptb` (`2.5`) | `--ap-button-plr` (`4`) | `--ap-button-padding`, `.btn` |
+| **Button (`md`)** | `--_ctrl-unit` | `--ap-button-ptb-md` (`3`) | `--ap-button-plr-md` (`4`) | `.btn-md` |
+| **Button (`lg`)** | `--_ctrl-unit` | `--ap-button-ptb-lg` (`3.5`) | `--ap-button-plr-lg` (`5`) | `.btn-lg` |
+| **Button (`xl`)** | `--_ctrl-unit` | `--ap-button-ptb-xl` (`4`) | `--ap-button-plr-xl` (`6`) | `.btn-xl` |
+| **Button (icon)** | `--_ctrl-unit` | `--ap-button-icon-padding` (`2`) | `--ap-button-icon-padding` (`2`) | Square icon padding |
+| **Pill (`xs`)** | `--_ctrl-unit` | `--ap-pill-ptb-xs` (`0.5`) | `--ap-pill-plr-xs` (`2`) | `.pill-xs` |
+| **Pill (`sm`)** | `--_ctrl-unit` | `--ap-pill-ptb-sm` (`1`) | `--ap-pill-plr-sm` (`2.5`) | `.pill-sm` |
+| **Pill (default)** | `--_ctrl-unit` | `--ap-pill-ptb` (`1.5`) | `--ap-pill-plr` (`3.5`) | `.pill-default` |
+| **Pill (`lg`)** | `--_ctrl-unit` | `--ap-pill-ptb-lg` (`2`) | `--ap-pill-plr-lg` (`4`) | `.pill-lg` |
+| **Input (default)** | `--_space-unit` | `--ap-input-ptb` (`2`) | `--ap-input-plr` (`3`) | `--ap-input-padding`, `--ap-control-py`, `.checkout-field` |
+
+
+
+### Layout rhythm
+
+| Base Input / Multiplier | Derived token | Formula / Value | Consumer / Purpose |
+| :--- | :--- | :--- | :--- |
+| `--_space-unit` | `--ap-control-height` | `calc(var(--_space-unit) * 10)` | Aligned toolbar height for inputs, selects, and toggles. |
+| `--_space-unit` | `--ap-form-label-gap` | `calc(var(--_space-unit) * 2)` | Form field label-to-input gap. |
+| `--_space-unit` | `--ap-form-row-gap` | `calc(var(--_space-unit) * 6)` | Form vertical row gap. |
+| `--_space-unit` | `--ap-form-column-gap` | `calc(var(--_space-unit) * 6)` | Form horizontal column gap. |
+| `--_space-unit` | `--ap-section-gap` | `calc(var(--_space-unit) * 6)` | Intra-section spacing. |
+| `--_space-unit` | `--ap-section-major-gap` | `calc(var(--_space-unit) * 18)` | Major section spacing. |
+
+---
+
+## 06. Borders
+
+Source: `theme-base.css`, `theme-calculations.css`
+
+### Editable inputs
+
+| Category | Token | Default | Derived mapping |
+| --- | --- | --- | --- |
+| **Border** | `--border-width` | `1px` | Base thickness `--ap-{card,input,button}-border-width` |
+| **Border Ratio** | `--ratio-card-border` | `1` | `--ap-card-border-width` |
+| **Border Ratio** | `--ratio-input-border` | `1` | `--ap-input-border-width` |
+| **Border Ratio** | `--ratio-button-border` | `2` | `--ap-button-border-width` (`2px`), `--ap-button-border-width-lg` |
+
+### Derived widths
+
+| Base Input / Multiplier | Derived token | Formula / Value | Consumer / Purpose |
+| :--- | :--- | :--- | :--- |
+| `--border-width` × `--ratio-card-border` | `--ap-card-border-width` | `calc(var(--border-width, 1px) * var(--ratio-card-border, 1))` | Card border thickness. |
+| `--border-width` × `--ratio-input-border` | `--ap-input-border-width` | `calc(var(--border-width, 1px) * var(--ratio-input-border, 1))` | `.checkout-field` and form inputs. |
+| `--border-width` × `--ratio-button-border` | `--ap-button-border-width` | `calc(var(--border-width, 1px) * var(--ratio-button-border, 2))` | `.btn`, `.btn-xs`, `.btn-sm`, `.btn-md` border thickness (`2px`). |
+| `--ap-button-border-width` × `1.125` | `--ap-button-border-width-lg` | `calc(var(--ap-button-border-width) * 1.125)` | `.btn-lg`, `.btn-xl` border thickness. |
+
+### Surface and interaction aliases
+
+| Base Input / Multiplier | Derived token | Formula / Value | Consumer / Purpose |
+| :--- | :--- | :--- | :--- |
+| `--border` | `--ap-border` | `var(--border)` | Standard section and card border color. |
+| `--background` | `--ap-secondary-surface` | `var(--background)` | Secondary surface fill. |
+| `--foreground` | `--ap-secondary-ink` | `var(--foreground)` | Foreground ink on secondary surfaces. |
+| *(constant)* | `--ap-secondary-hover-strength` | `10%` | Secondary surface hover strength. |
+| *(constant)* | `--ap-list-hover-multiplier` | `2` | List-item hover multiplier. |
+| `--muted-foreground` | `--ap-muted` | `var(--muted-foreground)` | Muted text alias. |
+| `--muted-foreground` | `--ap-muted-foreground` | `var(--muted-foreground)` | Muted secondary / helper text. |
+
+---
+
+## 07. Elevation
+
+Source: `theme-base.css`, `theme-calculations.css`
+
+### Editable inputs
+
+| Category | Token | Default | Derived mapping |
+| --- | --- | --- | --- |
+| **Shadow Knob** | `--shadow-distance` | `2px` | `--_sd` `--ap-shadow-2xs..2xl / card / float` |
+| **Shadow Knob** | `--shadow-blur` | `4px` | `--_sb` `--ap-shadow-2xs..2xl / card / float` |
+| **Shadow Knob** | `--shadow-color` | `oklch(0% 0 0)` | `--_sc-ambient`, `--_sc-key`, `--_sc-deep` |
+| **Shadow Knob** | `--shadow-opacity` | `0.14` (`0.30` dark) | Alpha base for `--_sc-ambient` / `--_sc-key` / `--_sc-deep` |
+
+**Transition:** `--shadow-distance` (`--_sd`), `--shadow-blur` (`--_sb`), `--shadow-color`, `--shadow-opacity` `--_sc-ambient` (`0.6×`) / `--_sc-key` (`1×`) / `--_sc-deep` (`min(1, 1.35×)`) `--ap-shadow-*` `@theme inline --shadow-*` `shadow-*`
+
+| Size | Derived token | `@theme inline` Token | Utility | Layer 1 (`y` / `blur` / `spread` / `alpha`) | Layer 2 (`y` / `blur` / `spread` / `alpha`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`2xs`** | `--ap-shadow-2xs` | `--shadow-2xs` | `shadow-2xs` | `0.5×` / `0.25×` / `0` / `--_sc-ambient` | — |
+| **`xs`** | `--ap-shadow-xs` | `--shadow-xs` | `shadow-xs` | `0.5×` / `0.5×` / `0` / `--_sc-ambient` | — |
+| **`sm`** | `--ap-shadow-sm` | `--shadow-sm` | `shadow-sm` | `1×` / `1×` / `0` / `--_sc-key` | `0.5×` / `0.5×` / `-0.5×` / `--_sc-ambient` |
+| **default** | `--ap-shadow` | `--shadow` | `shadow` | `1×` / `1.5×` / `0` / `--_sc-key` | `0.5×` / `1×` / `-0.5×` / `--_sc-ambient` |
+| **`md`** | `--ap-shadow-md` | `--shadow-md` | `shadow-md` | `2×` / `2.5×` / `-0.5×` / `--_sc-key` | `1×` / `1×` / `-1×` / `--_sc-ambient` |
+| **`lg`** | `--ap-shadow-lg` | `--shadow-lg` | `shadow-lg` | `4×` / `4×` / `-1×` / `--_sc-key` | `2×` / `2×` / `-1.5×` / `--_sc-ambient` |
+| **`xl`** | `--ap-shadow-xl` | `--shadow-xl` | `shadow-xl` | `8×` / `6.5×` / `-2×` / `--_sc-deep` | `4×` / `3×` / `-2×` / `--_sc-key` |
+| **`2xl`** | `--ap-shadow-2xl` | `--shadow-2xl` | `shadow-2xl` | `12×` / `10×` / `-3×` / `--_sc-deep` | — |
+| **`card`** | `--ap-shadow-card` | `--shadow-card` | `shadow-card` | `2×` / `5×` / `-1×` / `--_sc-ambient` | — |
+| **`float`** | `--ap-shadow-float` | `--shadow-float` | `shadow-float` | `5×` / `7.5×` / `-2×` / `--_sc-deep` | — |
+
+*(Setting `--shadow-blur: 0px` produces crisp hard-offset shadows across every step while preserving all `y` and `spread` ratios.)*
+
+---
+
+## 08. Controls
+
+Source: `theme-calculations.css`, `utilities.css`
+
+### Button Variant Token Transitions
+| Variant | Base Input | Background | Foreground | Hover (OKLCH Mix) | Border |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Primary** | `--primary` / `--primary-foreground` | `--ap-button-primary` | `--ap-button-primary-foreground` | `--ap-button-primary-hover` (`88%` + `--foreground`) | `--ap-button-primary-border`\* |
+| **Secondary** | `--secondary` / `--secondary-foreground` | `--ap-button-secondary` | `--ap-button-secondary-foreground` | `--ap-button-secondary-hover` (`88%` + `--foreground`) | `--ap-button-secondary-border`\* |
+| **Accent** | `--accent` / `--accent-foreground` | `--ap-button-accent` | `--ap-button-accent-foreground` | `--ap-button-accent-hover` (`88%` + `--foreground`) | `--ap-button-accent-border`\* |
+| **Destructive** | `--destructive` / `--destructive-foreground` | `--ap-button-destructive` | `--ap-button-destructive-foreground` | `--ap-button-destructive-hover` (`86%` + black) | `--ap-button-destructive-border`\* |
+| **Outline** | `--background` / `--foreground` / `--input` | `--ap-button-outline` | `--ap-button-outline-foreground` | `--ap-button-outline-hover` (`92%` + `--foreground`) | `--ap-button-outline-border` |
+| **Disabled** | `--muted` / `--muted-foreground` | `--ap-button-disabled` | `--ap-button-disabled-foreground` | — | `--ap-button-disabled-border`\* |
+
+*\*Pending CSS implementation: only `--ap-button-outline-border` is currently defined in `theme-calculations.css`. The five starred `--ap-button-*-border` tokens are reserved in this map and can be added to `theme-calculations.css` once confirmed.*
+
+### Tailwind Button Color Aliases (`utilities.css` `@theme inline`)
+| Derived token | `@theme inline` Token | Utility example |
 | :--- | :--- | :--- |
-| `--animation-delay` | `0s` | Delay knob for `animate-fade-in` and `animate-fade-up`. |
-| `--animate-spin` | `spin 1s linear infinite` | Spinner rotation (`animate-spin`). |
-| `--animate-fade-in` | `fade-in 1s var(--animation-delay, 0s) ease forwards` | Entrance fade (`animate-fade-in`). |
-| `--animate-fade-up` | `fade-up 1s var(--animation-delay, 0s) ease forwards` | Upward entrance fade (`animate-fade-up`). |
-| `--animate-marquee` | `marquee var(--duration, 20s) infinite linear` | Horizontal marquee (`--duration` default `20s`, `--gap` default `1rem`). |
-| `--animate-marquee-vertical` | `marquee-vertical var(--duration, 20s) linear infinite` | Vertical marquee (`--duration` default `20s`, `--gap` default `1rem`). |
-| `--animate-shimmer` | `shimmer 8s infinite` | Shimmer sweep (`--shimmer-width` default `100px`). |
+| `--ap-button-primary` | `--color-button-primary` | `bg-button-primary`, `text-button-primary` |
+| `--ap-button-primary-foreground` | `--color-button-primary-foreground` | `text-button-primary-foreground` |
+| `--ap-button-primary-hover` | `--color-button-primary-hover` | `hover:bg-button-primary-hover` |
+| `--ap-button-secondary` | `--color-button-secondary` | `bg-button-secondary`, `text-button-secondary` |
+| `--ap-button-secondary-foreground` | `--color-button-secondary-foreground` | `text-button-secondary-foreground` |
+| `--ap-button-secondary-hover` | `--color-button-secondary-hover` | `hover:bg-button-secondary-hover` |
+
+### Control Engine Composition (`utilities.css`)
+```text
+Layer A1 (Size & Geometry)     +  Layer B (Color Scheme)          +  Layer A2 (Variant & States)
+.btn / .btn-xs..xl                .control-color-<palette>           .control-filled / .control-outline
+.pill-xs..lg / .pill-default      sets private --_ctrl-bg,           .control-pill-outline / .control-translucent
+.btn-rounded / .pill-rounded      --_ctrl-fg, --_ctrl-border,        .control-transparent
+.input-rounded / .checkout-field  --_ctrl-muted, --_ctrl-ring-*      .control-border-{background|foreground|faded}
+```
+
+| Variant Utility | Fill (`background-color`) | Text (`color`) | Border (`--selected-control-border` fallback) | `:focus-visible` Ring (`2px solid`, `offset: 3px`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `.control-filled` | `--_ctrl-bg` | `--_ctrl-fg` | `2px solid var(--_ctrl-bg)` | `--_ctrl-ring-filled` (`*-800`) |
+| `.control-outline` | `transparent` | `--_ctrl-bg` | `2px solid var(--_ctrl-bg)` | `--_ctrl-ring-outline` (`*-300`) |
+| `.control-pill-outline` | `transparent` | `--_ctrl-bg` | `2px solid var(--_ctrl-bg)` | `--_ctrl-ring-outline` (`*-300`) |
+| `.control-translucent` | `color-mix(15% --_ctrl-bg, transparent)` | `--_ctrl-bg` | `2px solid var(--_ctrl-bg)` | `--_ctrl-ring-translucent` (`*-100`) |
+| `.control-transparent` | `transparent` | `--_ctrl-bg` | `none` (`transparent`) | `color-mix(50% --_ctrl-bg, transparent)` |
+
+- **Border intent override:** `.control-border-background` (`--_ctrl-bg`), `.control-border-foreground` (`--_ctrl-fg`), and `.control-border-faded` (`--_ctrl-border`) set `--selected-control-border`.
+- **Border widths:** `.btn*` utilities consume `--ap-button-border-width` / `--ap-button-border-width-lg` directly; private `--_ctrl-*` vars never shadow global `--border` or `--muted`.
+- **Legacy `focus-*` utilities:** `--button-bg`, `--button-fg`, `--icon-bg`, `--icon-fg`, `--invert-bg`, `--invert-fg` are flagged `TODO` pending usage audit.
+
+---
+
+## 09. Motion
+
+Source: `keyframes.css`
+
+| Knob / Default | `@theme` Token | Utility | Purpose |
+| :--- | :--- | :--- | :--- |
+| *(static)* | `--animate-spin` (`spin 1s linear infinite`) | `animate-spin` | Spinner rotation. |
+| `--animation-delay` (`0s`) | `--animate-fade-in` (`fade-in 1s var(--animation-delay, 0s) ease forwards`) | `animate-fade-in` | Entrance fade. |
+| `--animation-delay` (`0s`) | `--animate-fade-up` (`fade-up 1s var(--animation-delay, 0s) ease forwards`) | `animate-fade-up` | Upward entrance fade. |
+| `--duration` (`20s`), `--gap` (`1rem`) | `--animate-marquee` (`marquee var(--duration, 20s) infinite linear`) | `animate-marquee` | Horizontal marquee. |
+| `--duration` (`20s`), `--gap` (`1rem`) | `--animate-marquee-vertical` (`marquee-vertical var(--duration, 20s) linear infinite`) | `animate-marquee-vertical` | Vertical marquee. |
+| `--shimmer-width` (`100px`) | `--animate-shimmer` (`shimmer 8s infinite`) | `animate-shimmer` | Shimmer sweep. |
 
 *(All animations and transitions are safeguarded by a global `@media (prefers-reduced-motion: reduce)` rule in `keyframes.css`.)*
 
 ---
 
-## 6. Banned Legacy Migration Tokens (Do Not Use)
+## 10. Migration reference
 
 Archived Fumadocs migration tokens must **never** appear in new or refactored code:
-- `--ap-action-primary` -> use `--ap-button-primary`
-- `--ap-action-primary-text` -> use `--ap-button-primary-foreground`
-- `--ap-action-emphasis` -> use `--ap-button-accent`
-- `--ap-action-emphasis-text` -> use `--ap-button-accent-foreground`
-- `--ap-bg-surface` / `--ap-bg-surface-subtle` / `--ap-bg-surface-dark` -> use `--ap-secondary-surface`, `--background`, or `--muted`
-- `--ap-border-subtle` -> use `--ap-border`
-- `--ap-focus` -> use `--ring`
-- `--ap-radius-md` / `--ap-radius-lg` / `--ap-radius-full` -> use `--ap-card-radius*`, `--ap-button-radius*`, base `--radius-*`, or Tailwind `rounded-full` for pills
-- `--ap-text-primary` / `--ap-text-secondary` / `--ap-text-muted` / `--ap-text-inverse` -> use `--foreground` or `--ap-muted-foreground`
-- `--ap-status-*` / `--ap-overlay-backdrop` -> require explicit design tokens; do not resurrect legacy names
+
+| Banned Legacy Token | Use Instead |
+| :--- | :--- |
+| `--ap-action-primary` | `--ap-button-primary` |
+| `--ap-action-primary-text` | `--ap-button-primary-foreground` |
+| `--ap-action-emphasis` | `--ap-button-accent` |
+| `--ap-action-emphasis-text` | `--ap-button-accent-foreground` |
+| `--ap-bg-surface` | `--ap-secondary-surface` or `--background` |
+| `--ap-bg-surface-subtle` | `--muted` |
+| `--ap-bg-surface-dark` | `--ap-secondary-surface` (`.dark`) |
+| `--ap-border-subtle` | `--ap-border` |
+| `--ap-focus` | `--ring` |
+| `--ap-radius-md` | `--ap-{card,button,pill,input}-radius-md` or `--radius-md` |
+| `--ap-radius-lg` | `--ap-{card,button,pill,input}-radius-lg` or `--radius-lg` |
+| `--ap-radius-full` | `--ap-{button,pill,input}-rounded` or Tailwind `rounded-full` |
+| `--ap-text-primary` | `--foreground` |
+| `--ap-text-secondary` | `--ap-muted-foreground` |
+| `--ap-text-muted` | `--ap-muted-foreground` |
+| `--ap-text-inverse` | `--primary-foreground` or surface `*-foreground` |
+| `--ap-status-*` | Explicit design tokens (do not resurrect legacy names) |
+| `--ap-overlay-backdrop` | Explicit design tokens (do not resurrect legacy names) |
