@@ -1,159 +1,14 @@
-# AGENTS.md — Repository Architecture & UI Guidelines
+# Component Organization & Architecture Guidelines
 
-This document defines the architectural rules, styling contract, and naming conventions for AI coding agents and contributors working in this repository. Follow these constraints strictly to prevent dependency drift, duplicated components, and broken multi-tenant theming.
+## 1. Purpose
 
----
+Establish a consistent component architecture that promotes clear ownership, predictable dependencies, intentional reuse and maintainability across the Booking Engine.
 
-## 1. Core UI Philosophy: Strict Isolation of Primitives
-
-Shadcn-style repositories tend to drift over time because true atomic primitives and massive composite widgets end up in the same flat folder, importing each other freely until no one knows where anything lives. To prevent this, this repo enforces a hard two-layer boundary:
-
-1. **Primitives (`src/primitives/`):** Truly atomic, single-concern building blocks (`button`, `input`, `badge`, `dialog`, etc.). Every primitive is a **single, self-contained `.tsx` file** with **zero local imports**.
-2. **Composites (`src/components/`):** Higher-level widgets (`calendar`, `data-table`, `combobox`, `command`, `sidebar`, `form`, etc.) that legitimately compose multiple primitives together.
-
-**One-way dependency rule:** `src/components/` and app code may import from `@primitives`. Files inside `src/primitives/` may **never** import from each other, from `src/components/`, or from any local utility/alias.
+Components must be organized according to their responsibility, scope and actual usage, rather than their visual complexity or size.
 
 ---
 
-## 2. Hard Rules for `src/primitives/`
-
-* **One File Per Primitive:** Each primitive lives in `src/primitives/<name>.tsx`. Do **not** create colocated `.css` files.
-* **Allowed Imports Only:**
-  * `react`
-  * External headless or icon packages when required (e.g., `@radix-ui/react-*`, `@base-ui-components/react`, `lucide-react`)
-* **Forbidden Imports (Enforced by ESLint `no-restricted-imports`):**
-  * Relative imports (`./*`, `../*`)
-  * Any local `@*` alias (`@primitives`, `@api`, `@data`, `@icons`, `@lib`, `@hooks`, `@types`, `@styles`, `@components`)
-  * Local helpers like `cn()` from `lib/utils` — concatenate Tailwind class strings inline instead: `[baseClasses, className].filter(Boolean).join(" ")`
-* **Self-Contained Props Over Micro-Imports:** Form controls (`Input`, `Textarea`, `NativeSelect`, etc.) must accept optional `label`, `description`, and `error` props directly—with automatic `React.useId()` wiring for `htmlFor`, `aria-invalid`, and `aria-describedby`—rather than importing a separate `Label` component.
-* **Tailwind CSS + State Attributes:** Style elements directly inside the `.tsx` file using Tailwind utility classes, arbitrary CSS variable references (e.g., `bg-[var(--ap-button-primary)]`), and standard HTML/ARIA/data state variants (`hover:`, `focus-visible:`, `disabled:`, `aria-[invalid=true]:`, `data-[state=open]:`, `data-[variant=...]:`).
-
----
-
-## 3. Barrel Exports & Standardized `@*` Path Aliases
-
-* `src/primitives/index.ts` is the canonical barrel file re-exporting every primitive (`export * from "./<name>";`).
-* Outside of `src/primitives/`, always import primitives from `@primitives` (never deep relative paths).
-* Keep all internal repository paths behind standardized `@*` aliases defined in `tsconfig.json` so moving folders later never requires rewriting imports:
-  * `@primitives` / `@primitives/*`
-  * `@components` / `@components/*`
-  * `@api` / `@api/*`
-  * `@data` / `@data/*`
-  * `@icons` / `@icons/*`
-  * `@lib` / `@lib/*`
-  * `@hooks` / `@hooks/*`
-  * `@types` / `@types/*`
-  * `@styles` / `@styles/*`
-
----
-
-## 4. Primitive vs. Composite Classification
-
-| Layer | Location | Examples |
-| :--- | :--- | :--- |
-| **Tier 1 — Atomic Primitives** | `src/primitives/` | `button`, `icon-button`, `toggle`, `link`, `input`, `textarea`, `checkbox`, `radio`, `radio-group`, `switch`, `slider`, `native-select`, `input-otp`, `label`, `badge`, `avatar`, `kbd`, `separator`, `skeleton`, `spinner`, `progress`, `aspect-ratio`, `image`, `code`, `box`, `card`, `stack`, `cluster`, `grid`, `scroll-area`, `collapsible`, `table` (semantic HTML only), `alert`, `empty` |
-| **Tier 2 — Standalone Headless / Overlay Primitives** | `src/primitives/` | `accordion`, `tabs`, `tooltip`, `hover-card`, `popover`, `dialog`, `alert-dialog`, `drawer`, `sheet`, `dropdown-menu`, `context-menu`, `select`, `toggle-group`, `resizable`, `breadcrumb`, `toast` |
-| **Tier 3 — Composites** | `src/components/` | `calendar`, `date-picker`, `combobox`, `command`, `data-table`, `pagination`, `carousel`, `menubar`, `navigation-menu`, `sidebar`, `form`, `input-group`, `button-group`, `chart`, `code-block`, `file-upload` |
-
----
-
-## 5. Multi-Tenant Theming & `--ap-*` Token Contract
-
-Themes are serialized per tenant at runtime by `serializeSysThemeCss` (`lib/theme-css.ts`), which emits `:root` and `.dark` CSS custom properties. **Never hardcode tenant colors, radii, or font families** without referencing these tokens.
-
-### Fonts
-| Role | Token |
-| :--- | :--- |
-| Body | `--ap-font-body` |
-| Headline | `--ap-font-headline` |
-| Subheading | `--ap-font-subheading` |
-| Button | `--ap-font-button` |
-| Label | `--ap-font-label` |
-| Eyebrow | `--ap-font-eyebrow` |
-| Number | `--ap-font-number` |
-
-### Buttons — Colors
-| Property | Primary | Secondary | Accent | Destructive | Outline | Disabled |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Background | `--ap-button-primary` | `--ap-button-secondary` | `--ap-button-accent` | `--ap-button-destructive` | `--ap-button-outline` | `--ap-button-disabled` |
-| Foreground | `--ap-button-primary-foreground` | `--ap-button-secondary-foreground` | `--ap-button-accent-foreground` | `--ap-button-destructive-foreground` | `--ap-button-outline-foreground` | `--ap-button-disabled-foreground` |
-| Border | — | — | — | — | `--ap-button-outline-border` | — |
-
-### Buttons — Dimensions
-| Property | Token |
-| :--- | :--- |
-| Padding | `--ap-button-padding` |
-| Icon padding | `--ap-button-icon-padding` |
-| Radius | `--ap-button-radius` |
-| Border width | `--ap-button-border-width` |
-
-### Inputs & Forms
-| Property | Token |
-| :--- | :--- |
-| Control height | `--ap-control-height` |
-| Control vertical padding | `--ap-control-py` |
-| Input padding | `--ap-input-padding` |
-| Input radius | `--ap-input-radius` |
-| Input border width | `--ap-input-border-width` |
-| Label gap | `--ap-form-label-gap` |
-| Row gap | `--ap-form-row-gap` |
-| Column gap | `--ap-form-column-gap` |
-
-### Cards, Surfaces & Layout
-| Property | Token |
-| :--- | :--- |
-| Card padding | `--ap-card-padding` |
-| Card padding (compact) | `--ap-card-padding-compact` |
-| Card radius | `--ap-card-radius` |
-| Card border width | `--ap-card-border-width` |
-| Border | `--ap-border` |
-| Section gap | `--ap-section-gap` |
-| Major section gap | `--ap-section-major-gap` |
-| Secondary surface | `--ap-secondary-surface` |
-| Secondary ink | `--ap-secondary-ink` |
-| Secondary hover strength | `--ap-secondary-hover-strength` |
-| List hover multiplier | `--ap-list-hover-multiplier` |
-| Muted foreground | `--ap-muted-foreground` |
-
-### Semantic Fallbacks
-| Role | Token |
-| :--- | :--- |
-| Background | `--background` |
-| Foreground | `--foreground` |
-| Primary | `--primary` |
-| Secondary | `--secondary` |
-| Accent | `--accent` |
-| Destructive | `--destructive` |
-| Muted | `--muted` |
-| Muted foreground | `--muted-foreground` |
-| Border | `--border` |
-| Input | `--input` |
-| Ring | `--ring` |
-| Radius | `--radius` |
-| Spacing | `--spacing` |
-
-> **Legacy Token Ban:** Do **not** use archived migration-only tokens (e.g., `--ap-action-primary`, `--ap-bg-surface`, `--ap-text-primary`).
-
----
-
-## 6. Agent Verification Checklist
-
-Before finishing any UI task, verify:
-1. New primitives live in `src/primitives/<name>.tsx` as a single file (no `.css` sibling).
-2. `src/primitives/index.ts` exports the new primitive.
-3. Zero restricted-import violations in `eslint.config.mjs` inside `src/primitives/`.
-4. All colors, radii, spacing, and fonts reference active `--ap-*` or semantic tokens so light and `.dark` tenant themes work automatically.
-5. Lint and TypeScript typecheck pass cleanly.
-
-
-
-# **Component Organization & Architecture Guidelines**
-
-## **1. Purpose**
-
-Establish a consistent component architecture that promotes clear ownership, predictable dependencies, intentional reuse and maintainability across the Booking Engine. Components must be organized according to their responsibility, scope and actual usage, rather than their visual complexity or size.
-
-## **2. Canonical Directory Structure**
+## 2. Canonical Directory Structure
 
 src/\
 └── components/\
@@ -172,7 +27,9 @@ src/\
 &#x20;   │   └── rooms/\
 &#x20;   └── primitives/
 
-## **3. Component Ownership**
+---
+
+## 3. Component Ownership
 
 | Directory       | Responsibility                                                             |
 | --------------- | -------------------------------------------------------------------------- |
@@ -184,7 +41,21 @@ src/\
 
 Every component must have one canonical location and one authoritative implementation.
 
-## **4. Primitive vs. Composite Classification**
+---
+
+## 4. Core UI Philosophy: Strict Isolation of Primitives
+
+Shadcn-style repositories tend to drift over time because true atomic primitives and massive composite widgets end up in the same flat folder, importing each other freely until no one knows where anything lives. To prevent this, this repo enforces a hard two-layer boundary:
+
+1. **Primitives (`src/primitives/`):** Truly atomic, single-concern building blocks (`button`, `input`, `badge`, `dialog`, etc.). Every primitive is a **single, self-contained `.tsx` file** with **zero local imports**.
+
+2. **Composites (`src/components/`):** Higher-level widgets (`calendar`, `data-table`, `combobox`, `command`, `sidebar`, `form`, etc.) that legitimately compose multiple primitives together.
+
+**One-way dependency rule:** `src/components/` and app code may import from `@primitives`. Files inside `src/primitives/` may **never** import from each other, from `src/components/`, or from any local utility/alias.
+
+---
+
+## 5. Primitive vs. Composite Classification**
 
 ### **Tier 1: Atomic Primitives**
 
@@ -238,11 +109,16 @@ Components that combine primitives or other shared components to provide more ad
 
 Tier 3 classification does not automatically require global placement. A composite exclusively supporting a specific page belongs within that page's directory.
 
-## **5. Global Components**
+
+---
+
+## 6. Global Components
 
 **Location:** `src/components/global/`
 
-Global components are non-primitive components shared between multiple pages. Unlike primitives, global components may contain application-specific presentation and booking-domain behavior.
+Global components are non-primitive components shared between multiple pages.
+
+Unlike primitives, global components may contain application-specific presentation and booking-domain behavior.
 
 ### **Global UI**
 
@@ -278,11 +154,15 @@ Examples:
 
 Shared validation schemas and non-visual business logic belong in the appropriate `lib/` directories, rather than inside form components.
 
-## **6. Layout Components**
+---
+
+## 7. Layout Components
 
 **Location:** `src/components/layouts/`
 
-Layouts define the structural arrangement of an application, page or content region. Their responsibilities include positioning, responsive behavior, spacing, content regions and structural composition.
+Layouts define the structural arrangement of an application, page or content region.
+
+Their responsibilities include positioning, responsive behavior, spacing, content regions and structural composition.
 
 | Example              | Responsibility                        |
 | -------------------- | ------------------------------------- |
@@ -291,13 +171,19 @@ Layouts define the structural arrangement of an application, page or content reg
 | `CheckoutLayout`     | Checkout content arrangement          |
 | `SingleColumnLayout` | Centered single-column presentation   |
 
-Layouts must not own page-specific business logic, API requests, reservation mutations or page-specific component implementations. Page-specific content should be supplied through children, slots or explicit component properties.
+Layouts must not own page-specific business logic, API requests, reservation mutations or page-specific component implementations.
 
-## **7. Page Components**
+Page-specific content should be supplied through children, slots or explicit component properties.
+
+--- 
+
+## 8. Page Components
 
 **Location:** `src/components/pages/{page}/`
 
-Components exclusively associated with a particular page must reside within that page's directory. This includes page entry components, sections, cards, dialogs, forms and supporting UI compositions that are not shared with other pages.
+Components exclusively associated with a particular page must reside within that page's directory.
+
+This includes page entry components, sections, cards, dialogs, forms and supporting UI compositions that are not shared with other pages.
 
 | Page directory  | Example components                                           |
 | --------------- | ------------------------------------------------------------ |
@@ -314,11 +200,18 @@ Component size, complexity or composition does not determine whether it belongs 
 
 **Page ownership takes precedence over composite classification.**
 
-## **8. Component Placement Decision**
+---
 
-## **9. Dependency Hierarchy**
+## 9. Component Placement Decision
 
-Components must follow a predictable, directional dependency model. Dependencies flow downward. Higher-level components may consume lower-level components directly.
+
+---
+
+## 10. Dependency Hierarchy
+
+Components must follow a predictable, directional dependency model.
+
+Dependencies flow downward. Higher-level components may consume lower-level components directly.
 
 | Consumer   | Primitives | Global | Layouts | Pages         |
 | ---------- | ---------- | ------ | ------- | ------------- |
@@ -331,7 +224,9 @@ Circular dependencies are prohibited at every level.
 
 Page components must never import components from another page directory.
 
-## **10. Component Promotion**
+---
+
+## 11. Component Promotion
 
 Components should be promoted to a shared location only when their reuse is established.
 
@@ -341,9 +236,15 @@ Components should be promoted to a shared location only when their reuse is esta
 | Global            | Identified as an application-agnostic primitive | Refactor and promote to `primitives/`      |
 | Page or global    | Responsibility is exclusively structural        | Relocate to `layouts/`                     |
 
-Promotion must preserve existing functionality, accessibility, styling and public component contracts. Do not duplicate a component to support another page. Extend its existing implementation through appropriate properties, variants or composition. Do not promote components based solely on anticipated future reuse.
+Promotion must preserve existing functionality, accessibility, styling and public component contracts.
 
-## **11. Naming Conventions**
+Do not duplicate a component to support another page. Extend its existing implementation through appropriate properties, variants or composition.
+
+Do not promote components based solely on anticipated future reuse.
+
+---
+
+## 12. Naming Conventions
 
 | Element                     | Convention         | Example                   |
 | --------------------------- | ------------------ | ------------------------- |
@@ -355,11 +256,17 @@ Promotion must preserve existing functionality, accessibility, styling and publi
 | Component property types    | PascalCase + Props | `ReservationSummaryProps` |
 | Barrel exports              | `index.ts`         | `global/ui/index.ts`      |
 
-Names must describe the component's responsibility rather than its current visual treatment or implementation history. Avoid ambiguous naming such as `NewCard`, `CustomButton`, `UpdatedLayout` or `RoomCardV2`.
+Names must describe the component's responsibility rather than its current visual treatment or implementation history.
 
-## **12. Imports and Barrel Exports**
+Avoid ambiguous naming such as `NewCard`, `CustomButton`, `UpdatedLayout` or `RoomCardV2`.
 
-Every component category and page directory must expose its public components through an appropriate `index.ts` barrel. Use the established `@components/*` alias for cross-directory component imports.
+---
+
+## 13. Imports and Barrel Exports
+
+Every component category and page directory must expose its public components through an appropriate `index.ts` barrel.
+
+Use the established `@components/*` alias for cross-directory component imports.
 
 ```typescript
 import { Button, Dialog } from "@components/primitives";
@@ -369,9 +276,29 @@ import { BookingLayout } from "@components/layouts";
 
 Deep imports that bypass public component exports are prohibited.
 
-Same-directory relative imports are permitted for internal implementation details. Components must not import from their own barrel when doing so creates circular dependencies. Barrel exports must be deliberate. Internal implementation details should not automatically become public exports.
+Same-directory relative imports are permitted for internal implementation details. Components must not import from their own barrel when doing so creates circular dependencies.
 
-## **13. Design System Requirements**
+* `src/primitives/index.ts` is the canonical barrel file re-exporting every primitive (`export * from "./<name>";`).
+* Outside of `src/primitives/`, always import primitives from `@primitives` (never deep relative paths).
+
+Keep all internal repository paths behind standardized `@*` aliases defined in `tsconfig.json` so moving folders later never requires rewriting imports:
+
+  * `@primitives` / `@primitives/*`
+  * `@components` / `@components/*`
+  * `@api` / `@api/*`
+  * `@data` / `@data/*`
+  * `@icons` / `@icons/*`
+  * `@lib` / `@lib/*`
+  * `@hooks` / `@hooks/*`
+  * `@types` / `@types/*`
+  * `@styles` / `@styles/*`
+
+
+Barrel exports must be deliberate. Internal implementation details should not automatically become public exports.
+
+---
+
+## 14. Design System Requirements
 
 All component tiers must consume the established design system and semantic design tokens.
 
@@ -387,9 +314,13 @@ All component tiers must consume the established design system and semantic desi
 | Responsive behavior | Established responsive conventions                       |
 | Accessibility       | Semantic HTML, keyboard interaction and focus management |
 
-Primitives must not contain property-specific styling, tenant-specific content or booking-specific business rules. Application components may apply contextual styling through approved semantic tokens and component variants.
+Primitives must not contain property-specific styling, tenant-specific content or booking-specific business rules.
 
-## **14. Separation of Responsibilities**
+Application components may apply contextual styling through approved semantic tokens and component variants.
+
+---
+
+## 15. Separation of Responsibilities
 
 The `components/` directory is reserved for visual components and their presentation-specific behavior.
 
@@ -410,7 +341,9 @@ Components should consume these resources rather than introduce duplicate implem
 
 Do not create standalone `config/` or `state/` directories. Classify configuration and state-related files according to their actual responsibilities within `lib/` or `types/`.
 
-## **15. Component Migration Requirements**
+---
+
+## 16. Component Migration Requirements
 
 When migrating components from `OLD` to `NEW`, the implementing agent must:
 
@@ -427,7 +360,9 @@ When migrating components from `OLD` to `NEW`, the implementing agent must:
 
 The legacy directory structure is not authoritative. Existing components must be classified according to their responsibilities before being introduced into `NEW`.
 
-## **16. Mandatory Architecture Rules**
+---
+
+## 17. Mandatory Architecture Rules
 
 * Every component has one canonical implementation.
 * All visual components reside within components/.
@@ -441,5 +376,4 @@ The legacy directory structure is not authoritative. Existing components must be
 * Components consume the established design system.
 * No speculative abstractions or duplicate implementations.
 * No automatic component deletion or export removal.
-
-These requirements apply to all newly created, migrated and modified Booking Engine components.
+* These requirements apply to all newly created, migrated and modified Booking Engine components.
