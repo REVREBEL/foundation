@@ -28,7 +28,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  text-transform: var(--ap-button-case, uppercase);
+  text-transform: var(--ap-button-case);
   padding-top: var(--ap-button-ptb);
   padding-bottom: var(--ap-button-ptb);
   padding-inline: var(--ap-button-plr);
@@ -43,7 +43,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  text-transform: var(--ap-button-case, uppercase);
+  text-transform: var(--ap-button-case);
   padding-top: var(--ap-button-ptb-xs);
   padding-bottom: var(--ap-button-ptb-xs);
   padding-inline: var(--ap-button-plr-xs);
@@ -58,7 +58,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  text-transform: var(--ap-button-case, uppercase);
+  text-transform: var(--ap-button-case);
   padding-top: var(--ap-button-ptb-sm);
   padding-bottom: var(--ap-button-ptb-sm);
   padding-inline: var(--ap-button-plr-sm);
@@ -73,7 +73,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  text-transform: var(--ap-button-case, uppercase);
+  text-transform: var(--ap-button-case);
   padding-top: var(--ap-button-ptb-md);
   padding-bottom: var(--ap-button-ptb-md);
   padding-inline: var(--ap-button-plr-md);
@@ -88,7 +88,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  text-transform: var(--ap-button-case, uppercase);
+  text-transform: var(--ap-button-case);
   padding-top: var(--ap-button-ptb-lg);
   padding-bottom: var(--ap-button-ptb-lg);
   padding-inline: var(--ap-button-plr-lg);
@@ -103,7 +103,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
-  text-transform: var(--ap-button-case, uppercase);
+  text-transform: var(--ap-button-case);
   padding-top: var(--ap-button-ptb-xl);
   padding-bottom: var(--ap-button-ptb-xl);
   padding-inline: var(--ap-button-plr-xl);
@@ -128,24 +128,28 @@
 
 @utility pill-xs {
   font-size: var(--ap-pill-font-size-xs);
+  border-radius: var(--ap-pill-radius-xs);
   padding-block: var(--ap-pill-ptb-xs);
   padding-inline: var(--ap-pill-plr-xs);
 }
 
 @utility pill-sm {
   font-size: var(--ap-pill-font-size-sm);
+  border-radius: var(--ap-pill-radius-sm);
   padding-block: var(--ap-pill-ptb-sm);
   padding-inline: var(--ap-pill-plr-sm);
 }
 
 @utility pill-default {
   font-size: var(--ap-pill-font-size);
+  border-radius: var(--ap-pill-radius);
   padding-block: var(--ap-pill-ptb);
   padding-inline: var(--ap-pill-plr);
 }
 
 @utility pill-lg {
   font-size: var(--ap-pill-font-size-lg);
+  border-radius: var(--ap-pill-radius-lg);
   padding-block: var(--ap-pill-ptb-lg);
   padding-inline: var(--ap-pill-plr-lg);
 }
@@ -398,7 +402,7 @@
   padding-block: var(--ap-input-ptb);
   padding-inline: var(--ap-input-plr);
   color: var(--foreground);
-  font-size: var(--text-sm);
+  font-size: var(--ap-input-font-size);
   line-height: 1.5;
   box-shadow: var(--ap-shadow-2xs);
   transition: border-color 160ms ease, box-shadow 160ms ease;

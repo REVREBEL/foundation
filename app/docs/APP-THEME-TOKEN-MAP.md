@@ -21,7 +21,7 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | **Font Inputs** | `--font-display`, `--font-sans`, `--font-serif`, `--font-mono`, `--font-blockquote`, `--font-emoji`, `--font-accent` | Mapped to `--ap-font-*` application roles in `theme-calculations.css`. |
 | **Typography Knobs** | `--heading-base-size`, `--body-base-size`, `--body-ratio`, `--heading-ratio`, `--heading-zoom`, `--tracking-normal` | Controlled via `:root` / scoped container `data-*` attributes and user zoom preferences (`--body-ratio` drives `--text-size-xxs..xl`). |
 | **Base Radius Scale** | `--radius`, `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-3xl`, `--radius-4xl` | Individually editable; defaults derive from `--radius` (`14px`) so paste-in shadcn themes work out of the box. |
-| **Surface Radius Multipliers** | `--ratio-card`, `--ratio-button`, `--ratio-input` | Optional multipliers (default `1`) applied in `theme-calculations.css` to derive `--ap-card-radius-*`, `--ap-button-radius-*`, and `--ap-input-radius`. |
+| **Surface Radius Multipliers** | `--ratio-card`, `--ratio-button`, `--ratio-pill`, `--ratio-input` | Optional multipliers (`1` default, `--ratio-pill: 999` for full pills) applied in `theme-calculations.css` to derive `--ap-{card,button,pill,input}-radius-xs..xl`. |
 | **Spatial, Density & Padding Multipliers** | `--spacing`, `--density`, `--control-scale`, `--button-step-ratio`, `--ratio-card-ptb`, `--ratio-card-plr`, `--ratio-button-ptb`, `--ratio-button-plr`, `--ratio-pill-ptb`, `--ratio-pill-plr`, `--ratio-input-ptb`, `--ratio-input-plr` | Base unit (`0.25rem`), master density (`1`), control scale (`1`), button step (`1.125`), and per-surface vertical (`ptb`) / horizontal (`plr`) padding multipliers. |
 | **Border Widths & Multipliers** | `--border-width`, `--ratio-card-border`, `--ratio-input-border`, `--ratio-button-border` | Base border width (`1px`) and per-surface border multipliers (`--ratio-button-border: 2` for `2px` controls). |
 | **Shadow Primary Knobs** | `--shadow-distance`, `--shadow-blur`, `--shadow-color`, `--shadow-opacity` | Two primary geometry knobs (`distance`, `blur`) plus color & opacity (`0.14` light / `0.30` dark) driving the full `--ap-shadow-*` elevation ladder. |
@@ -58,6 +58,7 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | `--text-size-xxs` .. `--text-size-xl` | `clamp(..., var(--body-base-size) */ var(--body-ratio)^n, ...)` | `text-xxs` .. `text-xl` | Fluid UI text scale derived from `--body-base-size` and `--body-ratio`. |
 | `--ap-button-font-ratio`, `--ap-button-font-size-xs` .. `xl` | `calc(var(--text-xs..xl) * var(--ap-button-font-ratio))` | — | Button font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.btn*`). |
 | `--ap-pill-font-ratio`, `--ap-pill-font-size-xs` .. `lg` | `calc(var(--text-xxs..base) * var(--ap-pill-font-ratio))` | — | Pill font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.pill-*`). |
+| `--ap-input-font-ratio`, `--ap-input-font-size-xs` .. `xl` | `calc(var(--text-xs..xl) * var(--ap-input-font-ratio))` | — | Input font sizes consuming Tailwind `--text-*` directly (`utilities.css` `.checkout-field`). |
 | `--ap-heading-font-size-xs` .. `xl` | `clamp(..., base * ratio^n * zoom, ...)` | `text-ap-h-xs` .. `text-ap-h-xl` | Responsive, zoom-aware modular heading steps. |
 | `--ap-body-font-size` | `var(--body-base-size)` | `text-ap-body` | Base editorial/body font size. |
 | `--ap-eyebrow-min-size` | `0.75rem` | — | Hard legibility floor for eyebrows (`max(min, headline / 2)`). |
@@ -74,7 +75,8 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | :--- | :--- | :--- | :--- |
 | `--ap-card-radius-xs` .. `xl` (incl. `--ap-card-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-card, 1)))` | `rounded-card-xs` .. `rounded-card-xl`, `rounded-card`, `rounded-card-media` | Card container & media radii. |
 | `--ap-button-radius-xs` .. `xl` (incl. `--ap-button-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-button, 1)))` | `rounded-control-xs` .. `rounded-control-xl`, `rounded-control` | Button & control corner radii. |
-| `--ap-input-radius` | `max(0px, calc(var(--radius) * var(--ratio-input, 1)))` | — | Input, select, and textarea corner radius. |
+| `--ap-pill-radius-xs` .. `xl` (incl. `--ap-pill-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-pill, 999)))` | `rounded-pill-xs` .. `rounded-pill-xl`, `rounded-pill` | Pill & badge radii (defaults to full pill; scales to `--radius-*` when `--ratio-pill: 1`). |
+| `--ap-input-radius-xs` .. `xl` (incl. `--ap-input-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-input, 1)))` | `rounded-input-xs` .. `rounded-input-xl`, `rounded-input` | Input, select, and textarea corner radii. |
 | Base & Structural Radii | Mapped from `--radius-xs`..`4xl` | `rounded-xs`..`rounded-4xl`, `rounded-panel-*`, `rounded-modal-*`, `rounded-hairline` (`2px`), `rounded-field` (`5px`), `rounded-xl2` (`1rem`) | Standard Tailwind, panel, modal, and fixed micro-radii. |
 
 ### Derived Shadow Ladder (`theme-calculations.css`)
@@ -102,10 +104,10 @@ This document is the **single canonical dictionary** of CSS custom properties in
 ### Padding (`card`, `button`, `pill`, `input` × `ptb` / `plr`), Borders & Layout (`theme-calculations.css`)
 | Application Token | Mapping / Formula | Purpose |
 | :--- | :--- | :--- |
-| `--ap-card-ptb`, `--ap-card-plr` | `calc(var(--spacing) * var(--density) * 9 * var(--ratio-card-ptb/plr))` | Card top/bottom (`ptb`) and left/right (`plr`) padding (`--ap-card-padding` shorthand). |
+| `--ap-card-ptb`, `--ap-card-plr` | `calc(var(--spacing) * var(--density) * 8 * var(--ratio-card-ptb/plr))` | Card top/bottom (`ptb`) and left/right (`plr`) padding (`--ap-card-padding` shorthand). |
 | `--ap-card-ptb-compact`, `--ap-card-plr-compact` | `calc(var(--spacing) * var(--density) * 3 * var(--ratio-card-ptb/plr))` | Compact card `ptb` / `plr` padding (`--ap-card-padding-compact` shorthand). |
-| `--ap-button-ptb-xs` .. `xl`, `--ap-button-plr-xs` .. `xl` | `calc(var(--_ctrl-unit) * step * var(--ratio-button-ptb/plr))` | Equalized button `ptb` / `plr` padding ladder consumed by `.btn` / `.btn-xs..xl` (`--ap-button-padding` shorthand, `--ap-button-icon-padding`). |
-| `--ap-pill-ptb-xs` .. `lg`, `--ap-pill-plr-xs` .. `lg` | `calc(var(--_ctrl-unit) * step * var(--ratio-pill-ptb/plr))` | Equalized pill `ptb` / `plr` padding ladder consumed by `.pill-xs..lg`. |
+| `--ap-button-ptb-xs` .. `xl`, `--ap-button-plr-xs` .. `xl` | `calc(var(--_ctrl-unit) * step * var(--ratio-button-ptb/plr))` | Tailwind-scale button `ptb` / `plr` padding ladder (`2/3`, `2.5/3.5`, `2.5/4`, `3/4`, `3.5/5`, `4/6`) consumed by `.btn` / `.btn-xs..xl`. |
+| `--ap-pill-ptb-xs` .. `lg`, `--ap-pill-plr-xs` .. `lg` | `calc(var(--_ctrl-unit) * step * var(--ratio-pill-ptb/plr))` | Tailwind-scale pill `ptb` / `plr` padding ladder (`0.5/2`, `1/2.5`, `1.5/3.5`, `2/4`) consumed by `.pill-xs..lg`. |
 | `--ap-input-ptb`, `--ap-input-plr` | `calc(var(--_space-unit) * 2/3 * var(--ratio-input-ptb/plr))` | Input `ptb` / `plr` padding (`--ap-input-padding` shorthand, `--ap-control-py`). |
 | `--ap-card-border-width`, `--ap-input-border-width`, `--ap-button-border-width`, `--ap-button-border-width-lg` | `calc(var(--border-width) * var(--ratio-*-border))` | Derived surface border widths (consumed directly by `.btn*` and `.checkout-field` in `utilities.css`). |
 | `--ap-control-height` | `calc(var(--spacing) * var(--density) * 10)` | Target height for inputs, selects, toggles, and aligned toolbars. |

@@ -101,6 +101,7 @@
   /* Optional Surface Radius Multipliers */
   --ratio-card: 1;
   --ratio-button: 1;
+  --ratio-pill: 999;
   --ratio-input: 1;
 
   /* Base Spatial, Density & Padding Multipliers (ptb = top/bottom, plr = left/right) */
