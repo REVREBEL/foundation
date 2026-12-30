@@ -118,6 +118,11 @@
   --ap-input-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-input, 1)));
   --ap-input-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-input, 1)));
 
+  /* Full-Pill Rounded Tokens (Button, Pill, Input — Card excluded) */
+  --ap-button-rounded: 9999px;
+  --ap-pill-rounded: 9999px;
+  --ap-input-rounded: 9999px;
+
   /* Derived Shadow Ladder (driven by 2 primary knobs: --shadow-distance & --shadow-blur) */
   --_sd: var(--shadow-distance);
   --_sb: var(--shadow-blur);
@@ -395,6 +400,14 @@
   --text-ap-body: var(--ap-body-font-size);
 
   /* Surface Radii (driven by theme-base.css --radius-* & --ratio-*) */
+  --radius-button-xs: var(--ap-button-radius-xs);
+  --radius-button-sm: var(--ap-button-radius-sm);
+  --radius-button: var(--ap-button-radius);
+  --radius-button-md: var(--ap-button-radius-md);
+  --radius-button-lg: var(--ap-button-radius-lg);
+  --radius-button-xl: var(--ap-button-radius-xl);
+  --radius-button-rounded: var(--ap-button-rounded);
+
   --radius-control-xs: var(--ap-button-radius-xs);
   --radius-control-sm: var(--ap-button-radius-sm);
   --radius-control: var(--ap-button-radius);
@@ -416,6 +429,7 @@
   --radius-pill-md: var(--ap-pill-radius-md);
   --radius-pill-lg: var(--ap-pill-radius-lg);
   --radius-pill-xl: var(--ap-pill-radius-xl);
+  --radius-pill-rounded: var(--ap-pill-rounded);
 
   --radius-input-xs: var(--ap-input-radius-xs);
   --radius-input-sm: var(--ap-input-radius-sm);
@@ -423,6 +437,7 @@
   --radius-input-md: var(--ap-input-radius-md);
   --radius-input-lg: var(--ap-input-radius-lg);
   --radius-input-xl: var(--ap-input-radius-xl);
+  --radius-input-rounded: var(--ap-input-rounded);
 
   --radius-panel-xs: var(--radius-xl);
   --radius-panel-sm: var(--radius-2xl);

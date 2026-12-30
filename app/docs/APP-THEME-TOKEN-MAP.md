@@ -74,9 +74,10 @@ This document is the **single canonical dictionary** of CSS custom properties in
 | Token Group | Formula | Tailwind Utilities (`@theme inline`) | Purpose |
 | :--- | :--- | :--- | :--- |
 | `--ap-card-radius-xs` .. `xl` (incl. `--ap-card-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-card, 1)))` | `rounded-card-xs` .. `rounded-card-xl`, `rounded-card`, `rounded-card-media` | Card container & media radii. |
-| `--ap-button-radius-xs` .. `xl` (incl. `--ap-button-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-button, 1)))` | `rounded-control-xs` .. `rounded-control-xl`, `rounded-control` | Button & control corner radii. |
+| `--ap-button-radius-xs` .. `xl` (incl. `--ap-button-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-button, 1)))` | `rounded-button-xs` .. `rounded-button-xl`, `rounded-button`, `rounded-control*` | Button & control corner radii. |
 | `--ap-pill-radius-xs` .. `xl` (incl. `--ap-pill-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-pill, 999)))` | `rounded-pill-xs` .. `rounded-pill-xl`, `rounded-pill` | Pill & badge radii (defaults to full pill; scales to `--radius-*` when `--ratio-pill: 1`). |
 | `--ap-input-radius-xs` .. `xl` (incl. `--ap-input-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-input, 1)))` | `rounded-input-xs` .. `rounded-input-xl`, `rounded-input` | Input, select, and textarea corner radii. |
+| `--ap-button-rounded`, `--ap-pill-rounded`, `--ap-input-rounded` | `9999px` | `rounded-button-rounded`, `rounded-pill-rounded`, `rounded-input-rounded` (`btn-rounded`, `pill-rounded`, `input-rounded`) | Full-pill rounded modifiers for Button, Pill, and Input (Card intentionally excluded). |
 | Base & Structural Radii | Mapped from `--radius-xs`..`4xl` | `rounded-xs`..`rounded-4xl`, `rounded-panel-*`, `rounded-modal-*`, `rounded-hairline` (`2px`), `rounded-field` (`5px`), `rounded-xl2` (`1rem`) | Standard Tailwind, panel, modal, and fixed micro-radii. |
 
 ### Derived Shadow Ladder (`theme-calculations.css`)

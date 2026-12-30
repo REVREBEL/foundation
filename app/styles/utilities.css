@@ -154,6 +154,11 @@
   padding-inline: var(--ap-pill-plr-lg);
 }
 
+/* Full-pill rounded modifiers (Button, Pill, Input — Card excluded) */
+@utility btn-rounded   { border-radius: var(--ap-button-rounded); }
+@utility pill-rounded  { border-radius: var(--ap-pill-rounded); }
+@utility input-rounded { border-radius: var(--ap-input-rounded); }
+
 /* ==========================================================================
    LAYER B: SWITCHABLE COLOR SCHEMES (Namespaced --_ctrl-* vars to avoid shadowing global --border/--muted)
    ========================================================================== */
