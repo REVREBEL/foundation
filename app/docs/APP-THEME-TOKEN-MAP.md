@@ -3,74 +3,115 @@
 This document is the **single canonical dictionary** of CSS custom properties in the system. No other Markdown document should duplicate full token tables.
 
 ## Layer Separation
-1. **Editable Base Inputs (`src/styles/theme-base.css` & `serializeSysThemeCss`):** Raw semantic colors, `--radius`, `--spacing`, the four font slots, and baseline typography knobs.
-2. **Derived Application Tokens (`src/styles/theme-calculations.css`):** Immutable `--ap-*` aliases, `color-mix()` interactive states, `calc()` spacing dimensions, and modular typography scale math.
+1. **Palette & Tailwind Color Guardrail (`app/styles/colors.css`):** Derives 50–950 OKLCH ramps (`*-muted = *-50`, `*-fade = *-200`) from base seeds and locks Tailwind to approved tokens (`--color-*: initial;`).
+2. **Editable Base Inputs (`app/styles/theme-base.css` & `serializeSysThemeCss`):** Raw `:root` and `.dark` shadcn-compatible inputs ONLY (palette seeds, semantic colors, charts, sidebar, font slots, typography knobs, base `--radius-*` scale, optional `--ratio-*` surface multipliers, `--spacing`, control scale, and shadow primary knobs).
+3. **Derived Application Tokens (`app/styles/theme-calculations.css`):** Immutable `--ap-*` tokens that always consume base inputs via `calc()`, `clamp()`, `max()`, `color-mix(in oklch, ...)`, and `oklch(from ...)`, plus `@layer components` guardrails (`.type-lockup`, toolbars) and consolidated `@theme inline` scales.
+4. **Control & Utility Engine (`app/styles/utilities.css` & `app/styles/keyframes.css`):** Composable button/pill size utilities (`btn-*`, `pill-*`), variant/state layer (`control-filled`/`outline`/`translucent`/`transparent`), switchable color schemes (`control-color-*`), and `@theme` keyframe animations with `prefers-reduced-motion` guardrails.
 
 ---
 
-## 1. Base Theme Inputs (Serialized Per Tenant)
+## 1. Base Theme Inputs (`theme-base.css`, Serialized Per Tenant)
 
 | Category | Tokens | Notes |
 | :--- | :--- | :--- |
-| **Semantic Colors** | `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--accent`, `--accent-foreground`, `--destructive`, `--destructive-foreground`, `--muted`, `--muted-foreground`, `--border`, `--input`, `--ring` | Emitted for both `:root` and `.dark`. |
-| **Spatial Scales** | `--radius`, `--spacing` | Base corner radius and dimensional unit (`calc(var(--spacing) * N)`). |
-| **Font Inputs** | `--font-display`, `--font-sans`, `--font-serif`, `--font-mono` | Mapped to application roles in `theme-calculations.css`. |
-| **Typography Knobs** | `--heading-base-size`, `--body-base-size`, `--heading-ratio`, `--heading-zoom` | Controlled via `:root` / container `data-*` attributes and user zoom preferences. |
+| **Palette Seeds** *(placeholder)* | `--mist-base`, `--ash-base`, `--paper-base`, `--alpine-linen-base`, `--nude-ember-base`, `--bandana-red-base`, `--oxblood-base`, `--oxidized-teal-base`, `--lake-forest-base`, `--lodge-yellow-base`, `--whiskey-sour-base`, `--copper-base`, `--cowboy-umber-base`, `--smoke-base` | Each feeds `--<name>-500` in `colors.css` to derive its full 50–950 OKLCH ramp. |
+| **Semantic Colors** | `--background`, `--foreground`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--accent`, `--accent-foreground`, `--destructive`, `--destructive-foreground`, `--muted`, `--muted-foreground`, `--border`, `--input`, `--ring` | Emitted for both `:root` (`color-scheme: light`) and `.dark` (`color-scheme: dark`). |
+| **Charts** | `--chart-1`, `--chart-2`, `--chart-3`, `--chart-4`, `--chart-5` | Data visualization series colors. |
+| **Sidebar** | `--sidebar`, `--sidebar-foreground`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-accent`, `--sidebar-accent-foreground`, `--sidebar-border`, `--sidebar-ring` | Defined on `:root` (`lake-forest`) and intentionally preserved in `.dark`. |
+| **Font Inputs** | `--font-display`, `--font-sans`, `--font-serif`, `--font-mono`, `--font-blockquote`, `--font-emoji`, `--font-accent` | Mapped to `--ap-font-*` application roles in `theme-calculations.css`. |
+| **Typography Knobs** | `--heading-base-size`, `--body-base-size`, `--heading-ratio`, `--heading-zoom`, `--tracking-normal` | Controlled via `:root` / scoped container `data-*` attributes and user zoom preferences. |
+| **Base Radius Scale** | `--radius`, `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-3xl`, `--radius-4xl` | Individually editable; defaults derive from `--radius` (`14px`) so paste-in shadcn themes work out of the box. |
+| **Surface Radius Multipliers** | `--ratio-card`, `--ratio-button`, `--ratio-input` | Optional multipliers (default `1`) applied in `theme-calculations.css` to derive `--ap-card-radius-*`, `--ap-button-radius-*`, and `--ap-input-radius`. |
+| **Spatial & Control Multipliers** | `--spacing`, `--control-scale`, `--button-step-ratio` | Base dimensional unit (`0.25rem`), global `btn-*`/`pill-*` scale multiplier (`1`), and button size step ratio (`1.125`). |
+| **Shadow Primary Knobs** | `--shadow-distance`, `--shadow-blur`, `--shadow-color`, `--shadow-opacity` | Two primary geometry knobs (`distance`, `blur`) plus color & opacity (`0.14` light / `0.30` dark) driving the full `--ap-shadow-*` elevation ladder. |
 
 ---
 
-## 2. Typography Role & Scale Tokens
+## 2. Color Palette & Tailwind Mapping (`colors.css`)
+
+- **Guardrail:** `@theme inline` declares `--color-*: initial;` to disable default Tailwind palettes.
+- **Ramp Contract:** Every multi-stop palette exposes `--<name>` (`500`), `--<name>-50` through `--<name>-950`, `--<name>-muted` (`*-50`), and `--<name>-fade` (`*-200`), mapped into Tailwind as `--color-<name>*`. Single-stop neutrals (`--mist`, `--ash`) expose `--color-mist` and `--color-ash`.
+- **Semantic Tailwind Mappings:** `--color-background`, `--color-foreground`, `--color-card`, `--color-card-foreground`, `--color-popover`, `--color-popover-foreground`, `--color-primary`, `--color-primary-foreground`, `--color-secondary`, `--color-secondary-foreground`, `--color-accent`, `--color-accent-foreground`, `--color-destructive`, `--color-destructive-foreground`, `--color-muted`, `--color-muted-foreground`, `--color-border`, `--color-input`, `--color-ring`, `--color-chart-1`..`5`, and `--color-sidebar*`.
+
+---
+
+## 3. Typography Role, Scale & Tracking Tokens (`theme-calculations.css`)
 
 ### Font Family Roles
-| Application Token | Source Mapping | Purpose |
-| :--- | :--- | :--- |
-| `--ap-font-body` | `var(--font-sans)` | Body copy font. |
-| `--ap-font-headline` | `var(--font-display)` | Headline / display font. |
-| `--ap-font-subheading` | `var(--font-serif)` | Subheading font. |
-| `--ap-font-button` | `var(--font-serif)` | Button label font. |
-| `--ap-font-label` | `var(--font-serif)` | Form and interface label font. |
-| `--ap-font-eyebrow` | `var(--font-mono)` | Eyebrow / kicker font. |
-| `--ap-font-number` | `var(--font-mono)` | Numeric / tabular data font. |
+| Application Token | Source Mapping | Tailwind Utilities (`@theme inline`) | Purpose |
+| :--- | :--- | :--- | :--- |
+| `--ap-font-body` | `var(--font-sans)` | `font-sans`, `font-body`, `font-ap-body` | Body copy font. |
+| `--ap-font-headline` | `var(--font-display)` | `font-display`, `font-headline`, `font-heading`, `font-ap-headline` | Headline / display font. |
+| `--ap-font-subheading` | `var(--font-serif)` | `font-serif`, `font-subheading`, `font-ap-subheading` | Subheading font. |
+| `--ap-font-button` | `var(--font-serif)` | `font-button`, `font-ap-button` | Button label font. |
+| `--ap-font-label` | `var(--font-serif)` | `font-label`, `font-ap-label` | Form and interface label font. |
+| `--ap-font-eyebrow` | `var(--font-mono)` | `font-mono`, `font-eyebrow`, `font-ap-eyebrow` | Eyebrow / kicker font. |
+| `--ap-font-number` | `var(--font-mono)` | `font-number`, `font-ap-number` | Numeric / tabular data font. |
+| `--ap-font-blockquote` | `var(--font-blockquote)` | `font-blockquote` | Editorial pull-quote / script face. |
+| `--ap-font-emoji` | `var(--font-emoji)` | `font-emoji` | Emoji font stack. |
+| `--ap-font-accent` | `var(--font-accent)` | `font-accent` | Specialty brand accent face. |
 
-### Modular Scale & Role Styling
-| Application Token / Attribute | Mapping / Formula | Purpose |
-| :--- | :--- | :--- |
-| `--ap-heading-font-size-xs` .. `xl` | `clamp(..., base * ratio^n * zoom, ...)` | Responsive, zoom-aware heading steps (`text-ap-h-xs` .. `text-ap-h-xl`). |
-| `--ap-body-font-size` | `var(--body-base-size)` | Base editorial/body font size (`text-ap-body`). |
-| `--ap-eyebrow-min-size` | `0.75rem` | Hard legibility floor for eyebrows (`<= headline / 2`). |
-| `--ap-<role>-weight` | `400` \| `600` \| `700` | Driven by `data-<role>-weight="normal\|semibold\|bold"` (`eyebrow`, `headline`, `subhead`, `body`). |
-| `--ap-<role>-case` | `lowercase` \| `none` \| `uppercase` | Driven by `data-<role>-case="lower\|normal\|title\|upper"`. (`title` sets CSS `none` and formats via JS `toTitleCase`). |
+### Fluid UI Scale, Modular Headings & Role Styling
+| Token / Attribute | Mapping / Formula | Tailwind Utilities | Purpose |
+| :--- | :--- | :--- | :--- |
+| `--text-size-xxs` .. `--text-size-xl` | `clamp(...)` (`--text-size-base: var(--body-base-size)`) | `text-xxs` .. `text-xl` | Fluid UI text scale for controls and body copy. |
+| `--ap-heading-font-size-xs` .. `xl` | `clamp(..., base * ratio^n * zoom, ...)` | `text-ap-h-xs` .. `text-ap-h-xl` | Responsive, zoom-aware modular heading steps. |
+| `--ap-body-font-size` | `var(--body-base-size)` | `text-ap-body` | Base editorial/body font size. |
+| `--ap-eyebrow-min-size` | `0.75rem` | — | Hard legibility floor for eyebrows (`max(min, headline / 2)`). |
+| `--ap-<role>-weight` | `400` \| `600` \| `700` | — | Driven by `data-<role>-weight="normal\|semibold\|bold"` on `:root` or preview container (`eyebrow`, `headline`, `subhead`, `body`). |
+| `--ap-<role>-case` | `lowercase` \| `none` \| `uppercase` | — | Driven by `data-<role>-case="lower\|normal\|title\|upper"` (`eyebrow`, `headline`, `subhead`, `body`, `button`; `--ap-button-case` defaults to `uppercase` and applies universally inside `btn*` utilities). |
+| `--ap-tracking-tighter` .. `widest` | `calc(var(--tracking-normal) +/- offset)` | `tracking-tighter` .. `tracking-widest` | Letter-spacing scale derived from `--tracking-normal`. |
 
 ---
 
-## 3. Buttons, Controls & Surface Tokens
+## 4. Radii, Elevation (Shadows), Buttons, Controls & Surface Tokens
 
-### Buttons — Colors & States
+### Derived Radii (`theme-calculations.css` & `utilities.css`)
+| Token Group | Formula | Tailwind Utilities (`@theme inline`) | Purpose |
+| :--- | :--- | :--- | :--- |
+| `--ap-card-radius-xs` .. `xl` (incl. `--ap-card-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-card, 1)))` | `rounded-card-xs` .. `rounded-card-xl`, `rounded-card`, `rounded-card-media` | Card container & media radii. |
+| `--ap-button-radius-xs` .. `xl` (incl. `--ap-button-radius`) | `max(0px, calc(var(--radius-*) * var(--ratio-button, 1)))` | `rounded-control-xs` .. `rounded-control-xl`, `rounded-control` | Button & control corner radii. |
+| `--ap-input-radius` | `max(0px, calc(var(--radius) * var(--ratio-input, 1)))` | — | Input, select, and textarea corner radius. |
+| `--radius-btn-xs` .. `xl` (incl. `--radius-btn`) | `calc(var(--ap-button-radius-*) * var(--control-scale, 1))` | — | Live button radii consumed by `.btn` / `.btn-xs`..`.btn-xl` in `utilities.css`. |
+| Base & Structural Radii | Mapped from `--radius-xs`..`4xl` | `rounded-xs`..`rounded-4xl`, `rounded-panel-*`, `rounded-modal-*`, `rounded-hairline` (`2px`), `rounded-field` (`5px`), `rounded-xl2` (`1rem`) | Standard Tailwind, panel, modal, and fixed micro-radii. |
+
+### Derived Shadow Ladder (`theme-calculations.css`)
+| Application Token | Tailwind Utility | Formula Basis |
+| :--- | :--- | :--- |
+| `--ap-shadow-2xs`, `--ap-shadow-xs` | `shadow-2xs`, `shadow-xs` | Single ambient layer scaled from `--shadow-distance` (`0.5×`) & `--shadow-blur` (`0.25×` / `0.5×`). |
+| `--ap-shadow-sm`, `--ap-shadow`, `--ap-shadow-md`, `--ap-shadow-lg`, `--ap-shadow-xl` | `shadow-sm`, `shadow`, `shadow-md`, `shadow-lg`, `shadow-xl` | Dual key + ambient layers (`oklch(from var(--shadow-color) ...)`) scaling cleanly from `--shadow-distance` & `--shadow-blur` (setting `--shadow-blur: 0px` produces hard-offset shadows). |
+| `--ap-shadow-2xl`, `--ap-shadow-card`, `--ap-shadow-float` | `shadow-2xl`, `shadow-card`, `shadow-float` | Deep overlay, card, and floating elevation layers. |
+
+### Buttons — Colors & States (`theme-calculations.css` & `utilities.css`)
 | Property | Primary | Secondary | Accent | Destructive | Outline | Disabled |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Background** | `--ap-button-primary` | `--ap-button-secondary` | `--ap-button-accent` | `--ap-button-destructive` | `--ap-button-outline` | `--ap-button-disabled` |
 | **Foreground** | `--ap-button-primary-foreground` | `--ap-button-secondary-foreground` | `--ap-button-accent-foreground` | `--ap-button-destructive-foreground` | `--ap-button-outline-foreground` | `--ap-button-disabled-foreground` |
-| **Hover** | `--ap-button-primary-hover` | `--ap-button-secondary-hover` | `--ap-button-accent-hover` | `--ap-button-destructive-hover` | `--ap-button-outline-hover` | — |
+| **Hover (OKLCH)** | `--ap-button-primary-hover` | `--ap-button-secondary-hover` | `--ap-button-accent-hover` | `--ap-button-destructive-hover` | `--ap-button-outline-hover` | — |
 | **Border** | — | — | — | — | `--ap-button-outline-border` | — |
 
-### Dimensions, Forms & Surfaces
+- **Tailwind Button Color Aliases (`utilities.css`):** `--color-button-primary`, `--color-button-primary-foreground`, `--color-button-primary-hover`, `--color-button-secondary`, `--color-button-secondary-foreground`, `--color-button-secondary-hover`.
+- **Control Engine (`utilities.css`):**
+  - Border widths: `--border-btn` (`2px`), `--border-btn-lg` (`2.25px`).
+  - Border intent override: `--selected-control-border` (set by `control-border-background` / `foreground` / `faded`, falls back to `--_ctrl-bg`).
+  - Per-variant `:focus-visible` ring contract: `control-filled` → `*-800`, `control-outline` / `control-pill-outline` → `*-300`, `control-translucent` → `*-100`, `control-transparent` → `*-500/50%` (private `--_ctrl-*` vars never shadow global `--border` / `--muted`).
+  - Legacy `focus-*` utilities (`--button-bg`, `--button-fg`, `--icon-bg`, `--icon-fg`, `--invert-bg`, `--invert-fg`) are flagged `TODO` pending usage audit.
+
+### Dimensions, Forms & Surfaces (`theme-calculations.css`)
 | Application Token | Mapping / Default | Purpose |
 | :--- | :--- | :--- |
-| `--ap-button-padding` | `calc(var(--spacing) * 4)` | Standard button horizontal/padding scale. |
-| `--ap-button-icon-padding` | `calc(var(--spacing) * 2)` | Icon button spacing/padding. |
-| `--ap-button-radius` | `var(--radius)` | Button corner radius. |
+| `--ap-button-padding` | `calc(var(--spacing) * 4)` | Standard button horizontal padding scale. |
+| `--ap-button-icon-padding` | `calc(var(--spacing) * 2)` | Icon button padding. |
 | `--ap-button-border-width` | `1px` | Button border thickness. |
-| `--ap-control-height` | `calc(var(--spacing) * 10)` | Target height for inputs, selects, and toggles. |
+| `--ap-control-height` | `calc(var(--spacing) * 10)` | Target height for inputs, selects, toggles, and aligned toolbars. |
 | `--ap-control-py` | `calc(var(--spacing) * 2)` | Vertical control padding. |
 | `--ap-input-padding` | `calc(var(--spacing) * 3)` | Input horizontal/content padding. |
-| `--ap-input-radius` | `var(--radius)` | Input/select/textarea corner radius. |
 | `--ap-input-border-width` | `1px` | Input border thickness. |
 | `--ap-form-label-gap` | `calc(var(--spacing) * 2)` | Gap between field label and control. |
 | `--ap-form-row-gap` | `calc(var(--spacing) * 6)` | Vertical gap between form rows. |
 | `--ap-form-column-gap` | `calc(var(--spacing) * 6)` | Horizontal gap between form columns. |
 | `--ap-card-padding` | `calc(var(--spacing) * 9)` | Standard card padding. |
 | `--ap-card-padding-compact` | `calc(var(--spacing) * 3)` | Compact card padding. |
-| `--ap-card-radius` | `var(--radius)` | Card corner radius. |
 | `--ap-card-border-width` | `1px` | Card border thickness. |
 | `--ap-border` | `var(--border)` | Standard section and card border color. |
 | `--ap-section-gap` | `calc(var(--spacing) * 6)` | Standard spacing between section elements. |
@@ -83,7 +124,23 @@ This document is the **single canonical dictionary** of CSS custom properties in
 
 ---
 
-## 4. Banned Legacy Migration Tokens (Do Not Use)
+## 5. Animation & Motion Tokens (`keyframes.css`)
+
+| Token | Default / Mapping | Purpose |
+| :--- | :--- | :--- |
+| `--animation-delay` | `0s` | Delay knob for `animate-fade-in` and `animate-fade-up`. |
+| `--animate-spin` | `spin 1s linear infinite` | Spinner rotation (`animate-spin`). |
+| `--animate-fade-in` | `fade-in 1s var(--animation-delay, 0s) ease forwards` | Entrance fade (`animate-fade-in`). |
+| `--animate-fade-up` | `fade-up 1s var(--animation-delay, 0s) ease forwards` | Upward entrance fade (`animate-fade-up`). |
+| `--animate-marquee` | `marquee var(--duration, 20s) infinite linear` | Horizontal marquee (`--duration` default `20s`, `--gap` default `1rem`). |
+| `--animate-marquee-vertical` | `marquee-vertical var(--duration, 20s) linear infinite` | Vertical marquee (`--duration` default `20s`, `--gap` default `1rem`). |
+| `--animate-shimmer` | `shimmer 8s infinite` | Shimmer sweep (`--shimmer-width` default `100px`). |
+
+*(All animations and transitions are safeguarded by a global `@media (prefers-reduced-motion: reduce)` rule in `keyframes.css`.)*
+
+---
+
+## 6. Banned Legacy Migration Tokens (Do Not Use)
 
 Archived Fumadocs migration tokens must **never** appear in new or refactored code:
 - `--ap-action-primary` -> use `--ap-button-primary`
@@ -93,6 +150,6 @@ Archived Fumadocs migration tokens must **never** appear in new or refactored co
 - `--ap-bg-surface` / `--ap-bg-surface-subtle` / `--ap-bg-surface-dark` -> use `--ap-secondary-surface`, `--background`, or `--muted`
 - `--ap-border-subtle` -> use `--ap-border`
 - `--ap-focus` -> use `--ring`
-- `--ap-radius-md` / `--ap-radius-lg` / `--ap-radius-full` -> use `--ap-card-radius`, `--ap-button-radius`, or Tailwind `rounded-full` for pills
+- `--ap-radius-md` / `--ap-radius-lg` / `--ap-radius-full` -> use `--ap-card-radius*`, `--ap-button-radius*`, base `--radius-*`, or Tailwind `rounded-full` for pills
 - `--ap-text-primary` / `--ap-text-secondary` / `--ap-text-muted` / `--ap-text-inverse` -> use `--foreground` or `--ap-muted-foreground`
 - `--ap-status-*` / `--ap-overlay-backdrop` -> require explicit design tokens; do not resurrect legacy names

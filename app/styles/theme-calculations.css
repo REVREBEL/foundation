@@ -47,6 +47,7 @@
   --ap-subhead-case: none;
   --ap-body-weight: 400;
   --ap-body-case: none;
+  --ap-button-case: uppercase;
 
   /* Derived Tracking Scale (driven by --tracking-normal) */
   --ap-tracking-tighter: calc(var(--tracking-normal) - 0.05em);
@@ -56,11 +57,32 @@
   --ap-tracking-wider: calc(var(--tracking-normal) + 0.05em);
   --ap-tracking-widest: calc(var(--tracking-normal) + 0.1em);
 
-  /* Derived Radius Scale (driven by --radius) */
-  --ap-radius-sm: max(0px, calc(var(--radius) - 4px));
-  --ap-radius-md: max(0px, calc(var(--radius) - 2px));
-  --ap-radius-lg: var(--radius);
-  --ap-radius-xl: calc(var(--radius) + 4px);
+  /* Base Radius Pass-Throughs for Tailwind @theme inline */
+  --_radius-xs: var(--radius-xs);
+  --_radius-sm: var(--radius-sm);
+  --_radius-md: var(--radius-md);
+  --_radius-lg: var(--radius-lg);
+  --_radius-xl: var(--radius-xl);
+  --_radius-2xl: var(--radius-2xl);
+  --_radius-3xl: var(--radius-3xl);
+  --_radius-4xl: var(--radius-4xl);
+
+  /* Derived Surface Radius Ladders (consume base --radius-* × optional --ratio-*) */
+  --ap-card-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-card, 1)));
+  --ap-card-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-card, 1)));
+  --ap-card-radius: max(0px, calc(var(--radius) * var(--ratio-card, 1)));
+  --ap-card-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-card, 1)));
+  --ap-card-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-card, 1)));
+  --ap-card-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-card, 1)));
+
+  --ap-button-radius-xs: max(0px, calc(var(--radius-xs) * var(--ratio-button, 1)));
+  --ap-button-radius-sm: max(0px, calc(var(--radius-sm) * var(--ratio-button, 1)));
+  --ap-button-radius: max(0px, calc(var(--radius) * var(--ratio-button, 1)));
+  --ap-button-radius-md: max(0px, calc(var(--radius-md) * var(--ratio-button, 1)));
+  --ap-button-radius-lg: max(0px, calc(var(--radius-lg) * var(--ratio-button, 1)));
+  --ap-button-radius-xl: max(0px, calc(var(--radius-xl) * var(--ratio-button, 1)));
+
+  --ap-input-radius: max(0px, calc(var(--radius) * var(--ratio-input, 1)));
 
   /* Derived Shadow Ladder (driven by 2 primary knobs: --shadow-distance & --shadow-blur) */
   --_sd: var(--shadow-distance);
@@ -108,13 +130,11 @@
   /* Buttons, Controls, Cards & Layout Dimensions */
   --ap-button-padding: calc(var(--spacing) * 4);
   --ap-button-icon-padding: calc(var(--spacing) * 2);
-  --ap-button-radius: var(--radius);
   --ap-button-border-width: 1px;
 
   --ap-control-height: calc(var(--spacing) * 10);
   --ap-control-py: calc(var(--spacing) * 2);
   --ap-input-padding: calc(var(--spacing) * 3);
-  --ap-input-radius: var(--radius);
   --ap-input-border-width: 1px;
   --ap-form-label-gap: calc(var(--spacing) * 2);
   --ap-form-row-gap: calc(var(--spacing) * 6);
@@ -122,7 +142,6 @@
 
   --ap-card-padding: calc(var(--spacing) * 9);
   --ap-card-padding-compact: calc(var(--spacing) * 3);
-  --ap-card-radius: var(--radius);
   --ap-card-border-width: 1px;
   --ap-border: var(--border);
   --ap-section-gap: calc(var(--spacing) * 6);
@@ -182,6 +201,11 @@
 :root[data-body-case="normal"],     [data-body-case="normal"],
 :root[data-body-case="title"],      [data-body-case="title"]      { --ap-body-case: none; }
 :root[data-body-case="upper"],      [data-body-case="upper"]      { --ap-body-case: uppercase; }
+
+:root[data-button-case="lower"],    [data-button-case="lower"]    { --ap-button-case: lowercase; }
+:root[data-button-case="normal"],   [data-button-case="normal"],
+:root[data-button-case="title"],    [data-button-case="title"]    { --ap-button-case: none; }
+:root[data-button-case="upper"],    [data-button-case="upper"]    { --ap-button-case: uppercase; }
 
 /* 3. Type Lockup & Toolbar Guardrails (@layer components so utilities can override) */
 @layer components {
@@ -297,11 +321,39 @@
   --text-ap-h-xl: var(--ap-heading-font-size-xl);
   --text-ap-body: var(--ap-body-font-size);
 
-  /* Derived Core Radii */
-  --radius-sm: var(--ap-radius-sm);
-  --radius-md: var(--ap-radius-md);
-  --radius-lg: var(--ap-radius-lg);
-  --radius-xl: var(--ap-radius-xl);
+  /* Base & Surface Radii (driven by theme-base.css --radius-* & --ratio-*) */
+  --radius-xs: var(--_radius-xs);
+  --radius-sm: var(--_radius-sm);
+  --radius-md: var(--_radius-md);
+  --radius-lg: var(--_radius-lg);
+  --radius-xl: var(--_radius-xl);
+  --radius-2xl: var(--_radius-2xl);
+  --radius-3xl: var(--_radius-3xl);
+  --radius-4xl: var(--_radius-4xl);
+
+  --radius-control-xs: var(--ap-button-radius-xs);
+  --radius-control-sm: var(--ap-button-radius-sm);
+  --radius-control: var(--ap-button-radius);
+  --radius-control-md: var(--ap-button-radius-md);
+  --radius-control-lg: var(--ap-button-radius-lg);
+  --radius-control-xl: var(--ap-button-radius-xl);
+
+  --radius-card-xs: var(--ap-card-radius-xs);
+  --radius-card-sm: var(--ap-card-radius-sm);
+  --radius-card: var(--ap-card-radius);
+  --radius-card-md: var(--ap-card-radius-md);
+  --radius-card-lg: var(--ap-card-radius-lg);
+  --radius-card-xl: var(--ap-card-radius-xl);
+  --radius-card-media: calc(var(--ap-card-radius) + 1px);
+
+  --radius-panel-xs: var(--_radius-xl);
+  --radius-panel-sm: var(--_radius-2xl);
+  --radius-panel: calc(var(--_radius-2xl) + 2px);
+  --radius-panel-lg: calc(var(--_radius-2xl) + 4px);
+  --radius-modal: var(--_radius-3xl);
+  --radius-modal-lg: calc(var(--_radius-3xl) + 4px);
+  --radius-modal-xl: var(--_radius-4xl);
+  --radius-modal-2xl: calc(var(--_radius-4xl) + 8px);
 
   /* Derived Shadows (driven by --shadow-distance & --shadow-blur) */
   --shadow-2xs: var(--ap-shadow-2xs);
@@ -325,23 +377,8 @@
 }
 
 @theme {
-  /* Named Component Radii */
-  --radius-xl2: 1rem;
-  --radius-control-xs: 10px;
-  --radius-control-sm: 12px;
-  --radius-control: 14px;
-  --radius-card: 16px;
-  --radius-card-media: 17px;
-  --radius-control-lg: 19px;
-  --radius-control-xl: 20px;
+  /* Fixed Micro-Radii */
   --radius-hairline: 2px;
   --radius-field: 5px;
-  --radius-panel-xs: 22px;
-  --radius-panel-sm: 24px;
-  --radius-panel: 26px;
-  --radius-panel-lg: 28px;
-  --radius-modal: 32px;
-  --radius-modal-lg: 36px;
-  --radius-modal-xl: 40px;
-  --radius-modal-2xl: 48px;
+  --radius-xl2: 1rem;
 }

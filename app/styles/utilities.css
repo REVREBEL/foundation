@@ -16,13 +16,13 @@
   --_btn-font-lg: calc(var(--_btn-font-md) * var(--_btn-step));
   --_btn-font-xl: calc(var(--_btn-font-lg) * var(--_btn-step));
 
-  /* Radii scaled from base --radius (14px default) */
-  --radius-btn: calc(var(--radius, 14px) * var(--control-scale, 1));
-  --radius-btn-sm: calc(var(--radius-btn) * 0.857);
-  --radius-btn-xs: calc(var(--radius-btn) * 0.714);
-  --radius-btn-md: calc(var(--radius-btn) * 1.143);
-  --radius-btn-lg: calc(var(--radius-btn) * 1.286);
-  --radius-btn-xl: calc(var(--radius-btn) * 1.428);
+  /* Radii derived from --ap-button-radius-* (theme-calculations.css) × --control-scale */
+  --radius-btn-xs: calc(var(--ap-button-radius-xs, 10px) * var(--control-scale, 1));
+  --radius-btn-sm: calc(var(--ap-button-radius-sm, 12px) * var(--control-scale, 1));
+  --radius-btn: calc(var(--ap-button-radius, 14px) * var(--control-scale, 1));
+  --radius-btn-md: calc(var(--ap-button-radius-md, 16px) * var(--control-scale, 1));
+  --radius-btn-lg: calc(var(--ap-button-radius-lg, 18px) * var(--control-scale, 1));
+  --radius-btn-xl: calc(var(--ap-button-radius-xl, 20px) * var(--control-scale, 1));
 
   --border-btn: 2px;
   --border-btn-lg: 2.25px;
@@ -52,6 +52,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
+  text-transform: var(--ap-button-case, uppercase);
   padding-top: calc(var(--_btn-unit) * 2.75);    /* 0.6875rem at 1x */
   padding-bottom: calc(var(--_btn-unit) * 2.75); /* 0.6875rem at 1x */
   padding-inline: calc(var(--_btn-unit) * 3.6);  /* 0.90rem at 1x */
@@ -66,6 +67,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
+  text-transform: var(--ap-button-case, uppercase);
   padding-top: calc(var(--_btn-unit) * 2.25);    /* 0.5625rem at 1x */
   padding-bottom: calc(var(--_btn-unit) * 2.25); /* 0.5625rem at 1x */
   padding-inline: calc(var(--_btn-unit) * 3.0);  /* 0.75rem at 1x */
@@ -80,6 +82,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
+  text-transform: var(--ap-button-case, uppercase);
   padding-top: calc(var(--_btn-unit) * 2.5);     /* 0.625rem at 1x */
   padding-bottom: calc(var(--_btn-unit) * 2.5);  /* 0.625rem at 1x */
   padding-inline: calc(var(--_btn-unit) * 3.4);  /* 0.85rem at 1x */
@@ -94,6 +97,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
+  text-transform: var(--ap-button-case, uppercase);
   padding-top: calc(var(--_btn-unit) * 3.0);     /* 0.75rem at 1x */
   padding-bottom: calc(var(--_btn-unit) * 3.0);  /* 0.75rem at 1x */
   padding-inline: calc(var(--_btn-unit) * 3.8);  /* 0.95rem at 1x */
@@ -108,6 +112,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
+  text-transform: var(--ap-button-case, uppercase);
   padding-top: calc(var(--_btn-unit) * 3.25);    /* 0.8125rem at 1x */
   padding-bottom: calc(var(--_btn-unit) * 3.25); /* 0.8125rem at 1x */
   padding-inline: calc(var(--_btn-unit) * 4.0);  /* 1.00rem at 1x */
@@ -122,6 +127,7 @@
   border-style: solid;
   line-height: 1;
   letter-spacing: 0.05em;
+  text-transform: var(--ap-button-case, uppercase);
   padding-top: calc(var(--_btn-unit) * 3.5);     /* 0.875rem at 1x */
   padding-bottom: calc(var(--_btn-unit) * 3.5);  /* 0.875rem at 1x */
   padding-inline: calc(var(--_btn-unit) * 4.2);  /* 1.05rem at 1x */

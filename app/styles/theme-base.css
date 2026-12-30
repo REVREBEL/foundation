@@ -86,9 +86,24 @@
   --heading-zoom: 1;                /* User multiplier */
   --tracking-normal: 0.02em;        /* Base letter-spacing knob */
 
+  /* Base Radius Scale (individually editable; defaults derive from --radius for paste-in shadcn themes) */
+  --radius: 14px;
+  --radius-xs: max(0px, calc(var(--radius) - 4px));
+  --radius-sm: max(0px, calc(var(--radius) - 2px));
+  --radius-md: calc(var(--radius) + 2px);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 18px);
+  --radius-4xl: calc(var(--radius) + 26px);
+
+  /* Optional Surface Radius Multipliers */
+  --ratio-card: 1;
+  --ratio-button: 1;
+  --ratio-input: 1;
+
   /* Base Spatial & Control Scale Multipliers */
   --spacing: 0.25rem;
-  --radius: 14px;                   /* Base control radius */
   --control-scale: 1;               /* Master multiplier for btn-* and pill-* sizes */
   --button-step-ratio: 1.125;       /* Step multiplier between xs -> sm -> default -> md -> lg -> xl */
 
