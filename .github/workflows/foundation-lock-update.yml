@@ -55,7 +55,7 @@ jobs:
 
       - name: Open Pull Request with Updated Lock Files
         if: steps.changes.outputs.changed == 'true' && inputs.create_pr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chore(foundation): update style & component lock files"
           title: "chore(foundation): update style & component lock files"
